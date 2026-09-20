@@ -112,6 +112,18 @@ items away, or silently split a packet to make status or document size look bett
 Partial local success does not satisfy a required external criterion. Evidence
 belongs in routed records; `evidence_ready` and custom packet keys remain invalid.
 
+`packet.open-todo` and `packet.open-finding` identify structurally linked open
+records; Doctor cannot decide whether their prose describes a required external
+criterion or a separate follow-up. Compare each with the approved SPEC, retain
+its identity and evidence link, and record the dependency decision once. Keep
+required external criteria incomplete; describe separate follow-ups alongside
+the verified software scope. A warning may remain after this reconciliation.
+Strict Doctor still fails on warnings: report that failure and its scope; if a
+gate requires a clean strict result, it remains blocked until legitimately
+resolved. Do not choose `ai_complete`, hide an item or weaken a check merely to
+obtain a clean Doctor result. Preserve valid executed evidence and select status
+from its meaning, not diagnostic count. This adds no automatic exemption.
+
 Owner acceptance cannot upgrade weak evidence. A passing evaluator cannot
 approve scope. A successful commit cannot authorize push, release, deploy,
 migration, destructive action, or risk acceptance.

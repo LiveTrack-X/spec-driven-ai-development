@@ -26,21 +26,21 @@ Markdown does not technically block tools.
 
 ## Doctor Diagnostic Boundary
 
-`sdad doctor` remains checkout-only in 3.2.3. Adapter and no-clone installation
+`sdad doctor` remains checkout-only in 3.2.4. Adapter and no-clone installation
 do not install a standalone Doctor into downstream projects. An operator must
 resolve a trusted checkout and run:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
 ```
 
-`--require-version 3.2.3` proves only that the invoked program reports the exact
+`--require-version 3.2.4` proves only that the invoked program reports the exact
 required Doctor version. It does not prove a clean checkout, hash provenance,
 command execution, or product correctness. A fork or dirty checkout may retain
 the same version string. Use a shell-neutral wrapper that resolves an
 operator-configured checkout and always supplies `--strict --require-version
-3.2.3` when a repeatable local command is needed.
+3.2.4` when a repeatable local command is needed.
 
 Doctor is a read-only structural diagnostic. It checks the declared state and
 selected control-plane coherence. It does not execute validation commands,
@@ -185,10 +185,13 @@ unexercised local conditions; they are not pass evidence for those scenarios.
 
 ## Raw URL Reproducibility
 
-The executable no-clone instructions are pinned to the stable v3.2.3 baseline
+The executable no-clone instructions are pinned to the stable v3.2.4 baseline
 at full 40-character commit SHA
 `04a3e24569758237b702c5a2fbc6094a186d6cb0`. Each downloaded adapter is verified
 with SHA-256. `install-sources.json` is the revision/path/hash contract.
+The seven adapter/Mini source blobs are unchanged from the prior release, so
+3.2.4 reuses that earlier immutable source commit. It is not a pin of the entire
+3.2.4 checkout, Doctor implementation, updated operating rules or receipt tools.
 
 A commit ID is immutable; a tag is readable but may move unless repository
 policy prevents it. Checksums published in the same repository cannot protect

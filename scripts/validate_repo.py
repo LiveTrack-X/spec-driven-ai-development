@@ -92,6 +92,7 @@ REQUIRED_FILES = [
     "docs/releases/v3.2.0.md",
     "docs/releases/v3.2.1.md",
     "docs/releases/v3.2.3.md",
+    "docs/releases/v3.2.4.md",
     "docs/field-notes/repository-control-surface-method.md",
     "docs/field-notes/cost-aware-agent-routing-method.md",
     "docs/field-notes/documentation-governance-method.md",
@@ -201,10 +202,10 @@ INSTALL_SOURCE_SURFACES = {
     "docs/no-clone-quick-install.md": INSTALL_SOURCE_KEYS,
     "docs/mini-sdad.md": {"mini"},
 }
-STABLE_RELEASE_VERSION = "3.2.3"
-STABLE_RELEASE_TAG = "v3.2.3"
-STABLE_RELEASE_TITLE = "SDAD v3.2.3"
-STABLE_RELEASE_DATE = "2026-09-13"
+STABLE_RELEASE_VERSION = "3.2.4"
+STABLE_RELEASE_TAG = "v3.2.4"
+STABLE_RELEASE_TITLE = "SDAD v3.2.4"
+STABLE_RELEASE_DATE = "2026-09-20"
 STABLE_RELEASE_REVISION = "04a3e24569758237b702c5a2fbc6094a186d6cb0"
 STABLE_RELEASE_SOURCES = {
     "mini": {
@@ -266,7 +267,7 @@ EXTERNAL_CONTENT_BOUNDARY = (
 DOCTOR_VERSION_COMMAND = "python <SDAD_CHECKOUT>/scripts/sdad.py --version"
 DOCTOR_COMMAND = (
     "python <SDAD_CHECKOUT>/scripts/sdad.py doctor "
-    "[PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]"
+    "[PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]"
 )
 GEMINI_POWERSHELL_INSTALL = (
     ".\\scripts\\install-agent-adapter.ps1 -Adapter gemini-cli "
@@ -1660,7 +1661,7 @@ def validate_doctor_gemini_documentation_contract() -> None:
         limitations_doctor,
         "Known limitations Doctor section",
         [
-            ("checkout-only", "3.2.3"),
+            ("checkout-only", "3.2.4"),
             ("version", "does not prove", "clean checkout", "hash provenance"),
             ("read-only structural diagnostic",),
             ("does not execute validation commands", "mutate", "network"),
@@ -1743,7 +1744,7 @@ def _string_binding_sites(
 
 def _validate_doctor_source_versions(doctor_source: str) -> None:
     expected = {
-        "DOCTOR_VERSION": "3.2.3",
+        "DOCTOR_VERSION": "3.2.4",
         "LEGACY_REPORT_SCHEMA_VERSION": 1,
         "REPORT_SCHEMA_VERSION": 2,
     }
@@ -2004,7 +2005,7 @@ def validate_stable_release_contract(manifest: dict[str, object]) -> None:
             "execution_scope",
             "validation_for",
             "## SDAD Doctor 3.2",
-            "--require-version 3.2.3",
+            "--require-version 3.2.4",
             "report schema 1",
             "report schema 2",
             "## Handoff, INDEX, And Ledger Consistency",
@@ -4352,6 +4353,8 @@ def validate_workflow_clarity_contract() -> None:
             ("external evidence required", "criterion incomplete"),
             ("external follow-up", "retain the follow-up"),
             ("never narrow acceptance", "unresolved", "silently split"),
+            ("doctor cannot decide", "strict doctor still fails", "no automatic exemption"),
+            ("do not choose `ai_complete`", "hide an item", "diagnostic count"),
         ]),
         ("docs/sdad/playbooks/documentation-and-handoff.md",
          "## Evidence Home And Concise Reporting", [

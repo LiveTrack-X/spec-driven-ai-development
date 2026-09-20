@@ -433,7 +433,7 @@ class Task8MinimalExampleTests(DoctorAssertions, unittest.TestCase):
                     "doctor",
                     str(project),
                     "--strict",
-                    "--require-version=3.2.3",
+                    "--require-version=3.2.4",
                 ],
                 cwd=ROOT,
                 text=True,

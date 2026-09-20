@@ -7,7 +7,7 @@ implemented.
 
 Use any method. Keep scope, evidence, and owner authority clear.
 
-Status: `3.2.3` stable documentation/package release.
+Status: `3.2.4` stable documentation/package release.
 
 Effectiveness depends on project fit, owner discipline, and evidence quality.
 
@@ -415,7 +415,7 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
 separate contracts. The version guard identifies the Doctor code being run.
@@ -452,8 +452,12 @@ makes it immutable. Use `/main/` only when you explicitly want the latest,
 unpinned instructions, and record the chosen revision in setup notes. See
 [install-sources.json](install-sources.json) for the canonical revision/path/hash
 contract and [docs/known-limitations.md](docs/known-limitations.md) for its limits.
-See [the v3.2.3 release notes](docs/releases/v3.2.3.md) for the bounded change,
+See [the v3.2.4 release notes](docs/releases/v3.2.4.md) for the bounded change,
 compatibility, and verification record.
+The seven pinned Mini/adapter source files are reused unchanged from their
+earlier immutable commit. Doctor 3.2.4 and the optional
+[verification receipt collector/connection preview](docs/verification-receipts.md)
+require the corresponding source checkout; the no-clone pin does not install them.
 
 ## Diagnose Stateful Projects
 
@@ -461,7 +465,7 @@ Use a real SDAD checkout for a stateful Standard or Full project:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
 ```
 
 Doctor version, state schema version, and report schema version are separate
@@ -653,7 +657,7 @@ evidence or handoff records required by the current claim.
 - [Meta-Harness Method](docs/field-notes/meta-harness-method.md)
 - [Known Limitations](docs/known-limitations.md)
 - [Security](SECURITY.md)
-- [Stable v3.2.3 release notes](docs/releases/v3.2.3.md)
+- [Stable v3.2.4 release notes](docs/releases/v3.2.4.md)
 - [Historical v3.2.1 release notes](docs/releases/v3.2.1.md)
 - [Historical v3.2.0 release notes](docs/releases/v3.2.0.md)
 - [Historical v3.1.0 release notes](docs/releases/v3.1.0.md)

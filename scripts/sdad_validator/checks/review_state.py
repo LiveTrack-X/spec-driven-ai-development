@@ -424,9 +424,19 @@ def _finding(
         ),
         "review.structure.missing-section": "Add the exact ## Active Findings section before diagnosing its contents.",
         "todo.structure.missing-section": "Add both exact active TODO section headings before diagnosing their contents.",
-        "packet.open-finding": "Resolve, close, or reconcile the linked finding with packet status.",
+        "packet.open-finding": (
+            "Compare the linked finding with approved SPEC acceptance and executed evidence. "
+            "Keep required external criteria incomplete; retain separate follow-ups and "
+            "record their scope. Do not change status or hide work just to silence this "
+            "diagnostic. See Repository-Operating-Rules.md#completion-interpretation."
+        ),
         "packet.open-critical-finding": "Resolve the Critical finding before retaining release_candidate.",
-        "packet.open-todo": "Complete, defer, or reconcile the linked TODO with packet status.",
+        "packet.open-todo": (
+            "Compare the linked TODO with approved SPEC acceptance and executed evidence. "
+            "Keep required external criteria incomplete; retain separate follow-ups and "
+            "record their scope. Do not change status or hide work just to silence this "
+            "diagnostic. See Repository-Operating-Rules.md#completion-interpretation."
+        ),
         "packet.unlinked-open-work": "Link relevant work explicitly or reconcile the terminal packet status.",
         "packet.marker.unrepresentable": "Choose an active packet ID that does not contain a closing bracket.",
         "ledger.open-item-missing-marker": (

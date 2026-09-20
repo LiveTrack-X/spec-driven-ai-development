@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "label": "v3.2.3 stable baseline",
+  "label": "v3.2.4 stable baseline",
   "revision": "04a3e24569758237b702c5a2fbc6094a186d6cb0",
   "capabilities": {
     "progressive_control_plane": true

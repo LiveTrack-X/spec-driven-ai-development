@@ -2,7 +2,12 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-ステータス: `3.2.3` 安定ドキュメント/パッケージリリース。
+ステータス: `3.2.4` 安定ドキュメント/パッケージリリース。
+
+[3.2.4 リリースノート](docs/releases/v3.2.4.md)と
+[任意の検証記録・リンクのプレビュー](docs/verification-receipts.md)を参照してください。
+このツールは Protocol のソースチェックアウトから実行します。Inspector 0.0.5
+には別途検証された Doctor 3.2.3 が含まれ、バージョンと適用範囲は別です。
 
 有効性は project fit、Owner の運用規律、evidence quality に依存します。
 

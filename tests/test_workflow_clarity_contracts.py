@@ -22,6 +22,8 @@ class WorkflowClarityTests(unittest.TestCase):
             ("docs/INDEX.md", "Questions permit no writes.", "Questions permit writes."),
             ("docs/Repository-Operating-Rules.md", "keep that criterion incomplete", "ignore that criterion"),
             ("docs/Repository-Operating-Rules.md", "Never narrow acceptance", "Narrow acceptance"),
+            ("docs/Repository-Operating-Rules.md", "Do not choose `ai_complete`", "Choose `ai_complete`"),
+            ("docs/Repository-Operating-Rules.md", "Strict Doctor still fails", "Strict Doctor passes"),
             ("docs/sdad/playbooks/documentation-and-handoff.md", "Do not label a reused result as a new run.", "Label reused results as new runs."),
             ("docs/sdad/playbooks/documentation-and-handoff.md", "dirty work needs", "all work needs"),
             ("docs/sdad/playbooks/evidence-and-risk-gates.md", "do not assume no impact", "assume no impact"),

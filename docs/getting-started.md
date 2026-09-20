@@ -9,10 +9,12 @@ The fastest path is the expanded
 to [No-Clone Option 1](no-clone-quick-install.md#option-1-give-this-to-your-ai-agent).
 Use that large prompt once for install, upgrade, migration, or repair.
 
-The stable v3.2.3 install sources are pinned by
+The stable v3.2.4 install sources are pinned by
 [`install-sources.json`](../install-sources.json) to immutable behavior baseline
 `04a3e24569758237b702c5a2fbc6094a186d6cb0`. See the
-[v3.2.3 release notes](releases/v3.2.3.md) for the bounded change and evidence.
+[v3.2.4 release notes](releases/v3.2.4.md) for the bounded change and evidence.
+The seven adapter/Mini source files are unchanged and reuse that earlier commit;
+the pin does not identify the entire 3.2.4 checkout or its optional receipt tools.
 
 ## Choose The Three Controls
 
@@ -128,14 +130,14 @@ that adopts the `sdad-state.yaml` contract:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
 ```
 
 Replace `<SDAD_CHECKOUT>` with the actual checkout path. A shell-neutral wrapper
 may resolve an operator-configured checkout; do not present PowerShell `$env:`
 syntax as portable validation.
 
-The guard identifies Doctor version 3.2.3. Doctor version, state schema version,
+The guard identifies Doctor version 3.2.4. Doctor version, state schema version,
 and report schema version are separate. Existing v1 JSON calls remain schema 1;
 guarded/state-v2 calls use schema 2. `root` and `state_version` may be null when
 state cannot be loaded. `--json` emits exactly one versioned JSON document.

@@ -53,8 +53,11 @@ files from different revisions. A full 40-character commit SHA provides the
 stable baseline; `/main/` is only for intentionally testing changing content.
 
 [install-sources.json](../install-sources.json) is the canonical
-revision/path/hash contract. Pins use the stable v3.2.3 release baseline; keep
+revision/path/hash contract. Pins use the stable v3.2.4 release source baseline; keep
 the revision, source path, and checksum from that one manifest together.
+The seven adapter/Mini files are unchanged from the earlier pinned commit and
+are reused by 3.2.4. This pin does not identify the complete 3.2.4 checkout,
+updated operating rules, Doctor or optional receipt tools.
 
 ## Option 1: Give This To Your AI Agent
 
@@ -366,7 +369,7 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.3 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
 separate contracts. The version guard identifies the Doctor code being run.
@@ -403,7 +406,7 @@ Change `$adapter = "codex"` if you use another tool.
 ```powershell
 $ErrorActionPreference = "Stop"
 $adapter = "codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-$revision = "04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.3 baseline
+$revision = "04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.4 baseline
 $base = "https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 $files = @{
   "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "9946d883e6db07d451af0d36b32612f41b1454b0c67c58c4876fd025e4e7c8ce")
@@ -467,7 +470,7 @@ Change `adapter="codex"` if you use another tool.
 ```bash
 set -euo pipefail
 adapter="codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-revision="04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.3 baseline
+revision="04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.4 baseline
 base="https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 case "$adapter" in
   codex)
@@ -567,9 +570,9 @@ echo "Next prompt: Read $target_path and bootstrap this project with the SDAD Pr
 
 ## After The Installer
 
-Check the capability disclosed above. The stable v3.2.3 manifest declares
+Check the capability disclosed above. The stable v3.2.4 manifest declares
 `progressive_control_plane=true`, so the prompt below applies to both a local
-v3.2.3 checkout and its pinned no-clone sources. Keep the revision, source path,
+v3.2.4 checkout and its pinned no-clone sources. Keep the revision, source path,
 and checksum from one manifest together.
 
 Open your AI coding tool in the target project and say:

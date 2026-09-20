@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- No unreleased changes recorded.
+
+## 3.2.4 - 2026-09-20
+
+- Clarify how linked open work relates to required external criteria and separate
+  follow-ups; preserve strict Doctor warnings, evidence and acceptance boundaries.
+- Add an optional explicit-command verification receipt collector with bounded
+  source identities and logs, plus read-only State v2 registration previews.
+- Add shared receipt compatibility cases for Protocol and Inspector, including
+  path exclusions and current/proposed-state read budgets.
+- Preserve State v2, Doctor report schemas and existing finding IDs. The separate
+  Inspector release continues to embed its authenticated Doctor 3.2.3 engine.
+- Reuse the seven unchanged no-clone source blobs at their existing immutable
+  commit and hashes; no automatic project migration or installation is added.
+- See [release notes](docs/releases/v3.2.4.md) for scope and verification limits.
+
 - Linked the optional, local read-only SDAD Inspector companion from the README
   without presenting it as part of the SDAD core protocol or as a replacement
   for Doctor, tests, CI, review, enforcement, or owner judgment.
