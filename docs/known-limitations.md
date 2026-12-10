@@ -187,7 +187,7 @@ unexercised local conditions; they are not pass evidence for those scenarios.
 
 The executable no-clone instructions are pinned to the stable v3.3.0 baseline
 at full 40-character commit SHA
-`587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4`. Each downloaded adapter is verified
+`b3e53b5b8b50196b88c993db90fa92b83689b422`. Each downloaded adapter is verified
 with SHA-256. `install-sources.json` is the revision/path/hash contract.
 The manifest identifies the seven Mini/adapter source blobs. Use a Protocol
 source checkout for Doctor, the instruction audit and the optional receipt tools.

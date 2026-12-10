@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "label": "v3.3.0 stable baseline",
-  "revision": "587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4",
+  "revision": "b3e53b5b8b50196b88c993db90fa92b83689b422",
   "capabilities": {
     "progressive_control_plane": true
   },
   "sources": {
     "mini": {
       "path": "templates/mini-sdad/MINI-SDAD.md",
-      "sha256": "7a772777f4c82722bb3b9492ed1df890b0a2dae985d72a0213a9d224c50d13b9"
+      "sha256": "8d435f0595f7ce634f3c3cc1a43c9e557df25b8194931f45a1c74b32c2dab6f9"
     },
     "codex": {
       "path": "adapters/codex/AGENTS.md",

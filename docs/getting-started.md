@@ -11,7 +11,7 @@ Use that large prompt once for install, upgrade, migration, or repair.
 
 The stable v3.3.0 install sources are pinned by
 [`install-sources.json`](../install-sources.json) to immutable behavior baseline
-`587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4`. See the
+`b3e53b5b8b50196b88c993db90fa92b83689b422`. See the
 [v3.3.0 release notes](releases/v3.3.0.md) for the bounded change and evidence.
 The pin covers the seven Mini/adapter files. Doctor, instruction audits and
 the optional receipt tools run from the Protocol source checkout.
