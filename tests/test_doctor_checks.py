@@ -2899,31 +2899,30 @@ class DoctorReviewStateTests(DoctorAssertions, unittest.TestCase):
             self.assertNotFinding(report, finding_id)
 
     def test_each_required_todo_heading_is_checked_independently(self) -> None:
-        documents = (
-            (
-                "## Active Work\n"
-                "- [ ] [packet:WP-001] Active work\n"
-            ),
-            (
-                "## Release / Production Readiness\n"
-                "- [ ] [packet:WP-001] Release work\n"
-            ),
+        active = "## Active Work"
+        readiness = "## Release / Production Readiness"
+        cases = (
+            (active, readiness),
+            (readiness, active),
+            ("## Other private title", f"{active}, {readiness}"),
         )
-        for document in documents:
-            with self.subTest(document=document):
-                report = diagnose(
-                    valid_state(status="owner_accepted"),
-                    files={"docs/TODO-Open-Items.md": document},
-                )
-                matches = [
-                    finding
-                    for finding in report.findings
-                    if finding.id == "todo.structure.missing-section"
-                ]
-                self.assertEqual(len(matches), 1)
-                self.assertEqual(matches[0].severity, Severity.WARNING)
-                self.assertNotFinding(report, "packet.open-todo")
-                self.assertNotFinding(report, "packet.unlinked-open-work")
+        for state_builder in (valid_state, valid_v2_state):
+            for visible_heading, missing in cases:
+                with self.subTest(state=state_builder.__name__, heading=visible_heading):
+                    document = (
+                        f"{visible_heading}\n- [ ] [packet:WP-001] Private task description\n"
+                        f"```markdown\n{active}\n{readiness}\n```\n"
+                    )
+                    report = diagnose(
+                        state_builder(status="owner_accepted"),
+                        files={"docs/TODO-Open-Items.md": document},
+                    )
+                    matches = [f for f in report.findings if f.id == "todo.structure.missing-section"]
+                    self.assertEqual(len(matches), 1)
+                    self.assertEqual(matches[0].severity, Severity.WARNING)
+                    self.assertEqual(matches[0].evidence, f"Missing required TODO headings: {missing}")
+                    self.assertNotFinding(report, "packet.open-todo")
+                    self.assertNotFinding(report, "packet.unlinked-open-work")
 
     def test_structure_warnings_do_not_depend_on_usable_packet_id(self) -> None:
         state = valid_state().replace("  id: WP-001\n", "")

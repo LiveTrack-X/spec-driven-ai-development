@@ -423,7 +423,7 @@ def _finding(
             "Active Catalog section."
         ),
         "review.structure.missing-section": "Add the exact ## Active Findings section before diagnosing its contents.",
-        "todo.structure.missing-section": "Add both exact active TODO section headings before diagnosing their contents.",
+        "todo.structure.missing-section": "Add the exact TODO headings listed in the evidence before diagnosing their contents.",
         "packet.open-finding": (
             "Compare the linked finding with approved SPEC acceptance and executed evidence. "
             "Keep required external criteria incomplete; retain separate follow-ups and "
@@ -466,6 +466,18 @@ def _finding(
         line=line,
         evidence=evidence,
         remediation=remediations[finding_id],
+    )
+
+
+def _missing_todo_sections_finding(text: str) -> Finding:
+    present = {line for _, line in _visible_markdown_lines(text.splitlines()) if line in TODO_HEADINGS}
+    missing = [heading for heading in TODO_HEADINGS if heading not in present]
+    return _finding(
+        "todo.structure.missing-section",
+        Severity.WARNING,
+        path=TODO_PATH,
+        line=None,
+        evidence="Missing required TODO headings: " + ", ".join(missing),
     )
 
 
@@ -831,15 +843,7 @@ def _v2_ledger_findings(
     if todo_text is not None:
         todo_records = _parse_v2_todo_records(todo_text)
         if todo_records is None:
-            findings.append(
-                _finding(
-                    "todo.structure.missing-section",
-                    Severity.WARNING,
-                    path=TODO_PATH,
-                    line=None,
-                    evidence="missing one or more exact active TODO sections",
-                )
-            )
+            findings.append(_missing_todo_sections_finding(todo_text))
         else:
             findings.extend(
                 _v2_record_findings(
@@ -926,15 +930,7 @@ class ReviewStateCheck:
         if todo_text is not None:
             todo_items = _todo_items(todo_text, packet_id)
             if todo_items is None:
-                findings.append(
-                    _finding(
-                        "todo.structure.missing-section",
-                        Severity.WARNING,
-                        path=TODO_PATH,
-                        line=None,
-                        evidence="missing one or more exact active TODO sections",
-                    )
-                )
+                findings.append(_missing_todo_sections_finding(todo_text))
             elif packet_id is not None:
                 findings.extend(
                     _coherence_findings(
