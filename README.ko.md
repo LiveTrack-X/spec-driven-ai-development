@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-상태: `3.3.0` 소스 체크아웃. 이 버전에서는 `instruction-audit`로 에이전트 지침을 점검할 수 있습니다.
+상태: `3.3.0` 정식 릴리스. `instruction-audit`로 에이전트 지침을 점검할 수 있습니다.
 
 [3.3.0 릴리스 노트](docs/releases/v3.3.0.md)와
 [선택적 검증 기록·연결 미리보기](docs/verification-receipts.md)를 참고하세요.

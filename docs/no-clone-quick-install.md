@@ -56,9 +56,7 @@ stable baseline; `/main/` is only for intentionally testing changing content.
 revision/path/hash contract. Pins use the stable v3.3.0 release source baseline; keep
 the revision, source path, and checksum from that one manifest together.
 The pin identifies the seven 3.3 Mini and adapter files. The checkout also
-contains Doctor, the instruction audit and the receipt tools. When working
-from an unpublished checkout, use its local installer. The raw URLs become
-available after the pinned commit is published.
+contains Doctor, the instruction audit and the receipt tools.
 
 ## Option 1: Give This To Your AI Agent
 

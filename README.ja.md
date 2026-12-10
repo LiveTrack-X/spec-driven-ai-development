@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-ステータス: `3.3.0` ソースチェックアウト。このバージョンではローカルで `instruction-audit` を実行してエージェントの指示を点検できます。
+ステータス: `3.3.0` 正式リリース。ローカルで `instruction-audit` を実行してエージェントの指示を点検できます。
 
 [3.3.0 リリースノート](docs/releases/v3.3.0.md)と
 [任意の検証記録・リンクのプレビュー](docs/verification-receipts.md)を参照してください。

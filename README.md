@@ -7,7 +7,7 @@ implemented.
 
 Use any method. Keep scope, evidence, and owner authority clear.
 
-Status: `3.3.0` source checkout with a local instruction audit.
+Status: `3.3.0` stable release with a local instruction audit.
 
 Effectiveness depends on project fit, owner discipline, and evidence quality.
 
@@ -22,9 +22,8 @@ coding agents.
 is a local, read-only desktop and browser viewer for SDAD repositories. It
 surfaces active packets, SPEC authority, TODOs, findings, owner gates, declared
 validation, and evidence provenance without editing the inspected project.
-The current alpha is experimental and unsigned. Inspector is not part of the
-SDAD core protocol and does not replace Doctor, tests, CI, review, technical
-enforcement, or owner judgment.
+Inspector has its own [releases](https://github.com/LiveTrack-X/sdad-inspector/releases)
+and reports project evidence alongside Doctor, tests and CI.
 
 <p align="center">
   <a href="https://github.com/LiveTrack-X/sdad-inspector">
