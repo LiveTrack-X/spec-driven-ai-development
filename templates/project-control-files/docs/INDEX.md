@@ -17,7 +17,7 @@ bypass gates. Inspect before asking and reuse scoped authorization.
 
 | Intent | Read now | Update if changed | Normally omit |
 | --- | --- | --- | --- |
-| Explain (“Why does saving fail?”) | relevant source/tests/SPEC | none | state/evidence/handoff writes |
+| Explain (“Why does saving fail?”) | source/tests/SPEC, in-memory probes | none | project writes, even temp files/dirs |
 | Review/audit | target, SPEC, active findings | findings if recording authorized | implementation/status promotion |
 | Implement/fix (“Could you fix saving?”) | SPEC, source/tests, linked TODO/findings | scoped work/evidence/state | notes/ADR without a decision |
 | Correct; new/conflicting SPEC | owner request, active SPEC, affected code/tests | adopted SPEC/work/evidence/state | unrelated criteria/history |

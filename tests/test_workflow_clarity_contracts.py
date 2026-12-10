@@ -20,7 +20,7 @@ class WorkflowClarityTests(unittest.TestCase):
         cases = (
             ("docs/INDEX.md", "Repairs cannot\nbypass gates.", "Repairs may bypass gates."),
             ("docs/INDEX.md", "reuse scoped authorization.", "reuse scoped authorization. Questions permit no writes."),
-            ("docs/INDEX.md", "| none | state/evidence/handoff writes", "| affected work | state/evidence/handoff writes"),
+            ("docs/INDEX.md", "| none | project writes", "| affected work | project writes"),
             ("docs/INDEX.md", "| scoped work/evidence/state |", "| none |"),
             ("docs/INDEX.md", "| decision/evidence | unauthorized external execution", "| external execution | decision/evidence"),
             ("docs/Repository-Operating-Rules.md", "keep that criterion incomplete", "ignore that criterion"),
