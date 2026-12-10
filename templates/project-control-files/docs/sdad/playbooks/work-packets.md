@@ -236,12 +236,9 @@ only for a material choice that cannot be resolved within existing authority.
 Do not require a new approval or a separate planning document for this check.
 For a small clear repair, a short statement and the relevant test are enough.
 
-Use the active SPEC's acceptance criteria as the completion inventory. For each
-applicable criterion, identify its implementation/result, actual check/evidence,
-and remaining limitation or blocker. Reuse criterion labels in the existing
-SPEC/TODO/evidence record; do not create a duplicate mandatory ledger. A passing
-test suite supports only its covered claims. Do not narrow the requested result
-to fit the tests or count a declared command as executed evidence.
+Use existing SPEC IDs and records to map every criterion to its result, observed
+evidence and remaining limit. Count only exercised behavior. Preserve the
+requested scope and distinguish planned checks from executed checks.
 
 Keep this inventory concise: criterion -> result/check -> remaining limit.
 Use existing test names or evidence links instead of copying full test output

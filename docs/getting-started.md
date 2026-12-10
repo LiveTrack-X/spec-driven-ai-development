@@ -9,12 +9,12 @@ The fastest path is the expanded
 to [No-Clone Option 1](no-clone-quick-install.md#option-1-give-this-to-your-ai-agent).
 Use that large prompt once for install, upgrade, migration, or repair.
 
-The stable v3.2.4 install sources are pinned by
+The stable v3.3.0 install sources are pinned by
 [`install-sources.json`](../install-sources.json) to immutable behavior baseline
-`04a3e24569758237b702c5a2fbc6094a186d6cb0`. See the
-[v3.2.4 release notes](releases/v3.2.4.md) for the bounded change and evidence.
-The seven adapter/Mini source files are unchanged and reuse that earlier commit;
-the pin does not identify the entire 3.2.4 checkout or its optional receipt tools.
+`587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4`. See the
+[v3.3.0 release notes](releases/v3.3.0.md) for the bounded change and evidence.
+The pin covers the seven Mini/adapter files. Doctor, instruction audits and
+the optional receipt tools run from the Protocol source checkout.
 
 ## Choose The Three Controls
 
@@ -50,14 +50,15 @@ git clone https://github.com/LiveTrack-X/spec-driven-ai-development.git
 cd spec-driven-ai-development
 ```
 
-Install exactly one project adapter from the project root:
+From the SDAD checkout, install one adapter into an existing project directory.
+Replace the example destination with the project you want to work on.
 
 ```powershell
-.\scripts\install-agent-adapter.ps1 codex
+.\scripts\install-agent-adapter.ps1 codex -TargetPath "C:\Projects\my-app"
 ```
 
 ```bash
-bash ./scripts/install-agent-adapter.sh codex
+bash ./scripts/install-agent-adapter.sh codex "/path/to/my-app"
 ```
 
 Available targets are Codex (`AGENTS.md`), Claude Code (`CLAUDE.md`), Gemini CLI
@@ -119,9 +120,19 @@ An owner gate and a handoff are conditional branches. A review-worthy unit is a
 small, coherent evidence slice; a packet may contain related units. Do not stop
 for every micro-task inside an approved packet.
 
-Before editing, define the validation contract and evidence limit. At the end,
-report changed files, checks, limits, documents actually read, owner decision
-needed, and evidence-ready status. Evidence-ready is not owner acceptance.
+For example, a request to fix a CSV export might require the exported file to
+reopen with the original column names and row count. Give the agent that
+criterion and a representative input. It can choose the tools and check the
+result through the normal export command. Report the observed row count and
+headers, the input used, and any untested cases. If the result depends on a
+customer file you cannot access, keep that criterion open and finish any
+independent, authorized checks.
+
+When an agent repeatedly performs the same lookup or requests a reviewer at
+each step, inspect the project instructions. From a 3.3 checkout, run
+`python scripts/sdad.py instruction-audit "/path/to/my-app/AGENTS.md"` on the
+file your agent reads. Use the suggestions to select a change and compare the
+result on the same task. See the [instruction audit guide](instruction-audit.md).
 
 ## Diagnose With SDAD Doctor
 
@@ -130,14 +141,14 @@ that adopts the `sdad-state.yaml` contract:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
 ```
 
 Replace `<SDAD_CHECKOUT>` with the actual checkout path. A shell-neutral wrapper
 may resolve an operator-configured checkout; do not present PowerShell `$env:`
 syntax as portable validation.
 
-The guard identifies Doctor version 3.2.4. Doctor version, state schema version,
+The guard identifies Doctor version 3.3.0. Doctor version, state schema version,
 and report schema version are separate. Existing v1 JSON calls remain schema 1;
 guarded/state-v2 calls use schema 2. `root` and `state_version` may be null when
 state cannot be loaded. `--json` emits exactly one versioned JSON document.

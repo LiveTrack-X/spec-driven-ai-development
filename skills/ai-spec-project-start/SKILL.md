@@ -188,33 +188,10 @@ Use force/replace only with owner authorization and preserve rollback behavior.
 
 ### 6. Bootstrap The Progressive Control Plane
 
-For Standard or Full, create the files defined by
-[references/starter-templates.md](references/starter-templates.md). The fixed
-startup path is:
-
-1. tool adapter;
-2. `sdad-state.yaml`;
-3. `docs/INDEX.md`;
-4. current source/tests/runtime state;
-5. only documents or policy/playbook headings routed for the active packet.
-
-Do not make the full rulebook, archives, old handoffs, or optional evidence
-files mandatory startup reads.
-
-Keep roles singular:
-
-- adapter: always-loaded safety and execution kernel;
-- `sdad-state.yaml`: current scale, execution scope, packet, gates, validation,
-  validation identity, and routed docs;
-- `docs/INDEX.md`: trigger-to-file routing only;
-- operating rules: durable policy loaded by heading;
-- playbooks: procedures loaded on demand;
-- SPEC/TODO/findings/notes: current authoritative work state;
-- current handoff: optional continuity only;
-- evidence/claim files: created only for an active claim.
-
-If required files already exist, inspect and merge. Do not silently replace
-project-specific paths, commands, decisions, or constraints.
+For Standard or Full, use the [starter templates](references/starter-templates.md#minimum-standard-tree)
+to identify the required files. The [control-plane table](references/starter-templates.md#single-responsibility-control-plane)
+defines what belongs in each one. Create optional records when the active packet needs them.
+Merge with existing controls, preserving project-specific paths, commands, decisions, and constraints.
 
 ### 7. Normalize And Bind The Work Packet
 

@@ -37,7 +37,7 @@ from sdad_validator.project_view import (  # noqa: E402
 )
 
 
-DOCTOR_VERSION = "3.2.4"
+DOCTOR_VERSION = "3.3.0"
 LEGACY_REPORT_SCHEMA_VERSION = 1
 REPORT_SCHEMA_VERSION = 2
 _CORE_VERSION = re.compile(
@@ -127,6 +127,14 @@ def _parser(stdout: TextIO) -> _ArgumentParser:
         metavar="VERSION",
         help="require one exact Doctor core version",
     )
+    audit = commands.add_parser(
+        "instruction-audit",
+        help="suggest revisions to unconditional agent instructions",
+        allow_abbrev=False,
+        stdout=stdout,
+    )
+    audit.add_argument("file", metavar="FILE", help="one local UTF-8 .md or .mdc file (absolute or relative, without ..)")
+    audit.add_argument("--json", action="store_true", help="emit a JSON advisory")
     return parser
 
 
@@ -403,13 +411,30 @@ def run_cli(
     stdout: TextIO | None = None,
     stderr: TextIO | None = None,
 ) -> int:
-    """Run one diagnosis and render its result to the selected streams."""
+    """Run the requested check and render its result to the selected streams."""
 
     raw_arguments = list(sys.argv[1:] if arguments is None else arguments)
     output = stdout if stdout is not None else sys.stdout
     errors = stderr if stderr is not None else sys.stderr
     json_mode = _explicit_flag(raw_arguments, "--json")
     strict = _explicit_flag(raw_arguments, "--strict")
+
+    if raw_arguments[:1] == ["instruction-audit"]:
+        from sdad_instruction_audit import audit_file, render_advisory
+
+        try:
+            args = _parser(output).parse_args(raw_arguments)
+            advisory = audit_file(Path(args.file))
+        except _HelpRequested:
+            return 0
+        except (_InvalidInvocation, ValueError, OSError, RuntimeError) as exc:
+            if json_mode:
+                output.write(_json_text({"schema_version": 1, "advisory_only": True, "error": str(exc)}))
+            else:
+                errors.write(f"Instruction audit error: {exc}\n")
+            return 2
+        output.write(_json_text(advisory) if args.json else render_advisory(advisory))
+        return 0
 
     if raw_arguments == ["--version"]:
         output.write(DOCTOR_VERSION + "\n")

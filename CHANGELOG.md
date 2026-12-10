@@ -4,6 +4,20 @@
 
 - No unreleased changes recorded.
 
+## 3.3.0 - 2026-12-10
+
+- Give agents observable completion criteria, room to choose permitted tools,
+  and explicit reasons for delegation and independent review across all six
+  full adapters and both Mini templates.
+- Add the optional local `instruction-audit` command to identify common English
+  and Korean instruction patterns and suggest changes for review.
+- Shorten bootstrap and adapter documentation by pointing to existing templates
+  and the adapter consistency check. Compare two versions of the completion
+  instructions on a release-evidence task before adopting the shorter one.
+- Clarify the install destination and walk through a CSV export from request to
+  verification. Existing State v1/v2 projects can adopt the instructions without
+  a state migration. See the [3.3.0 release notes](docs/releases/v3.3.0.md).
+
 ## 3.2.4 - 2026-09-20
 
 - Clarify how linked open work relates to required external criteria and separate

@@ -2,9 +2,9 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-状态：`3.2.4` 稳定文档/软件包版本。
+状态：`3.3.0` 源码检出版本。可在本地运行 `instruction-audit` 检查智能体指令。
 
-请参阅 [3.2.4 发布说明](docs/releases/v3.2.4.md)和
+请参阅 [3.3.0 发布说明](docs/releases/v3.3.0.md)和
 [可选验证记录与关联预览](docs/verification-receipts.md)。此工具从 Protocol
 源码检出目录运行。Inspector 0.0.5 内置的是独立验证过的 Doctor 3.2.3，
 两者的版本和适用范围不同。

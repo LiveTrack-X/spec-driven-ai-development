@@ -7,7 +7,7 @@ implemented.
 
 Use any method. Keep scope, evidence, and owner authority clear.
 
-Status: `3.2.4` stable documentation/package release.
+Status: `3.3.0` source checkout with a local instruction audit.
 
 Effectiveness depends on project fit, owner discipline, and evidence quality.
 
@@ -211,8 +211,8 @@ migration, destructive action, real user data, auth, money, security, rollback,
 production claim, or other owner-controlled gates.
 
 For Mini SDAD, fetch this exact template:
-https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/templates/mini-sdad/MINI-SDAD.md
-Expected SHA-256: 0bd02d52289bf92607520bec6ef3e08715ec91f586350ba31dda5cdb1d1db7b6
+https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/templates/mini-sdad/MINI-SDAD.md
+Expected SHA-256: 7a772777f4c82722bb3b9492ed1df890b0a2dae985d72a0213a9d224c50d13b9
 
 Before fetching, state that you are installing Mini SDAD and explain why this
 scale was chosen.
@@ -241,12 +241,12 @@ Codex / Claude Code / Gemini CLI / Cursor / Copilot Chat / Generic.
 Claude Code means the local/CLI coding tool with project filesystem access. It
 does not mean Claude.ai chat.
 
-- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 9946d883e6db07d451af0d36b32612f41b1454b0c67c58c4876fd025e4e7c8ce
-- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 851e490c692b9f94e5ca2a1a7b9b2caa3cf1e3c1aafb21622118881ea2007c7d
-- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 0d7946490844cc32a7216e541c52d35207d487f6eca0df1356da832f16f4fac8
-- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 0d90f97d84b18c9df3a20df914bc78c0ba4aed43e557db50d2e3064d8f5aa6e2
-- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 0cb0d19f3e30539b483a770baab39f42797e5bf8cd639a53893003b2bd3cf745
-- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 8cb0eaac6f0c4606b92a669413fefb70b36ee8726bfe9b655a47b38adb96b8d9
+- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf
+- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d
+- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1
+- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a
+- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7
+- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006
 
 Before saving the adapter:
 1. show me the source URL,
@@ -415,7 +415,7 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
 separate contracts. The version guard identifies the Doctor code being run.
@@ -452,12 +452,11 @@ makes it immutable. Use `/main/` only when you explicitly want the latest,
 unpinned instructions, and record the chosen revision in setup notes. See
 [install-sources.json](install-sources.json) for the canonical revision/path/hash
 contract and [docs/known-limitations.md](docs/known-limitations.md) for its limits.
-See [the v3.2.4 release notes](docs/releases/v3.2.4.md) for the bounded change,
+See [the v3.3.0 release notes](docs/releases/v3.3.0.md) for the bounded change,
 compatibility, and verification record.
-The seven pinned Mini/adapter source files are reused unchanged from their
-earlier immutable commit. Doctor 3.2.4 and the optional
-[verification receipt collector/connection preview](docs/verification-receipts.md)
-require the corresponding source checkout; the no-clone pin does not install them.
+The no-clone manifest covers seven Mini/adapter source files. Use the Protocol
+source checkout for Doctor 3.3.0, the optional `instruction-audit` command and
+the [verification receipt tools](docs/verification-receipts.md).
 
 ## Diagnose Stateful Projects
 
@@ -465,7 +464,7 @@ Use a real SDAD checkout for a stateful Standard or Full project:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
 ```
 
 Doctor version, state schema version, and report schema version are separate
@@ -657,7 +656,7 @@ evidence or handoff records required by the current claim.
 - [Meta-Harness Method](docs/field-notes/meta-harness-method.md)
 - [Known Limitations](docs/known-limitations.md)
 - [Security](SECURITY.md)
-- [Stable v3.2.4 release notes](docs/releases/v3.2.4.md)
+- [v3.3.0 release notes](docs/releases/v3.3.0.md)
 - [Historical v3.2.1 release notes](docs/releases/v3.2.1.md)
 - [Historical v3.2.0 release notes](docs/releases/v3.2.0.md)
 - [Historical v3.1.0 release notes](docs/releases/v3.1.0.md)

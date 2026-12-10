@@ -56,23 +56,8 @@ is used.
 
 ## Runtime Contract
 
-Adapters keep only high-signal rules:
-
-- load state and INDEX before optional guidance;
-- treat `routed_docs` as eligible selections, never a full-read list;
-- infer the scale, execution scope, and owner gates from repository evidence;
-- default Mini to `unit` and Standard/Full to `packet`;
-- use Plan -> Route -> Implement -> Verify -> Report, branching to an owner gate
-  or handoff only when triggered;
-- separate validation evidence, owner authorization, and owner acceptance;
-- record each durable fact in its single authoritative home;
-- delegate packet, objective, scope, routes, validation, gates, stop condition,
-  and report requirements because a worker may not inherit parent context;
-- keep archives, logs, generated artifacts, databases, and authorized private
-  data behind bounded reads.
-
-The canonical runtime kernel is
-`templates/project-control-files/AGENTS.md`. Render every adapter with:
+The six adapters are rendered from the [runtime kernel](../templates/project-control-files/AGENTS.md).
+Change shared instructions there and regenerate the adapter files:
 
 ```bash
 python scripts/render_agent_surfaces.py --write

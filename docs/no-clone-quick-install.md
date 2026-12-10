@@ -53,11 +53,12 @@ files from different revisions. A full 40-character commit SHA provides the
 stable baseline; `/main/` is only for intentionally testing changing content.
 
 [install-sources.json](../install-sources.json) is the canonical
-revision/path/hash contract. Pins use the stable v3.2.4 release source baseline; keep
+revision/path/hash contract. Pins use the stable v3.3.0 release source baseline; keep
 the revision, source path, and checksum from that one manifest together.
-The seven adapter/Mini files are unchanged from the earlier pinned commit and
-are reused by 3.2.4. This pin does not identify the complete 3.2.4 checkout,
-updated operating rules, Doctor or optional receipt tools.
+The pin identifies the seven 3.3 Mini and adapter files. The checkout also
+contains Doctor, the instruction audit and the receipt tools. When working
+from an unpublished checkout, use its local installer. The raw URLs become
+available after the pinned commit is published.
 
 ## Option 1: Give This To Your AI Agent
 
@@ -165,8 +166,8 @@ migration, destructive action, real user data, auth, money, security, rollback,
 production claim, or other owner-controlled gates.
 
 For Mini SDAD, fetch this exact template:
-https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/templates/mini-sdad/MINI-SDAD.md
-Expected SHA-256: 0bd02d52289bf92607520bec6ef3e08715ec91f586350ba31dda5cdb1d1db7b6
+https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/templates/mini-sdad/MINI-SDAD.md
+Expected SHA-256: 7a772777f4c82722bb3b9492ed1df890b0a2dae985d72a0213a9d224c50d13b9
 
 Before fetching, state that you are installing Mini SDAD and explain why this
 scale was chosen.
@@ -195,12 +196,12 @@ Codex / Claude Code / Gemini CLI / Cursor / Copilot Chat / Generic.
 Claude Code means the local/CLI coding tool with project filesystem access. It
 does not mean Claude.ai chat.
 
-- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 9946d883e6db07d451af0d36b32612f41b1454b0c67c58c4876fd025e4e7c8ce
-- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 851e490c692b9f94e5ca2a1a7b9b2caa3cf1e3c1aafb21622118881ea2007c7d
-- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 0d7946490844cc32a7216e541c52d35207d487f6eca0df1356da832f16f4fac8
-- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 0d90f97d84b18c9df3a20df914bc78c0ba4aed43e557db50d2e3064d8f5aa6e2
-- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 0cb0d19f3e30539b483a770baab39f42797e5bf8cd639a53893003b2bd3cf745
-- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/04a3e24569758237b702c5a2fbc6094a186d6cb0/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 8cb0eaac6f0c4606b92a669413fefb70b36ee8726bfe9b655a47b38adb96b8d9
+- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf
+- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d
+- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1
+- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a
+- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7
+- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006
 
 Before saving the adapter:
 1. show me the source URL,
@@ -369,7 +370,7 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.2.4 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
 separate contracts. The version guard identifies the Doctor code being run.
@@ -406,15 +407,15 @@ Change `$adapter = "codex"` if you use another tool.
 ```powershell
 $ErrorActionPreference = "Stop"
 $adapter = "codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-$revision = "04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.4 baseline
+$revision = "587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4" # stable v3.3.0 baseline
 $base = "https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 $files = @{
-  "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "9946d883e6db07d451af0d36b32612f41b1454b0c67c58c4876fd025e4e7c8ce")
-  "claude-code" = @("adapters/claude-code/CLAUDE.md", "CLAUDE.md", "851e490c692b9f94e5ca2a1a7b9b2caa3cf1e3c1aafb21622118881ea2007c7d")
-  "gemini-cli" = @("adapters/gemini-cli/GEMINI.md", "GEMINI.md", "0d7946490844cc32a7216e541c52d35207d487f6eca0df1356da832f16f4fac8")
-  "cursor" = @("adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc", ".cursor/rules/spec-driven-ai-development.mdc", "0d90f97d84b18c9df3a20df914bc78c0ba4aed43e557db50d2e3064d8f5aa6e2")
-  "github-copilot" = @("adapters/github-copilot/.github/copilot-instructions.md", ".github/copilot-instructions.md", "0cb0d19f3e30539b483a770baab39f42797e5bf8cd639a53893003b2bd3cf745")
-  "generic" = @("adapters/generic/AI-SESSION-INSTRUCTIONS.md", "AI-SESSION-INSTRUCTIONS.md", "8cb0eaac6f0c4606b92a669413fefb70b36ee8726bfe9b655a47b38adb96b8d9")
+  "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf")
+  "claude-code" = @("adapters/claude-code/CLAUDE.md", "CLAUDE.md", "22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d")
+  "gemini-cli" = @("adapters/gemini-cli/GEMINI.md", "GEMINI.md", "17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1")
+  "cursor" = @("adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc", ".cursor/rules/spec-driven-ai-development.mdc", "6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a")
+  "github-copilot" = @("adapters/github-copilot/.github/copilot-instructions.md", ".github/copilot-instructions.md", "052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7")
+  "generic" = @("adapters/generic/AI-SESSION-INSTRUCTIONS.md", "AI-SESSION-INSTRUCTIONS.md", "9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006")
 }
 if (-not $files.ContainsKey($adapter)) { throw "Unknown adapter: $adapter" }
 $source, $target, $expectedSha256 = $files[$adapter]
@@ -470,38 +471,38 @@ Change `adapter="codex"` if you use another tool.
 ```bash
 set -euo pipefail
 adapter="codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-revision="04a3e24569758237b702c5a2fbc6094a186d6cb0" # stable v3.2.4 baseline
+revision="587a7de3d604f7b7a4c4386ef991eb9acd6dd2b4" # stable v3.3.0 baseline
 base="https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 case "$adapter" in
   codex)
     source="adapters/codex/AGENTS.md"
     target="AGENTS.md"
-    expected_sha256="9946d883e6db07d451af0d36b32612f41b1454b0c67c58c4876fd025e4e7c8ce"
+    expected_sha256="4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf"
     ;;
   claude-code)
     source="adapters/claude-code/CLAUDE.md"
     target="CLAUDE.md"
-    expected_sha256="851e490c692b9f94e5ca2a1a7b9b2caa3cf1e3c1aafb21622118881ea2007c7d"
+    expected_sha256="22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d"
     ;;
   gemini-cli)
     source="adapters/gemini-cli/GEMINI.md"
     target="GEMINI.md"
-    expected_sha256="0d7946490844cc32a7216e541c52d35207d487f6eca0df1356da832f16f4fac8"
+    expected_sha256="17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1"
     ;;
   cursor)
     source="adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc"
     target=".cursor/rules/spec-driven-ai-development.mdc"
-    expected_sha256="0d90f97d84b18c9df3a20df914bc78c0ba4aed43e557db50d2e3064d8f5aa6e2"
+    expected_sha256="6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a"
     ;;
   github-copilot)
     source="adapters/github-copilot/.github/copilot-instructions.md"
     target=".github/copilot-instructions.md"
-    expected_sha256="0cb0d19f3e30539b483a770baab39f42797e5bf8cd639a53893003b2bd3cf745"
+    expected_sha256="052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7"
     ;;
   generic)
     source="adapters/generic/AI-SESSION-INSTRUCTIONS.md"
     target="AI-SESSION-INSTRUCTIONS.md"
-    expected_sha256="8cb0eaac6f0c4606b92a669413fefb70b36ee8726bfe9b655a47b38adb96b8d9"
+    expected_sha256="9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006"
     ;;
   *)
     echo "Unknown adapter: $adapter" >&2
@@ -570,9 +571,9 @@ echo "Next prompt: Read $target_path and bootstrap this project with the SDAD Pr
 
 ## After The Installer
 
-Check the capability disclosed above. The stable v3.2.4 manifest declares
+Check the capability disclosed above. The stable v3.3.0 manifest declares
 `progressive_control_plane=true`, so the prompt below applies to both a local
-v3.2.4 checkout and its pinned no-clone sources. Keep the revision, source path,
+v3.3.0 checkout and its pinned no-clone sources. Keep the revision, source path,
 and checksum from one manifest together.
 
 Open your AI coding tool in the target project and say:
