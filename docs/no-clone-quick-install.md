@@ -145,9 +145,9 @@ Common intents:
 - "adopt this", "use this", "implement this" -> current change-request intent.
 - "asks too often", "runs ahead" -> execution-scope or owner-gate tuning.
 
-Classify the whole utterance: a clear imperative authorizes only its named
-action and boundary; a question, hypothetical, quotation, negation, or
-review/reference-only request does not authorize the action it mentions.
+A clear request such as “Could you fix saving?” authorizes the named repair.
+An information question, hypothetical, quotation, negation, or review/reference-only
+request does not authorize the action it mentions.
 
 Treat narrative modifiers as routing signals, not automatic scope expansion.
 "Carefully" increases inspection depth, "fully" continues to evidence-ready for

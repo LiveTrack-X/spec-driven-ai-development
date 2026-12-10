@@ -18,8 +18,8 @@ Keep/Refine/Merge/Retire decision; prefer refining existing controls.
 
 A current applicable owner instruction overrides older direction. Stop affected
 work, re-enter Plan/Route, and update SPEC/state before continuing; review/reference stays read-only.
-A clear imperative authorizes only its named action/boundary; questions,
-hypotheticals, quotations, negations, and reference-only requests do not.
+A clear request such as “Could you fix saving?” authorizes the named repair.
+Information questions, hypotheticals, quotations, negations, and reference-only requests do not.
 
 Current source/tests beat stale history. Owner decisions control scope, risk,
 irreversible actions, and acceptance. Keep

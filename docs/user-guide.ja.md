@@ -63,9 +63,9 @@ Unresolved question: none
 "carefully"、"fully"、"quickly" などの修飾語は review depth や圧縮度を変えるだけで、
 scope を拡張しません。`evidence-ready` も Owner が受け入れるまでは最終完了ではありません。
 現在適用される Owner 指示は以前の方向より優先されます。方向が変わったら影響を受ける
-作業を止め、Plan -> Route に戻って SPEC/state を整合させます。明確な命令文が許可するのは
-指定された action と boundary だけです。質問、仮定、引用、否定、review/reference-only
-request は、そこで言及された action を許可しません。
+作業を止め、Plan -> Route に戻って SPEC/state を整合させます。「保存の不具合を直してもらえますか？」は
+その修正を依頼しています。「なぜ保存に失敗するのですか？」は説明を求めています。
+許可は依頼された作業の範囲に限られます。仮定、引用、否定、レビュー・参照のみの依頼は、そこで言及された操作を許可しません。
 
 ## 1 つの作業ループ
 

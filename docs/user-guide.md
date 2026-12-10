@@ -91,11 +91,10 @@ A current owner instruction that redirects the work overrides an older owner
 direction. The AI should stop affected old work, re-enter Plan -> Route, and
 persist the new direction before resuming a stateful implementation. A request
 to review, compare, explain, or use a SPEC only as reference stays read-only.
-An explicit command authorizes only the named direction, acceptance, or
-protected action for its stated boundary; it should not be asked again. It does
-not waive evidence, prerequisites, tool policy, or a different protected action.
-A question, hypothetical, quotation, negation, or review/reference-only request
-does not authorize the action it mentions.
+A clear action request authorizes only the named action within its stated boundary.
+“Could you fix saving?” authorizes the repair. “Why does saving fail?” asks for an explanation.
+Keep existing scoped authorization, prerequisites, tool policy, and protected-action gates.
+A hypothetical, quotation, negation, or review/reference-only request does not authorize the action it mentions.
 
 ## State V2 At A Glance
 

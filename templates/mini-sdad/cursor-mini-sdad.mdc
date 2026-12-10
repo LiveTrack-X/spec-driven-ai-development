@@ -62,8 +62,8 @@ ordinary wording and the current project state.
 - "handoff", "continue later", or "lost context" -> handoff intent.
 - "asks too often" or "runs ahead" -> execution-scope or owner-gate tuning intent.
 
-A clear imperative authorizes only its named action/boundary. A question,
-hypothetical, quotation, negation, or review/reference-only request does not.
+A clear action request (e.g. “Could you fix saving?”) authorizes only its named action/boundary.
+An information question, hypothetical, quotation, negation, or review/reference-only request does not.
 
 If the request implies release, migration, real user data, auth, money,
 security, destructive action, rollback, production claim, or owner risk

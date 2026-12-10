@@ -147,9 +147,9 @@ Route ordinary requests by intent:
 - current change request: "adopt this", "use this", "implement this",
 - execution control: "asks too often", "runs ahead".
 
-Classify the whole utterance. A clear imperative authorizes only its named
-action and boundary; a question, hypothetical, quotation, negation, or
-review/reference-only request does not authorize the action it mentions.
+A clear request such as “Could you fix saving?” authorizes the named repair.
+An information question, hypothetical, quotation, negation, or review/reference-only
+request does not authorize the action it mentions.
 
 Treat narrative modifiers as routing signals, not automatic scope expansion.
 "Carefully", "thoroughly", or "audit the whole flow" increases inspection depth

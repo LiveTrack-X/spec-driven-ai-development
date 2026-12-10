@@ -19,7 +19,10 @@ class WorkflowClarityTests(unittest.TestCase):
     def test_missing_safety_and_reuse_boundaries_fail(self):
         cases = (
             ("docs/INDEX.md", "Repairs cannot\nbypass gates.", "Repairs may bypass gates."),
-            ("docs/INDEX.md", "Questions permit no writes.", "Questions permit writes."),
+            ("docs/INDEX.md", "reuse scoped authorization.", "reuse scoped authorization. Questions permit no writes."),
+            ("docs/INDEX.md", "| none | state/evidence/handoff writes", "| affected work | state/evidence/handoff writes"),
+            ("docs/INDEX.md", "| scoped work/evidence/state |", "| none |"),
+            ("docs/INDEX.md", "| decision/evidence | unauthorized external execution", "| external execution | decision/evidence"),
             ("docs/Repository-Operating-Rules.md", "keep that criterion incomplete", "ignore that criterion"),
             ("docs/Repository-Operating-Rules.md", "Never narrow acceptance", "Narrow acceptance"),
             ("docs/Repository-Operating-Rules.md", "Do not choose `ai_complete`", "Choose `ai_complete`"),
@@ -38,6 +41,15 @@ class WorkflowClarityTests(unittest.TestCase):
                 with mock.patch.object(validator, "read", side_effect=lambda p: content.replace(old, new) if p == path else original_read(p)):
                     with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                         validator.validate_workflow_clarity_contract()
+
+    def test_question_examples_may_be_rephrased_without_changing_write_routes(self):
+        path = "templates/project-control-files/docs/INDEX.md"
+        original_read = validator.read
+        changed = original_read(path).replace("Could you fix saving?", "Would you repair the export?")
+        changed = changed.replace("Why does saving fail?", "Why did the export fail?")
+        changed = changed.replace("reuse scoped authorization.", "reuse scoped authorization. Information questions permit no writes.")
+        with mock.patch.object(validator, "read", side_effect=lambda p: changed if p == path else original_read(p)):
+            validator.validate_workflow_clarity_contract()
 
     def test_reporting_omits_ritual_without_omitting_evidence_limits(self):
         content = validator.read("templates/project-control-files/AGENTS.md")

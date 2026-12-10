@@ -4333,11 +4333,26 @@ def validate_templates() -> None:
 def validate_workflow_clarity_contract() -> None:
     """Check routed guidance, not model compliance or semantic correctness."""
     base = "templates/project-control-files/"
+    working_route = _markdown_section(read(base + "docs/INDEX.md"), "## Working Route", 2)
+    if re.search(r"(?:^|[.!?])\s*questions permit no writes\b", working_route, re.I | re.M):
+        fail("Working Route applies a blanket write ban to question-form requests")
+    # Check write destinations in their own rows. Example wording can change.
+    rows = [
+        [cell.strip() for cell in line.strip("|").split("|")]
+        for line in working_route.splitlines() if line.startswith("|")
+    ]
+    for intent, destination in (
+        ("Explain", "none"),
+        ("Implement/fix", "scoped work/evidence/state"),
+        ("Protected action/owner decision", "decision/evidence"),
+    ):
+        updates = [row[2] for row in rows if len(row) == 4 and row[0].partition("(")[0].strip() == intent]
+        if updates != [destination]:
+            fail(f"Working Route: expected one {intent} row with update destination {destination!r}")
     contracts = (
         ("docs/INDEX.md", "## Working Route", [
             ("combine rows", "without duplicate reads", "changed facts"),
-            ("repairs cannot bypass gates", "questions permit no writes"),
-            ("explain", "none", "state/evidence/handoff writes"),
+            ("repairs cannot bypass gates", "unauthorized external execution"),
             ("recording authorized", "implementation/status promotion"),
         ]),
         ("docs/Repository-Operating-Rules.md", "### Completion Interpretation", [

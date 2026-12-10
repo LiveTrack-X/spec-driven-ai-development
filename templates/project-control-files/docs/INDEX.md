@@ -4,22 +4,22 @@ Status: Active
 
 ## First Read
 
-1. Read `../sdad-state.yaml` for scale, packet, gates, checks, and routes.
-2. Read this table; inspect current source/tests/runtime.
-3. Intent selects a path/heading/section/match, not a full read.
+1. Read `../sdad-state.yaml` for scale, packet, gates, checks and routes.
+2. Route by intent and inspect current source/tests/runtime.
+3. Read only the selected path/heading/section/match.
 
 Do not load rules/history/evidence by default.
 
 ## Working Route
 
 Combine rows without duplicate reads; update only changed facts. Repairs cannot
-bypass gates. Inspect before asking; reuse scoped authorization. Questions permit no writes.
+bypass gates. Inspect before asking and reuse scoped authorization.
 
 | Intent | Read now | Update if changed | Normally omit |
 | --- | --- | --- | --- |
-| Explain | relevant source/tests/SPEC | none | state/evidence/handoff writes |
+| Explain (“Why does saving fail?”) | relevant source/tests/SPEC | none | state/evidence/handoff writes |
 | Review/audit | target, SPEC, active findings | findings if recording authorized | implementation/status promotion |
-| Implement/fix | SPEC, source/tests, linked TODO/findings | affected work/evidence/state | notes/ADR without a decision |
+| Implement/fix (“Could you fix saving?”) | SPEC, source/tests, linked TODO/findings | scoped work/evidence/state | notes/ADR without a decision |
 | Correct; new/conflicting SPEC | owner request, active SPEC, affected code/tests | adopted SPEC/work/evidence/state | unrelated criteria/history |
 | Docs cleanup | target, current constraints, inbound links | affected docs/links | unrelated functional tests |
 | Resume/handoff | current request/state/SPEC/source; checkpoint | changed facts | routine handoff/replay |
@@ -71,5 +71,5 @@ Checkpoint means last resume record, not live state or authority.
 
 ## Maintenance
 
-Keep routing-only and current controls short; preserve open work and archive
-closed history. At handoff, report docs changed/checked and checks run.
+Keep routes short. Preserve open work and archive closed history.
+At handoff, report docs changed/checked and checks run.

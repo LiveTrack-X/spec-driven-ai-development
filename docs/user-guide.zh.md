@@ -62,8 +62,8 @@ Unresolved question: none
 “carefully”“fully”“quickly”等修饰词只改变评审深度或压缩程度，不会扩大 scope。
 即使达到 `evidence-ready`，在 Owner 验收前也不是最终完成。
 当前适用的 Owner 指令优先于旧方向。方向改变时，应停止受影响的工作，返回 Plan -> Route，
-并重新对齐 SPEC/state。明确的祈使命令只授权其点名的 action 与 boundary；问题、假设、引用、
-否定句或 review/reference-only 请求，不授权其中提到的 action。
+并重新对齐 SPEC/state。“能帮我修复保存问题吗？”授权修复该问题。“为什么保存会失败？”只要求解释。
+授权范围限于所请求的操作。假设、引用、否定以及仅供审查或参考的请求，都不授权执行其中提到的操作。
 
 ## 一个工作循环
 
