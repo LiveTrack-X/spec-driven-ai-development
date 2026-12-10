@@ -37,7 +37,7 @@ bypass gates. Inspect before asking; reuse scoped authorization. Questions permi
 - gates/claims/reuse: `sdad/playbooks/evidence-and-risk-gates.md`;
   reuse section: `Evidence Freshness And Invalidation`;
 - records/handoff: `sdad/playbooks/documentation-and-handoff.md`;
-- adaptive rules/harness/eval: `sdad/playbooks/advanced-extensions.md`.
+- instruction audits/adaptive rules/harness/eval: `sdad/playbooks/advanced-extensions.md`.
 
 ## Write Route
 

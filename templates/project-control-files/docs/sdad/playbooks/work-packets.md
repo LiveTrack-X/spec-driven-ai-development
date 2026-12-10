@@ -40,9 +40,9 @@ and review/reference-only requests do not authorize their mentioned actions.
 
 Every packet or delegated assignment records:
 
-- the desired outcome or objective and its acceptance boundary;
+- the desired outcome, why it matters, and its observable acceptance boundary;
 - the exact state-declared active SPEC, baseline, authority, and reference paths;
-- constraints, allowed scope and non-goals;
+- constraints, including any actual time or spend limit, allowed scope and non-goals;
 - validation commands and the claims each check supports;
 - expected evidence, required evidence, and claim limits;
 - owner gates and stop conditions;

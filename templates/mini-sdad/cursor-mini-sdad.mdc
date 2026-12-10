@@ -74,8 +74,11 @@ owner gates.
 
 Implement only the requested task or the current review-worthy unit.
 
-A review-worthy unit may contain multiple related small tasks. It should be large
-enough that review has meaning, but small enough for one evidence cycle.
+A review-worthy unit groups related tasks around one goal. Name the observable
+result that meets it. Choose permitted tools and steps within scope and any
+known time or cost limits. Delegate when splitting the work helps meet the goal.
+Seek independent review when the risk warrants it. Apply the scale rules above
+for multiple AI tools or reviewers.
 
 The default execution boundary is the current `unit`. Treat it as one small
 approved boundary: complete it, report evidence-ready status, and ask only at
@@ -96,8 +99,11 @@ Stop and ask the owner only when:
   execution boundary, protected action/gate, or claim boundary,
 - expansion is unrequested or ambiguous, or an irreversible action remains
   unauthorized,
-- verification is blocked or impossible,
+- a blocked check or missing prerequisite needs an owner decision,
 - current evidence conflicts with the requested plan.
+
+Repair failed checks within scope. If a check remains blocked, report the gap
+and hold the dependent claim or action. Continue independent authorized work.
 
 If the unit is fuzzy, inspect available repository evidence before asking the
 owner. Ask only the next blocking clarification question and include the AI's

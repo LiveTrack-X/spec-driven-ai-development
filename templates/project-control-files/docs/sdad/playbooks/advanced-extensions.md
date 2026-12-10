@@ -3,7 +3,7 @@
 Status: On demand
 Trigger: repeated eval loop, adaptive-rule portability, harness optimization,
 self-improving agent loop, retrieval/memory tuning, scheduled loop, or
-model-routing experiment
+model-routing experiment, or instruction audit
 
 Do not add an advanced control surface because it is interesting. Require:
 
@@ -30,6 +30,29 @@ Prefer isolated exploration for one-off research, a skill/playbook for repeated
 procedure, deterministic validation for required guarantees, and reviewed
 project memory for durable decisions. Remove the extension when its maintenance
 cost exceeds the measured benefit.
+
+## Reviewing agent instructions
+
+Review instructions when a model or tool changes, a failure recurs, or a trace
+shows repeated work. Start with the rule implicated by the change or failure.
+
+- Give the outcome, its purpose and a check someone can observe. For an export
+  fix, reopen the exported file and compare its row count and column names to
+  the input. Ask for results, evidence and assumptions in the report.
+- Keep project-specific constraints, permission limits and required
+  dependencies. A publishing step may depend on approval for an exact artifact.
+  Within those boundaries, let the agent choose its tools and the order of work.
+  Share actual remaining time or spend when the runner makes it available.
+- Examine blanket rechecks, prescribed reasoning transcripts, emphatic wording
+  and fixed reviewer roles. Identify what each one protects. Retain a review
+  or repeat a check when it addresses a specific risk, failure or changed input.
+- Compare one rewrite or removal with the current rule on representative tasks.
+  Use the same model, tools, inputs and limits for both versions. Check the
+  acceptance criteria and gates before comparing calls, time or cost. A
+  reproducible failure may be better addressed by a test, lint rule or a tool
+  permission. Keep the local context needed to understand the control.
+
+For the original experiments, see [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/).
 
 ## Adaptive Rule Portability
 

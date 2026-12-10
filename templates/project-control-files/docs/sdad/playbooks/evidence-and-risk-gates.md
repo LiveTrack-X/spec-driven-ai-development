@@ -34,6 +34,11 @@ implementation-independent review when an isolated pass is available. Review the
 acceptance criteria, validation evidence, open findings, and residual risk.
 This is review evidence, not owner acceptance.
 
+Give the reviewer the candidate revision or artifact, the relevant SPEC and the
+checks to inspect. Verify findings against that candidate. After a fix, check
+the affected behavior on the revised candidate. If the available review budget
+ends with a disputed finding, record the open question and hold the dependent claim.
+
 ## Deferred Finding Gate
 
 Before release, production, integration, or a public/package claim, run a

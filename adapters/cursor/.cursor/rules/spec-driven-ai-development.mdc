@@ -25,6 +25,9 @@ for AI-assisted development, not a coding method, agent runtime, or substitute f
 Use Plan -> Route -> Implement -> Verify -> Report; gates and handoffs are triggered.
 For read-only/planning work, omit phase N/A lists; never claim evidence from skipped work.
 Before implementation, compare requested outcomes/constraints with the plan.
+Define observable success for the owner's goal. Choose permitted tools and steps
+within known time or cost limits. Delegate when separable work or independent
+context helps. Match verification and review to the acceptance criteria and risk.
 
 Controls: scale, `execution_scope: unit | packet`, owner gates. Mini: one unit;
 Standard: one packet; Full: gates. Ask-first means no authorization.
