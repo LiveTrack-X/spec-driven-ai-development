@@ -11,6 +11,11 @@
   full adapters and both Mini templates.
 - Add the optional local `instruction-audit` command to identify common English
   and Korean instruction patterns and suggest changes for review.
+- Distinguish information questions from polite requests to make a specific
+  change in the project router, Mini instructions and user guides. Check the
+  permitted updates for explanation, repair and protected-action routes.
+  Doctor now identifies each missing required TODO heading if an agent removes
+  it while closing work.
 - Shorten bootstrap and adapter documentation by pointing to existing templates
   and the adapter consistency check. Compare two versions of the completion
   instructions on a release-evidence task before adopting the shorter one.

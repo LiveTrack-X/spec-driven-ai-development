@@ -280,7 +280,8 @@ For a new Standard or Full bootstrap, create this compact v2 control plane:
    v1 `intensity` or numeric `autonomy`,
 2. make `active_packet` one executable leaf checkpoint and require
    `validation_for` to equal `active_packet.id`,
-3. create or update docs/INDEX.md as a routing-only file,
+3. create or update docs/INDEX.md as a routing-only file. Route information
+   questions to reads or in-memory checks and named repairs to scoped edits,
 4. create or update docs/Repository-Operating-Rules.md and the on-demand
    docs/sdad/playbooks/ files,
 5. create or update SPEC/SPEC-COMPLETE.md,
