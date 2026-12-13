@@ -32,8 +32,8 @@ validation、evidence、unresolved state 与 Owner authority 的一致性。它�
 | 需要多会话、review、TODO、持久 state | Standard | `execution_scope: packet` |
 | 存在 release、migration、security、data、production 风险 | Full | `execution_scope: packet` + 必要 owner gates |
 
-平时用户只需说明目标。AI 应根据 repository 和请求先做推断；只有无法判断的项目会实质改变
-Scale 或 owner gate 时，才提出一个带推荐答案的 blocking 问题。
+通常只需说明目标。AI 会先核对仓库和请求。只有方向、权限、范围、审批条件或证据能支持的结论
+仍有关键疑问时，才会附上建议方案，每次只问一个问题。
 
 推荐的解释报告：
 
@@ -163,8 +163,8 @@ record，填写 `Revises/supersedes`，并移动受影响的 current-claim point
 
 当 SPEC、source、dependency、environment、artifact、gate 或外部结果变化时，长期
 工作必须重新进入 Plan -> Route。只有未完成 objective 与 acceptance 边界都相同时才
-保留原 packet。read-only review 或 planning 可以省略 Implement，但报告必须标明 N/A
-或 blocked 原因，且不能声称获得了被省略 phase 才能产生的 evidence。
+保留原 packet。只读审查或制定计划时，无须逐项列出不适用的步骤。
+如果跳过重要检查或无法执行检查，请说明原因，并将结论限定在实际验证的范围内。
 
 ## Evidence 与声明边界
 
@@ -182,8 +182,8 @@ partial/degraded/unverified behavior、open findings、所需 Owner decision 的
 
 ### AI 在检查 repository 之前就提问
 
-先让它检查 code、tests、active docs、SPEC、TODO、findings、ADR。只有之后仍有会改变 Scale 或
-gate 的不确定项时，才允许提出一个带推荐答案的问题。
+先检查与请求有关的代码、测试和文档。只有在方向、权限、工作范围、审批条件或证据能支持的结论
+仍有关键疑问时，再附上建议方案，每次只问一个问题。
 
 ### 批准请求太多，或 AI 推进太远
 

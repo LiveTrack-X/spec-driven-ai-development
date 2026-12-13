@@ -2,12 +2,17 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-상태: `3.3.0` 정식 릴리스. `instruction-audit`로 에이전트 지침을 점검할 수 있습니다.
+상태: `3.3.1` 정식 릴리스 · [릴리스 노트](docs/releases/v3.3.1.md)
 
-[3.3.0 릴리스 노트](docs/releases/v3.3.0.md)와
-[선택적 검증 기록·연결 미리보기](docs/verification-receipts.md)를 참고하세요.
-이 도구는 Protocol 소스 체크아웃에서 실행합니다. Inspector 0.0.5에 포함된
-Doctor 엔진은 별도로 검증된 3.2.3이며, 버전과 적용 범위를 구분합니다.
+![SDAD Protocol의 계획, 경로 선택, 구현, 검증, 보고와 오너 수락](assets/spec-driven-ai-development-infographic.png)
+
+Protocol 소스에서 [작업에 맞는 경로 한 줄 조회](docs/context-stability.md#select-one-working-route-row),
+[반복되는 Doctor 진단 묶기](docs/doctor-compact.md),
+[검증 기록과 현재 파일 대조](docs/verification-receipts.md#review-one-registered-run),
+[에이전트 지침 점검](docs/instruction-audit.md)을 실행할 수 있습니다.
+
+별도 배포되는 [Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)은
+Protocol 3.3.0의 Doctor를 내장합니다. 새 진단은 이 저장소의 CLI에서 실행하세요.
 
 효과는 프로젝트 적합도, 오너의 운영 규율, evidence 품질에 따라 달라집니다.
 

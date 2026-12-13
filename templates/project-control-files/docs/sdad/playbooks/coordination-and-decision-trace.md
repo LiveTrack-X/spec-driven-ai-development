@@ -36,6 +36,11 @@ compare-and-swap operation, automatic dispatch, or integration guarantee.
 Keep the profile dormant for one agent and one bounded unit or packet unless a
 material decision trace is actually needed.
 
+For read-only research, audits or planning, give reviewers the applicable
+scope and sources and collect their results in the reply. Delegation alone
+does not authorize edits to state, TODO, routes or decisions. Apply the
+record changes below only to work with the corresponding write authority.
+
 When triggered:
 
 1. confirm that the current packet and acceptance boundary authorize the work;

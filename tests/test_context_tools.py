@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -112,6 +114,45 @@ class ContextToolsTests(unittest.TestCase):
         self.assertEqual(files["SPEC/SPEC-COMPLETE.md"]["advice"], "review_compaction")
         self.assertEqual(files["docs/checkpoint.md"]["status"], "ok")
         self.assertNotIn("SPEC/inactive.md", files)
+
+    def test_inventory_does_not_follow_a_state_with_two_leading_boms(self):
+        name = "sdad-state.yaml"
+        state = (ROOT / "templates/project-control-files" / name).read_text(encoding="utf-8")
+        self.put(name, "\ufeff" + state)
+        self.assertIn("SPEC/SPEC-COMPLETE.md", [row["path"] for row in inventory(self.view)["files"]])
+        self.assertEqual(read_page(self.view, name)["lines"][0], "version: 2")
+        self.put(name, "\ufeff\ufeff" + state)
+        result = inventory(self.view)
+        self.assertGreater(result["state_issue_count"], 0)
+        self.assertNotIn("SPEC/SPEC-COMPLETE.md", [row["path"] for row in result["files"]])
+
+    def test_inventory_hash_and_pointers_share_one_state_read(self):
+        name = "sdad-state.yaml"
+        old = "SPEC/SPEC-COMPLETE.md"
+        new = "SPEC/replacement.md"
+        state = (ROOT / "templates/project-control-files" / name).read_text(encoding="utf-8")
+        self.put(name, state)
+        self.put(old, "initial")
+        self.put(new, "replacement")
+        first_digest = hashlib.sha256((self.root / name).read_bytes()).hexdigest()
+        read = self.view.read_bytes
+
+        def change_after_read(path, limit):
+            result = read(path, limit)
+            if path == name:
+                self.put(name, state.replace(old, new))
+            return result
+
+        with patch.object(self.view, "read_bytes", side_effect=change_after_read) as calls:
+            files = {f["path"]: f for f in inventory(self.view)["files"]}
+        self.assertEqual(sum(call.args[0] == name for call in calls.call_args_list), 1)
+        self.assertEqual(files[name]["sha256"], first_digest)
+        self.assertIn(old, files)
+        self.assertNotIn(new, files)
+        refreshed = {f["path"]: f for f in inventory(self.view)["files"]}
+        self.assertIn(new, refreshed)
+        self.assertNotIn(old, refreshed)
+        self.assertNotEqual(refreshed[name]["sha256"], first_digest)
 
 
 if __name__ == "__main__": unittest.main()

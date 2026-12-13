@@ -95,6 +95,7 @@ REQUIRED_FILES = [
     "docs/releases/v3.2.3.md",
     "docs/releases/v3.2.4.md",
     "docs/releases/v3.3.0.md",
+    "docs/releases/v3.3.1.md",
     "docs/field-notes/repository-control-surface-method.md",
     "docs/field-notes/cost-aware-agent-routing-method.md",
     "docs/field-notes/documentation-governance-method.md",
@@ -207,10 +208,10 @@ INSTALL_SOURCE_SURFACES = {
     "docs/no-clone-quick-install.md": INSTALL_SOURCE_KEYS,
     "docs/mini-sdad.md": {"mini"},
 }
-STABLE_RELEASE_VERSION = "3.3.0"
+STABLE_RELEASE_VERSION = "3.3.1"
 STABLE_RELEASE_TAG = f"v{STABLE_RELEASE_VERSION}"
 STABLE_RELEASE_TITLE = f"SDAD {STABLE_RELEASE_TAG}"
-STABLE_RELEASE_DATE = "2026-12-10"
+STABLE_RELEASE_DATE = "2026-12-13"
 STABLE_RELEASE_REVISION = "b3e53b5b8b50196b88c993db90fa92b83689b422"
 STABLE_RELEASE_SOURCES = {
     "mini": {
@@ -3186,13 +3187,16 @@ def validate_templates() -> None:
         "assets/spec-driven-ai-development-infographic.svg",
         "Public overview infographic source",
         [
+            "SPEC-Directed AI Development",
             "Tool adapter",
             "sdad-state.yaml",
             "docs/INDEX.md",
             "Current source/tests",
-            "One routed path",
-            "LEVEL 4 RELEASE GATE",
-            "push -> tag -> publish",
+            "Selected context",
+            "OWNER GATES",
+            "unit or packet",
+            "check permission first",
+            "Match validation_for to the active packet.",
         ],
     )
     validate_mermaid_node_id_consistency("docs/diagrams.md")
@@ -3966,7 +3970,8 @@ def validate_templates() -> None:
         _markdown_section(diagrams, "## Rendered Diagram Assets", 2),
         "Rendered diagram assets",
         [
-            ("assets/spec-driven-ai-development-infographic.png", "3.2"),
+            ("assets/spec-driven-ai-development-infographic.png", "SPEC-Directed AI Development"),
+            ("assets/spec-driven-ai-development-infographic.svg", "State v2"),
             ("assets/sdad-control-loop.archify.png",),
             ("assets/sdad-control-loop.archify.html",),
             ("assets/sdad-control-loop.archify.workflow.json",),

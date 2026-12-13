@@ -46,3 +46,7 @@ Consult this matrix when a source-backed control changes or when designing an
 evaluation. Do not load it during routine startup. Refresh a row's verification
 date only after checking the source and re-evaluating both the adopted decision
 and its limitation.
+
+The [2026-12-13 SDAD and Inspector field note (Korean)](field-notes/sdad-inspector-3.3.ko.md)
+connects later studies with a pre-release 3.3.x receipt review and a proposed user
+comparison. It leaves the verification dates and scope of this matrix intact.

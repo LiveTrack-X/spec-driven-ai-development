@@ -7,7 +7,7 @@ Scope: Current implementation backlog only
 
 1. Keep review findings current.
 2. Finish the smallest useful active SPEC slice.
-3. Keep code, tests, and docs aligned.
+3. Move resolved TODOs and their evidence to Recently Closed. Keep unresolved criteria visible.
 4. Keep release or production-readiness gates explicit when applicable.
 
 ## Active Work

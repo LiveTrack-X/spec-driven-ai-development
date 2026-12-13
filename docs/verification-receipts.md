@@ -16,6 +16,11 @@ receipt and sibling `.json.log` are created exclusively before running anything.
 Existing output/logs and overlap with a declared source are rejected. Nothing
 else is written by the recorder; the command itself can modify files.
 
+Collection defaults to a 300-second timeout. Set `--timeout` to a positive
+value up to 3,600 seconds. The recorder exits 0 for a passed command, 1 for
+any other recorded outcome and 2 for invalid input or a collection error.
+The JSON receipt records the command's own exit code separately.
+
 The command uses `shell=False` and receives no stdin. Its exact argv is stored,
 so never place credentials there. Combined stdout/stderr text is retained only
 when explicitly requested; default `--log-bytes 0` stores no text. The maximum
@@ -95,6 +100,51 @@ evidence for reading; it does not verify requirements, accept work, update TODO,
 or grant execution authority. The existing collection invocation, summary JSON
 and outcome exit codes are unchanged.
 
+## Review one registered run
+
+Use a source checkout that lists `--review-receipt` in its help. After reviewing
+and applying a registration, pass the exact path from State v2 `routed_docs`:
+
+```sh
+python scripts/sdad_evidence.py --project /path/to/project --review-receipt docs/evidence/P1-check-01.json
+```
+
+The command reads just the current state, the selected receipt, its declared
+sources and the retained log. It never runs the recorded command or edits a
+project. It returns JSON without command arguments, file contents or log text.
+The receipt's labels and limits are user-supplied text. Review them before sharing.
+The review emits one compact JSON line with readable Unicode on UTF-8 streams
+and ASCII escapes on other streams. Both forms decode to the same data.
+
+1. Compare `current_packet`, `receipt_packet`, `requirement` and `scope` with the
+   active SPEC. A different packet stays historical even if the bytes match.
+   Separately, `validation_relation` compares the active packet ID with
+   `validation_for` from the same state revision. A `mismatch` corresponds to
+   Doctor's `validation.packet-mismatch`. Review the plan's commands and claims
+   before relying on them for the current packet. The original run can still
+   be `passed` and `current`. A `matched` ID says nothing about coverage of a
+   changed requirement.
+2. Read `outcome` and `exit_code` as the original process result. Check
+   `source_stability` for changes during the run and `files_since_run` for
+   changes after it. For example, a passed CSV check followed by a source edit
+   has `outcome: passed` and `files_since_run: changed`. Recheck the edited
+   behavior before citing that result for the current implementation.
+3. Inspect `sources` for individual reasons. Inspector's raw `source_match`
+   prioritizes changes over unknowns and includes changes during execution.
+   If a file changed during execution, that observation alone leaves its
+   subsequent comparison unknown. A different file can still have a known change.
+4. Check `log_match` against the retained bytes only. If `log.total_bytes` is
+   positive but `log.bytes` is zero, no output text was retained. `truncated`
+   describes retention and `complete` describes whether capture finished.
+
+The read budgets are 64 KiB each for state, receipt and log, 500 state lines,
+2 MiB per source and 16 MiB across sources. A failed read can consume its full
+allowance. Missing or unreadable source/log files yield `unknown`. Invalid or
+unregistered inputs and a changed state or receipt at the final recheck exit
+with code 2 and no report. The reads are sequential observations, not an
+atomic snapshot. Exit 0 means the review ran, including for a failed command.
+Review never grants acceptance or verifies the scope supplied by the author.
+
 ## Shared conformance checks
 
 Protocol owns the versioned synthetic corpus in
@@ -114,3 +164,12 @@ and receipt hashes, applies its exact suggestion only to a temporary fixture,
 then checks Inspector listing, selected and legacy reads, and preview idempotence.
 No receipt command is executed. See the corpus README for intentional updates;
 digest drift must be investigated before its pins are changed.
+
+With an Inspector source checkout that supports `--check-reviews`, add that flag
+to compare each successfully registered run with the Protocol review. The
+candidate Inspector list and selected-record responses include `validation_for`
+and `validation_relation` for the pinned State revision. A legacy project
+with no State v2 plan yields `unknown`. The legacy batch response and receipt
+v1 schema are unchanged. The checker also changes only the plan ID in a
+temporary copy of the current-packet case and confirms a mismatch leaves
+the original observation intact. Omit this flag for the released 3.3.0 pair.

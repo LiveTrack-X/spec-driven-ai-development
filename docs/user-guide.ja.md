@@ -32,9 +32,9 @@ AI の正しさを保証したり、tests、CI、permissions、review を置き�
 | 複数セッション、review、TODO、継続 state が必要 | Standard | `execution_scope: packet` |
 | release、migration、security、data、production risk がある | Full | `execution_scope: packet` + 必要な owner gates |
 
-通常、ユーザーは goal だけを伝えれば十分です。AI は repository と依頼を根拠に先に推論し、
-不明点が Scale や owner gate を実質的に変える場合だけ、推奨案を添えた blocking question を
-1 つ行います。
+通常は目標を伝えるだけで十分です。AI はまずリポジトリと依頼を確認します。
+方針、権限、範囲、承認条件、検証結果から言えることに重大な不明点が残る場合だけ、
+推奨案を添えて一度に一つずつ質問します。
 
 推奨される解釈レポート:
 
@@ -169,8 +169,8 @@ affected claim を hold し、owner reconciliation record がすべての compet
 
 SPEC、source、dependency、environment、artifact、gate、外部結果が変われば Plan ->
 Route に戻ります。同じ未完了 objective と acceptance 境界だけが同じ packet を維持
-できます。read-only review や planning は Implement を省略できますが、N/A または
-blocked の理由を報告し、省略した phase の evidence を主張してはいけません。
+できます。読み取り専用のレビューや計画では、該当しない工程を一つずつ列挙する必要はありません。
+重要な確認を省いた場合や実行できなかった場合は理由を示し、実際に確認した範囲だけを報告します。
 
 ## Evidence と主張の限界
 
@@ -188,8 +188,8 @@ partial/degraded/unverified behavior、open findings、必要な Owner decision 
 
 ### AI が repository を確認する前に質問する
 
-まず code、tests、active docs、SPEC、TODO、findings、ADR を確認させます。その後も Scale や
-gate を変える不明点がある場合だけ、推奨案を添えた質問を 1 つ許可します。
+まず依頼に関係するコード、テスト、文書を調べます。方針、権限、作業範囲、承認条件、
+検証結果から言えることが判断できない場合だけ、推奨案を添えて一度に一つずつ質問します。
 
 ### 承認要求が多すぎる、または AI が進みすぎる
 

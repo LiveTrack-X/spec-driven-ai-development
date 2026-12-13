@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Iterator
 
 from ..diagnostics import Finding, Severity
 from ..state_contract import (
@@ -50,6 +50,14 @@ _UNCLASSIFIED_REVIEW = re.compile(r"^- \[packet:([^\]]+)\] .+$")
 _LINKED_TODO = re.compile(r"^- \[ \] \[packet:([^\]]+)\] .+$")
 _HANDOFF_MARKER = re.compile(r"^- Active packet: \[packet:([^\]]+)\]$")
 _MARKDOWN_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_ATX_PREFIX = re.compile(r"^ {0,3}(#{1,6})(?=[ \t]|$)")
+_V2_BULLET = r"^ {0,3}(?:[-+*]|[0-9]{1,9}[.)])[ \t]+"
+_V2_CLOSED_PREFIX = re.compile(_V2_BULLET + r"\[[xX]\]")
+_V2_RECORD_LIKE = re.compile(
+    _V2_BULLET + r"\[(?:[ \t]+\]|[xX]\]|(?:Critical|High|Medium|Low)\]|"
+    r"(?:\][ \t]+\[)?packet[ \t]*[:=])",
+    re.IGNORECASE,
+)
 _V2_PACKET_MARKER = re.compile(r"\[packet:([^\]]*)\]")
 _V2_PACKET_LIKE = re.compile(
     r"(?:\[[^\]\r\n]*packet[^\]\r\n]*(?:\]|$)|\bpacket\s*[:=])",
@@ -103,7 +111,10 @@ def _read_control_document(context: DoctorContext, path: str) -> str | None:
     if read_result.status != "ok" or read_result.data is None:
         return None
     try:
-        return read_result.data.decode("utf-8")
+        # Match the v2 context reader. A leading BOM can otherwise turn a
+        # closing fence into an opening fence and hide the real active ledger.
+        encoding = "utf-8-sig" if context.state_result.state_version == 2 else "utf-8"
+        return read_result.data.decode(encoding)
     except UnicodeDecodeError:
         return None
 
@@ -121,8 +132,7 @@ def _read_optional_document(context: DoctorContext, path: str) -> str | None:
     return _read_control_document(context, path)
 
 
-def _visible_markdown_lines(lines: list[str]) -> list[tuple[int, str]]:
-    visible_lines: list[tuple[int, str]] = []
+def _visible_markdown_lines(lines: list[str]) -> Iterator[tuple[int, str]]:
     fence_character: str | None = None
     fence_length = 0
     for line_number, line in enumerate(lines, start=1):
@@ -134,7 +144,7 @@ def _visible_markdown_lines(lines: list[str]) -> list[tuple[int, str]]:
                     fence_character = delimiter[0]
                     fence_length = len(delimiter)
                     continue
-            visible_lines.append((line_number, line))
+            yield line_number, line
             continue
 
         if fence is not None:
@@ -142,66 +152,58 @@ def _visible_markdown_lines(lines: list[str]) -> list[tuple[int, str]]:
             if (
                 delimiter[0] == fence_character
                 and len(delimiter) >= fence_length
-                and not trailing.strip()
+                and not trailing.strip(" \t")
             ):
                 fence_character = None
                 fence_length = 0
 
-    return visible_lines
+
+def markdown_headings(lines: list[str]) -> list[tuple[int, int, str]]:
+    """Return one-based ATX headings using Doctor's fence and depth rules."""
+    headings = []
+    for number, line in _visible_markdown_lines(lines):
+        prefix = _ATX_PREFIX.match(line)
+        if prefix is None:
+            continue
+        title = line[prefix.end():].rstrip(" \t")
+        without_hashes = title.rstrip("#")
+        if without_hashes.endswith((" ", "\t")):
+            title = without_hashes.rstrip(" \t")
+        headings.append((number, len(prefix.group(1)), title.lstrip(" \t")))
+    return headings
 
 
-def _first_visible_section_lines(
+def _visible_section_lines(
     lines: list[str],
     heading: str,
+    *,
+    first_only: bool = False,
+    legacy: bool = False,
 ) -> list[tuple[int, str]] | None:
-    visible_lines = _visible_markdown_lines(lines)
-
-    heading_index = next(
-        (
-            index
-            for index, (_, line) in enumerate(visible_lines)
-            if line == heading
-        ),
-        None,
-    )
-    if heading_index is None:
-        return None
-    end_index = next(
-        (
-            index
-            for index in range(heading_index + 1, len(visible_lines))
-            if visible_lines[index][1].startswith("## ")
-        ),
-        len(visible_lines),
-    )
-    return visible_lines[heading_index + 1 : end_index]
-
-
-def _all_visible_section_lines(
-    lines: list[str],
-    heading: str,
-) -> list[tuple[int, str]] | None:
-    visible_lines = _visible_markdown_lines(lines)
-    heading_indexes = [
-        index
-        for index, (_, line) in enumerate(visible_lines)
-        if line == heading
-    ]
-    if not heading_indexes:
-        return None
-
-    section_lines: list[tuple[int, str]] = []
-    for heading_index in heading_indexes:
-        end_index = next(
-            (
-                index
-                for index in range(heading_index + 1, len(visible_lines))
-                if visible_lines[index][1].startswith("## ")
-            ),
-            len(visible_lines),
-        )
-        section_lines.extend(visible_lines[heading_index + 1 : end_index])
-    return section_lines
+    """Require exact section names, closing at the next peer or parent heading."""
+    level = len(heading.partition(" ")[0])
+    selected: list[tuple[int, str]] | None = None
+    active = False
+    for number, line in _visible_markdown_lines(lines):
+        if line == heading:
+            if first_only and selected is not None:
+                break
+            if selected is None:
+                selected = []
+            active = True
+        elif active and selected is not None:
+            if legacy:
+                boundary = line.startswith("## ")
+            else:
+                prefix = _ATX_PREFIX.match(line)
+                boundary = prefix is not None and len(prefix.group(1)) <= level
+            if boundary:
+                if first_only:
+                    break
+                active = False
+            else:
+                selected.append((number, line))
+    return selected
 
 
 def _captured_id(match: re.Match[str] | None, group: int) -> str | None:
@@ -212,7 +214,7 @@ def _captured_id(match: re.Match[str] | None, group: int) -> str | None:
 
 
 def _review_items(text: str, packet_id: str | None) -> list[_ActiveItem] | None:
-    section = _all_visible_section_lines(text.splitlines(), REVIEW_HEADING)
+    section = _visible_section_lines(text.splitlines(), REVIEW_HEADING, legacy=True)
     if section is None:
         return None
     items: list[_ActiveItem] = []
@@ -243,7 +245,7 @@ def _review_items(text: str, packet_id: str | None) -> list[_ActiveItem] | None:
 def _todo_items(text: str, packet_id: str | None) -> list[_ActiveItem] | None:
     lines = text.splitlines()
     sections = [
-        _all_visible_section_lines(lines, heading) for heading in TODO_HEADINGS
+        _visible_section_lines(lines, heading, legacy=True) for heading in TODO_HEADINGS
     ]
     if any(section is None for section in sections):
         return None
@@ -270,7 +272,7 @@ def _parse_v2_record(
     open_pattern: re.Pattern[str],
     closed_pattern: re.Pattern[str],
 ) -> _LedgerRecord:
-    closed = line.startswith(("- [x]", "- [X]"))
+    closed = _V2_CLOSED_PREFIX.match(line) is not None
     grammar = (
         closed_pattern.fullmatch(line)
         if closed
@@ -313,8 +315,14 @@ def _parse_v2_record(
     )
 
 
+def _v2_record_candidate(line: str) -> bool:
+    # Keep exact v2 grammar for acceptance. Check alternate list markers only
+    # when they begin like records, so descriptions and lane metadata stay out.
+    return line.startswith("- ") or _V2_RECORD_LIKE.match(line) is not None
+
+
 def _parse_v2_review_records(text: str) -> list[_LedgerRecord] | None:
-    section = _all_visible_section_lines(text.splitlines(), REVIEW_HEADING)
+    section = _visible_section_lines(text.splitlines(), REVIEW_HEADING)
     if section is None:
         return None
     return [
@@ -325,14 +333,14 @@ def _parse_v2_review_records(text: str) -> list[_LedgerRecord] | None:
             closed_pattern=_V2_REVIEW_CLOSED_RECORD,
         )
         for line_number, line in section
-        if line.startswith("- ")
+        if _v2_record_candidate(line)
     ]
 
 
 def _parse_v2_todo_records(text: str) -> list[_LedgerRecord] | None:
     lines = text.splitlines()
     sections = [
-        _all_visible_section_lines(lines, heading) for heading in TODO_HEADINGS
+        _visible_section_lines(lines, heading) for heading in TODO_HEADINGS
     ]
     if any(section is None for section in sections):
         return None
@@ -347,7 +355,7 @@ def _parse_v2_todo_records(text: str) -> list[_LedgerRecord] | None:
                 closed_pattern=_V2_TODO_CLOSED_RECORD,
             )
             for line_number, line in section
-            if line.startswith("- ")
+            if _v2_record_candidate(line)
         )
     return sorted(records, key=lambda record: record.line)
 
@@ -500,7 +508,7 @@ def _handoff_findings(
     text = _read_control_document(context, path)
     if text is None:
         return []
-    section = _first_visible_section_lines(text.splitlines(), HANDOFF_HEADING)
+    section = _visible_section_lines(text.splitlines(), HANDOFF_HEADING, first_only=True)
     if section is None:
         return [
             _finding(
@@ -576,7 +584,7 @@ def _index_source_findings(context: DoctorContext) -> list[Finding]:
     if text is None:
         return []
 
-    section = _first_visible_section_lines(text.splitlines(), INDEX_HEADING)
+    section = _visible_section_lines(text.splitlines(), INDEX_HEADING, first_only=True)
     candidates = (
         []
         if section is None
@@ -808,6 +816,27 @@ def _v2_record_findings(
     return findings
 
 
+def _v2_noncanonical_heading_findings(
+    text: str, path: str, required: tuple[str, ...]
+) -> Iterator[Finding]:
+    """Check for extra lookalike headings after all exact sections were found."""
+    lines = text.splitlines()
+    for number, depth, title in markdown_headings(lines):
+        canonical = f"## {title}"
+        if depth != 2 or canonical not in required or lines[number - 1] == canonical:
+            continue
+        yield Finding(
+            id=("todo.structure.missing-section" if path == TODO_PATH
+                else "review.structure.missing-section"),
+            severity=Severity.WARNING,
+            message="An additional active section lacks its exact required heading.",
+            path=path,
+            line=number,
+            evidence=f"noncanonical duplicate section excluded: {canonical}",
+            remediation="Use the exact heading for active work or rename the section if it is historical.",
+        )
+
+
 def _v2_ledger_findings(
     context: DoctorContext,
     packet_id: str | None,
@@ -830,6 +859,9 @@ def _v2_ledger_findings(
                 )
             )
         else:
+            findings.extend(_v2_noncanonical_heading_findings(
+                review_text, REVIEW_PATH, (REVIEW_HEADING,),
+            ))
             findings.extend(
                 _v2_record_findings(
                     review_records,
@@ -845,6 +877,7 @@ def _v2_ledger_findings(
         if todo_records is None:
             findings.append(_missing_todo_sections_finding(todo_text))
         else:
+            findings.extend(_v2_noncanonical_heading_findings(todo_text, TODO_PATH, TODO_HEADINGS))
             findings.extend(
                 _v2_record_findings(
                     todo_records,

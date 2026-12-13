@@ -25,9 +25,15 @@ will keep their shared contract synchronized.
 
 ## Install An Adapter
 
+From the Protocol checkout, choose one command for your tool and shell.
+Replace the destination with an existing project directory. Each command
+installs one adapter. For Standard or Full, follow the
+[stateful setup](getting-started.md#bootstrap-standard-or-full) as well.
+
 PowerShell:
 
 ```powershell
+.\scripts\install-agent-adapter.ps1 -Adapter codex -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter claude-code -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter gemini-cli -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter cursor -TargetPath C:\path\to\project
@@ -38,6 +44,7 @@ PowerShell:
 macOS/Linux:
 
 ```bash
+./scripts/install-agent-adapter.sh codex /path/to/project
 ./scripts/install-agent-adapter.sh claude-code /path/to/project
 ./scripts/install-agent-adapter.sh gemini-cli /path/to/project
 ./scripts/install-agent-adapter.sh cursor /path/to/project

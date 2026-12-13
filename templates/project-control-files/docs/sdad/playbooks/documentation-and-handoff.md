@@ -147,6 +147,12 @@ inspect active-file sizes or read one exact heading/page. The default page is
 silently combined. Treat a truncated page as partial evidence. Inspect summaries
 contain metadata, not proof that the listed documents were actually read.
 
+For a single clear intent, a checkout listing `route` in its help can show one
+standard State v2 INDEX row with `route --intent review` or another listed
+intent. Select the applicable section directly for custom or combined routes.
+Verify current authority and gates before acting. Skip routine inventory calls
+when the location is already known.
+
 The helper only advises on size and reads explicit text. It does not archive,
 validate behavior or run commands. Use the project's actual Doctor command for
 control checks. Keep archives outside default routes; select a historical item

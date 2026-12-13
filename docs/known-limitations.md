@@ -26,21 +26,21 @@ Markdown does not technically block tools.
 
 ## Doctor Diagnostic Boundary
 
-`sdad doctor` remains checkout-only in 3.3.0. Adapter and no-clone installation
+`sdad doctor` remains checkout-only in 3.3.1. Adapter and no-clone installation
 do not install a standalone Doctor into downstream projects. An operator must
 resolve a trusted checkout and run:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 ```
 
-`--require-version 3.3.0` proves only that the invoked program reports the exact
+`--require-version 3.3.1` proves only that the invoked program reports the exact
 required Doctor version. It does not prove a clean checkout, hash provenance,
 command execution, or product correctness. A fork or dirty checkout may retain
 the same version string. Use a shell-neutral wrapper that resolves an
 operator-configured checkout and always supplies `--strict --require-version
-3.3.0` when a repeatable local command is needed.
+3.3.1` when a repeatable local command is needed.
 
 Doctor is a read-only structural diagnostic. It checks the declared state and
 selected control-plane coherence. It does not execute validation commands,
@@ -53,6 +53,29 @@ separate contracts. Existing state-v1 calls keep report schema 1 unless the
 caller opts into the guarded/new report lane; guarded state-v2 calls use report
 schema 2. JSON `root` and `state_version` may be null when project or state
 identity is unavailable.
+
+The [compact output](doctor-compact.md) groups repeated findings and retains
+their line numbers. Its `format` describes the grouping. The underlying report
+keeps the same schema and exit rules as `--json`.
+
+State v2 checks active records under the exact headings `## Active Work`,
+`## Release / Production Readiness` and `## Active Findings`. Use an
+unindented `- [ ] [packet:P1] Check CSV` for a TODO or
+`- [High] [packet:P1] Missing rows` for a finding. Replace `P1` with the
+active packet ID. An alternate bullet or spacing can trigger a format finding
+even if a Markdown viewer renders it as a checklist. Fenced examples are
+ignored. A peer or higher-level heading ends the active section. Move resolved
+items with their evidence to Recently Closed and preserve unresolved work.
+A missing required heading skips record checks for that document. A
+nonstandard duplicate of a required heading can also hide rows from review.
+Fix the structure warning and rerun Doctor with `--strict` before interpreting
+the absence of open items.
+
+When no owner gate is declared, Doctor checks the packet objective for a
+limited set of protected-action terms. The default State v2 check recognizes
+`deploy` and several Korean deployment requests. A negation can still trigger
+`gate.q5-review`, and a paraphrase can escape detection. Check the actual owner
+request and applicable conditions before acting.
 
 ## Semantic Authority And Lifecycle Boundary
 
@@ -185,7 +208,7 @@ unexercised local conditions; they are not pass evidence for those scenarios.
 
 ## Raw URL Reproducibility
 
-The executable no-clone instructions are pinned to the stable v3.3.0 baseline
+The executable no-clone instructions are pinned to the stable v3.3.1 baseline
 at full 40-character commit SHA
 `b3e53b5b8b50196b88c993db90fa92b83689b422`. Each downloaded adapter is verified
 with SHA-256. `install-sources.json` is the revision/path/hash contract.

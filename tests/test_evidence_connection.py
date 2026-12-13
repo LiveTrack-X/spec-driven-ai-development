@@ -197,6 +197,125 @@ class EvidenceConnectionTests(unittest.TestCase):
             self.assertEqual(collector.main(["--project", str(self.root), "--preview-connection", "missing.json"]), 2)
         self.assertEqual(stdout.getvalue(), "")
 
+    def register_receipt(self):
+        self.state_path.write_bytes(self.apply_suggestion_in_memory(self.preview()).encode())
+
+    def test_review_separates_validation_plan_from_run_packet_and_outcome(self):
+        self.register_receipt()
+        template = self.state_path.read_text(encoding="utf-8")
+        for current, plan, recorded, relation, run in (
+            ("P1", "P1", "P1", "matched", "current"),
+            ("P1", "P2", "P1", "mismatch", "current"),
+            ("P1", "P2", "P2", "mismatch", "historical"),
+            ("001", "001", "1", "matched", "historical"),
+            ("001", "1", "001", "mismatch", "current"),
+        ):
+            with self.subTest(current=current, plan=plan, recorded=recorded):
+                state = template.replace("id: P1", f"id: {current}").replace("validation_for: P1", f"validation_for: {plan}")
+                self.state_path.write_text(state, encoding="utf-8")
+                self.write_receipt(dict(self.receipt, packet=recorded, outcome="passed", exit_code=0))
+                before = self.fingerprint()
+                result = collector.review_receipt(project=self.root, receipt="receipt.json")
+                self.assertEqual((result["validation_for"], result["validation_relation"]), (plan, relation))
+                self.assertEqual((result["current_packet"], result["packet_relation"]), (current, run))
+                self.assertEqual((result["outcome"], result["files_since_run"]), ("passed", "matched"))
+                self.assertEqual(self.fingerprint(), before)
+
+    def test_review_requires_an_exact_route_before_reading_receipt_and_rejects_execution(self):
+        base = ["--project", str(self.root), "--review-receipt", "receipt.json"]
+        with patch.object(collector, "_read_receipt", side_effect=AssertionError("Read unregistered receipt")):
+            with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(collector.main(base), 2)
+                self.assertEqual(output.getvalue(), "")
+        self.register_receipt()
+        for tail in (["--preview-connection", "receipt.json"], ["--output", "new.json"], ["--", "python", "check.py"]):
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught:
+                collector.main(base + tail)
+            self.assertEqual(caught.exception.code, 2)
+
+    def test_review_json_keeps_utf8_compact_and_falls_back_for_non_utf8_streams(self):
+        self.write_receipt(dict(self.receipt, requirement="내보내기", scope="주문 2건 및 Ω", limits=["\ud800"]))
+        self.register_receipt()
+        base = ["--project", str(self.root), "--review-receipt", "receipt.json"]
+        before = self.fingerprint()
+        for encoding in ("utf-8", "cp949", "ascii"):
+            with self.subTest(encoding=encoding):
+                buffer = io.BytesIO()
+                with io.TextIOWrapper(buffer, encoding=encoding, errors="strict", newline="\n") as out:
+                    with redirect_stdout(out):
+                        self.assertEqual(collector.main(base), 0)
+                    out.flush()
+                    raw = buffer.getvalue()
+                result = json.loads(raw)
+                self.assertEqual(result["requirement"], "내보내기")
+                self.assertEqual(result["scope"], "주문 2건 및 Ω")
+                self.assertEqual(result["recorded_limits"], ["\ud800"])
+                self.assertNotIn(b'": ', raw)
+                if encoding == "utf-8":
+                    self.assertIn("내보내기".encode(), raw)
+                else:
+                    self.assertTrue(raw.isascii())
+        self.assertEqual(before, self.fingerprint())
+
+    def test_review_preserves_historical_pass_with_mixed_sources_and_changed_partial_log(self):
+        self.receipt.update(packet="P0", outcome="passed", exit_code=0, requirement="내보내기")
+        self.receipt["command"]["argv"] = ["never-echo-or-run"]
+        self.receipt["sources"].append(dict(self.receipt["sources"][0], path="missing.txt"))
+        self.receipt["log"].update(total_bytes=100, truncated=True, complete=False)
+        self.write_receipt()
+        self.register_receipt()
+        (self.root / "source.txt").write_bytes(b"edited")
+        (self.root / "receipt.json.log").write_bytes(b"not-the-recorded-log")
+        before = self.fingerprint()
+        run = subprocess.run([sys.executable, str(SCRIPT), "--project", str(self.root),
+                              "--review-receipt", "receipt.json"], capture_output=True, timeout=10)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        result = json.loads(run.stdout)
+        self.assertEqual(result["requirement"], "내보내기")
+        self.assertEqual((result["packet_relation"], result["outcome"]), ("historical", "passed"))
+        self.assertEqual([s["match"] for s in result["sources"]], ["changed", "unknown"])
+        self.assertEqual(result["log_match"], "changed")
+        self.assertTrue(result["log"]["truncated"])
+        self.assertFalse(result["log"]["complete"])
+        self.assertNotIn(b"never-echo-or-run", run.stdout)
+        self.assertNotIn(b"not-the-recorded-log", run.stdout)
+        self.assertEqual(self.fingerprint(), before)
+
+    def test_review_budget_exhaustion_keeps_later_source_unknown(self):
+        self.receipt["sources"].append(dict(self.receipt["sources"][0], path="second.txt"))
+        (self.root / "second.txt").write_bytes(b"source")
+        self.write_receipt()
+        self.register_receipt()
+        with patch.object(collector, "MAX_REVIEW_SOURCE_BYTES", 6):
+            result = collector.review_receipt(project=self.root, receipt="receipt.json")
+        self.assertEqual([s["match"] for s in result["sources"]], ["matched", "unknown"])
+        self.assertEqual(result["source_match"], "unknown")
+
+    def test_review_keeps_recorded_outcome_when_files_become_unsafe(self):
+        self.register_receipt()
+        (self.root / "source.txt").unlink()
+        (self.root / "source.txt").mkdir()
+        os.link(self.root / "receipt.json.log", self.root / "alias.log")
+        result = collector.review_receipt(project=self.root, receipt="receipt.json")
+        self.assertEqual((result["outcome"], result["source_match"], result["log_match"]),
+                         ("failed", "unknown", "unknown"))
+        with self.assertRaises(ValueError):
+            self.preview()
+
+    def test_review_rejects_replaced_state_or_receipt_during_comparison(self):
+        self.register_receipt()
+        original_read = collector._bounded_read
+        for replaced in ("sdad-state.yaml", "receipt.json"):
+            def replace_during_read(root, path, maximum):
+                if path == "source.txt":
+                    with (root / replaced).open("ab") as stream:
+                        stream.write(b"\n")
+                return original_read(root, path, maximum)
+
+            with self.subTest(replaced=replaced), patch.object(collector, "_bounded_read", replace_during_read):
+                with self.assertRaisesRegex(ValueError, "changed during review"):
+                    collector.review_receipt(project=self.root, receipt="receipt.json")
+
     def test_standalone_preview_creates_no_bytecode_inside_project(self):
         scripts = self.root / "scripts"
         package = scripts / "sdad_validator"

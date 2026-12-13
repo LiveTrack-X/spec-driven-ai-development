@@ -1,13 +1,19 @@
 # SDAD Protocol
 
-SPEC-Directed AI Development: a repository-local operating protocol for
-AI-assisted development. It keeps scope, validation, evidence, unresolved
-state, and owner authority consistent without prescribing how work is
-implemented.
+SPEC-Directed AI Development is a repository-local operating protocol for
+AI-assisted development. It records scope, validation, evidence, unresolved
+state and owner authority without prescribing how changes are implemented.
+Use any method. A new session can see what remains open, which checks ran
+and which actions still need permission.
 
-Use any method. Keep scope, evidence, and owner authority clear.
+Status: `3.3.1` stable release. [Release notes](docs/releases/v3.3.1.md)
 
-Status: `3.3.0` stable release with a local instruction audit.
+![SDAD Protocol. Plan, route, implement, verify and report. The owner decides acceptance.](assets/spec-driven-ai-development-infographic.png)
+
+Use the Protocol checkout to [select a route for one task](docs/context-stability.md#select-one-working-route-row),
+[combine repeated Doctor findings](docs/doctor-compact.md),
+[review a recorded check](docs/verification-receipts.md#review-one-registered-run)
+or [audit agent instructions](docs/instruction-audit.md).
 
 Effectiveness depends on project fit, owner discipline, and evidence quality.
 
@@ -22,12 +28,13 @@ coding agents.
 is a local, read-only desktop and browser viewer for SDAD repositories. It
 surfaces active packets, SPEC authority, TODOs, findings, owner gates, declared
 validation, and evidence provenance without editing the inspected project.
-Inspector has its own [releases](https://github.com/LiveTrack-X/sdad-inspector/releases)
-and reports project evidence alongside Doctor, tests and CI.
+[Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)
+ships separately with Protocol 3.3.0's Doctor. Use this checkout for the
+updated diagnostics. Updating a project adapter leaves the app's engine unchanged.
 
 <p align="center">
   <a href="https://github.com/LiveTrack-X/sdad-inspector">
-    <img src="https://raw.githubusercontent.com/LiveTrack-X/sdad-inspector/main/web/public/sdad-inspector-banner.png" alt="SDAD Inspector — read-only control plane for SPEC-Directed AI Development" width="520">
+    <img src="https://raw.githubusercontent.com/LiveTrack-X/sdad-inspector/68b3da48b2aa80f59117620e4cee5ba44e0218af/web/public/sdad-inspector-banner.png" alt="SDAD Inspector — read-only control plane for SPEC-Directed AI Development" width="520">
   </a>
 </p>
 
@@ -39,12 +46,6 @@ and reports project evidence alongside Doctor, tests and CI.
     <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee">
   </a>
 </p>
-
-![SDAD Protocol infographic](assets/spec-driven-ai-development-infographic.png)
-
-The confirmed SDAD 3.0 overview artwork is preserved unchanged; its embedded
-`Spec-Driven` label is historical. Current protocol wording is SPEC-Directed
-AI Development.
 
 ## Core Rules
 
@@ -401,8 +402,9 @@ the handoff. Add `current_handoff` only while that handoff is current and requir
 its packet marker to match `active_packet.id`; clear or replace the pointer when
 the packet changes or the handoff is retired.
 
-When I authorize a protected action conditionally, record: Decision, Authorized
-action, Packet, Conditions, Expires when, and Evidence required before action.
+When I authorize a protected action conditionally, record the Decision, Authorized
+action, Packet, Conditions, Source/artifact identity, Expires when, and
+Evidence required before action.
 Reuse that authorization only while the action, packet, conditions, source/artifact identity, and
 expiry remain unchanged. Ask again when any term changes or the authorization
 expires.
@@ -415,13 +417,13 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
-separate contracts. The version guard identifies the Doctor code being run.
+separate contracts. The version guard checks the version reported by Doctor.
 Doctor green proves structural consistency only; it does not execute validation
-commands, prove product correctness, grant owner acceptance, or prove that SDAD
-3.2 is more effective than another method.
+commands, prove product correctness, grant owner acceptance, or establish
+that SDAD improves results.
 
 Sensitive data is an authorization boundary, not a size threshold. Use
 metadata-only inspection by default. Do not read, copy, transmit, summarize, or
@@ -452,10 +454,10 @@ makes it immutable. Use `/main/` only when you explicitly want the latest,
 unpinned instructions, and record the chosen revision in setup notes. See
 [install-sources.json](install-sources.json) for the canonical revision/path/hash
 contract and [docs/known-limitations.md](docs/known-limitations.md) for its limits.
-See [the v3.3.0 release notes](docs/releases/v3.3.0.md) for the bounded change,
+See [the v3.3.1 release notes](docs/releases/v3.3.1.md) for the bounded change,
 compatibility, and verification record.
 The no-clone manifest covers seven Mini/adapter source files. Use the Protocol
-source checkout for Doctor 3.3.0, the optional `instruction-audit` command and
+source checkout for Doctor 3.3.1, the optional `instruction-audit` command and
 the [verification receipt tools](docs/verification-receipts.md).
 
 ## Diagnose Stateful Projects
@@ -464,7 +466,7 @@ Use a real SDAD checkout for a stateful Standard or Full project:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 ```
 
 Doctor version, state schema version, and report schema version are separate
@@ -472,10 +474,15 @@ contracts. Existing v1 JSON calls remain report schema 1; guarded/state-v2 calls
 use report schema 2. `root` and `state_version` may be null when state is not
 loaded.
 
-Doctor is checkout-only. The guard proves the exact Doctor version being run,
-not checkout cleanliness or hash provenance. Doctor never executes validation
+Doctor runs from the checkout. The guard checks its reported version.
+Verify the checkout and its source separately. Doctor never executes validation
 commands. Green proves structural consistency, not product correctness,
 effectiveness, or owner acceptance.
+
+For repeated messages, use [`--compact-json`](docs/doctor-compact.md) in
+place of `--json`. To compare a saved check against today's files, use
+[`--review-receipt`](docs/verification-receipts.md#review-one-registered-run)
+and check both packet IDs and `validation_for`.
 
 ## What SDAD Gives You
 
@@ -656,7 +663,7 @@ evidence or handoff records required by the current claim.
 - [Meta-Harness Method](docs/field-notes/meta-harness-method.md)
 - [Known Limitations](docs/known-limitations.md)
 - [Security](SECURITY.md)
-- [v3.3.0 release notes](docs/releases/v3.3.0.md)
+- [v3.3.1 release notes](docs/releases/v3.3.1.md)
 - [Historical v3.2.1 release notes](docs/releases/v3.2.1.md)
 - [Historical v3.2.0 release notes](docs/releases/v3.2.0.md)
 - [Historical v3.1.0 release notes](docs/releases/v3.1.0.md)

@@ -144,13 +144,50 @@ Use the returned `next_start`, not the illustrative line 120, and keep the exact
 source hash between pages. A changed hash requires inspecting the current source.
 An ambiguous heading, oversized single line, invalid UTF-8, or path outside the
 project is rejected. Pages stop at 500 lines/50 KB; files over 1 MB are refused.
-The inventory covers fixed active control files, the active SPEC and state-declared handoff;
-it does not scan archives or read every routed document into the response.
+The inventory derives the active SPEC and handoff paths from the same state
+bytes used for the reported state hash. It reads each selected document
+separately. Rerun the inventory after a state edit. It does not scan archives
+or read every routed document into the response.
 
 Size suggestions retain the soft thresholds above. They are not Doctor findings
 or evidence of completion. This helper never writes files or executes validation
 commands. If distributing it with a project, include the existing `sdad_validator`
 package alongside it and record its real invocation path in the project's router.
+
+### Select one Working Route row
+
+This optional command runs from the Protocol checkout.
+Check `python scripts/sdad_context.py --help` for `route`. Use it only when
+the current task has one clear intent and the project's routing conventions
+are known. Skip the inventory when the exact source and section are known.
+
+```bash
+python scripts/sdad_context.py --root "path/to/project" route --intent review
+```
+
+Choose one of `explain`, `review`, `implement`, `correct`, `docs`, `resume`,
+`protected`, `claim`, `coordination` or `history`. The caller chooses the intent.
+The result includes the actual header and row, one-based line, INDEX `sha256`,
+`state_sha256`, active SPEC path, packet ID and status, scale, execution scope
+and declared owner gates. Only `resume` includes the handoff path or `null`.
+No referenced document is opened. For another selection at the same revisions,
+pass `--expect-sha256` for INDEX and `--expect-state-sha256` for state.
+
+The selector uses State v2 and the [standard table](../templates/project-control-files/docs/INDEX.md#working-route).
+It requires one level-two Working Route section, the template header, divider
+and exact intent labels. It reads the other cells from the project. On a
+missing, custom, duplicate or ambiguous route, inspect the applicable INDEX
+section directly. Use that fallback for combined intents, local policy changes
+or HTML comments intersecting Working Route. Supply each revision guard once.
+Consult the current request, original state, applicable rules and evidence
+before acting. This excerpt confers no authorization or acceptance.
+
+Each of the two inputs is bounded to 500 lines and 50,000 bytes. The selector
+rechecks their hashes before returning. The reads are sequential. A changed
+revision, unsupported state, mismatched validation packet or result larger
+than 4,096 UTF-8 bytes returns an error and exit 2 without a partial selection.
+
+### Other context tools
 
 Context stability also applies to tools that package or index repository
 content.

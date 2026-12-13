@@ -14,6 +14,11 @@ before the gated action, risk acceptance, or external publication.
 Commit does not imply push; push does not imply release; release does not imply
 deploy. Execution scope never substitutes for an owner gate.
 
+Immediately before a protected action, check the relevant gate against its
+scope, expiry and any owner redirect or revocation. Reuse valid authorization.
+Doctor's keyword hints can flag negations or miss wording. Neither a warning
+nor its absence authorizes action.
+
 ## Conditional Owner Authorization
 
 When a routed readiness record contains a conditional authorization, reuse it

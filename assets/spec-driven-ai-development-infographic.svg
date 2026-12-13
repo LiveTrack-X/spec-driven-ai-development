@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
-  <title id="title">SPEC-Driven AI Development control loop</title>
-  <desc id="desc">A versionless overview of the progressive read route, workflow scales, evidence loop, and Level 4 release gate.</desc>
+  <title id="title">SPEC-Directed AI Development control loop</title>
+  <desc id="desc">Read current project state, choose a scope, check the evidence and confirm permission for protected actions.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020817"/>
@@ -14,10 +14,10 @@
       <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <marker id="arrow" markerWidth="5" markerHeight="4" viewBox="0 0 10 8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#38bdf8"/>
     </marker>
-    <marker id="green-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <marker id="green-arrow" markerWidth="5" markerHeight="4" viewBox="0 0 10 8" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#34d399"/>
     </marker>
     <style>
@@ -45,20 +45,20 @@
   <path d="M0 160 H1536 M0 530 H1536 M512 530 V790 M1018 530 V790" stroke="#0f3855" stroke-width="1" opacity=".7"/>
 
   <rect x="24" y="22" width="1488" height="126" rx="18" fill="url(#hero)" stroke="#0ea5e9" stroke-width="2"/>
-  <text x="58" y="78" class="title">SPEC-Driven AI Development</text>
-  <text x="60" y="116" class="subtitle">A compact, owner-gated control layer for AI coding</text>
+  <text x="58" y="76" class="title">SPEC-Directed AI Development</text>
+  <text x="60" y="125" class="subtitle">SDAD Protocol   /   Project state, evidence and owner decisions</text>
   <text x="1472" y="65" text-anchor="end" class="small accent">CURRENT OVER HISTORICAL</text>
   <text x="1472" y="99" text-anchor="end" class="small green">EVIDENCE OVER CONFIDENCE</text>
   <text x="1472" y="131" text-anchor="end" class="small rose">OWNER DECISION OVER AI MOMENTUM</text>
 
   <rect x="24" y="170" width="1488" height="334" rx="18" class="panel"/>
-  <text x="54" y="211" class="panel-title"><tspan class="accent">1</tspan>  FIXED READ ROUTE</text>
+  <text x="54" y="211" class="panel-title"><tspan class="accent">1</tspan>  READ BY INTENT</text>
   <text x="1482" y="211" text-anchor="end" class="tiny">Load the minimum context that can safely decide the next action.</text>
 
   <g transform="translate(52 248)">
     <rect width="230" height="118" rx="14" class="node"/>
     <text x="115" y="48" text-anchor="middle" class="node-title">Tool adapter</text>
-    <text x="115" y="78" text-anchor="middle" class="node-sub">always-loaded kernel</text>
+    <text x="115" y="78" text-anchor="middle" class="node-sub">project instructions</text>
   </g>
   <path d="M282 307 H326" class="route"/>
   <g transform="translate(328 248)">
@@ -81,30 +81,30 @@
   <path d="M1110 307 H1154" class="route-green"/>
   <g transform="translate(1156 248)">
     <rect width="300" height="118" rx="14" class="node-green"/>
-    <text x="150" y="45" text-anchor="middle" class="node-title">One routed path</text>
+    <text x="150" y="45" text-anchor="middle" class="node-title">Selected context</text>
     <text x="150" y="75" text-anchor="middle" class="node-sub">policy, playbook, or current doc</text>
   </g>
   <rect x="52" y="397" width="1404" height="72" rx="12" fill="#06111f" stroke="#164e63"/>
-  <text x="78" y="427" class="small accent">Progressive disclosure</text>
-  <text x="78" y="454" class="tiny">Do not load the whole rulebook, archives, old handoffs, or optional evidence set by default.</text>
-  <text x="1428" y="441" text-anchor="end" class="small green">Small context. Current evidence. Explicit route.</text>
+  <text x="78" y="427" class="small accent">Select context for the task</text>
+  <text x="78" y="454" class="tiny">Use route --intent review for a single review on a standard State v2 index. Open the source when the route is unclear.</text>
+  <text x="1428" y="441" text-anchor="end" class="small green">The route grants no permission.</text>
 
   <rect x="24" y="530" width="472" height="252" rx="18" class="panel"/>
-  <text x="54" y="570" class="panel-title"><tspan class="accent">2</tspan>  CHOOSE THE SMALLEST SCALE</text>
-  <g transform="translate(52 596)">
+  <text x="54" y="570" class="panel-title"><tspan class="accent">2</tspan>  CHOOSE A SCALE</text>
+  <g transform="translate(52 588)">
     <rect width="416" height="38" rx="8" fill="#081d30" stroke="#38bdf8"/>
     <text x="18" y="25" class="small accent">One-shot</text><text x="394" y="25" text-anchor="end" class="tiny">disposable request</text>
     <rect y="48" width="416" height="38" rx="8" fill="#081d30" stroke="#38bdf8"/>
-    <text x="18" y="73" class="small accent">Mini</text><text x="394" y="73" text-anchor="end" class="tiny">one small packet</text>
+    <text x="18" y="73" class="small accent">Mini</text><text x="394" y="73" text-anchor="end" class="tiny">one unit</text>
     <rect y="96" width="416" height="38" rx="8" fill="#18152e" stroke="#a78bfa"/>
     <text x="18" y="121" class="small" fill="#c4b5fd">Standard</text><text x="394" y="121" text-anchor="end" class="tiny">persistent or multi-tool work</text>
-    <rect y="144" width="416" height="54" rx="8" fill="#2a111d" stroke="#fb7185"/>
-    <text x="18" y="176" class="small rose">Full</text><text x="394" y="167" text-anchor="end" class="tiny">change, accept, or execute</text><text x="394" y="187" text-anchor="end" class="tiny">a release or risk gate</text>
+    <rect y="144" width="416" height="38" rx="8" fill="#2a111d" stroke="#fb7185"/>
+    <text x="18" y="169" class="small rose">Full</text><text x="394" y="169" text-anchor="end" class="tiny">release and risk records</text>
   </g>
 
   <rect x="520" y="530" width="992" height="252" rx="18" class="panel"/>
   <text x="550" y="570" class="panel-title"><tspan class="green">3</tspan>  EVIDENCE LOOP</text>
-  <g transform="translate(548 610)">
+  <g transform="translate(531 610)">
     <g><rect width="116" height="76" rx="12" class="node"/><text x="58" y="33" text-anchor="middle" class="small">Need</text><text x="58" y="56" text-anchor="middle" class="tiny">or pain</text></g>
     <path d="M116 38 H143" class="route"/>
     <g transform="translate(145)"><rect width="116" height="76" rx="12" class="node"/><text x="58" y="45" text-anchor="middle" class="small">SPEC</text></g>
@@ -119,21 +119,21 @@
     <path d="M855 38 H868" class="route"/>
     <g transform="translate(870)"><rect width="100" height="76" rx="12" class="node-rose"/><text x="50" y="33" text-anchor="middle" class="small">Owner</text><text x="50" y="56" text-anchor="middle" class="tiny">checkpoint</text></g>
   </g>
-  <text x="550" y="744" class="small green">AI-complete = evidence-ready</text>
-  <text x="1480" y="744" text-anchor="end" class="small rose">Done = verified + documented + owner-accepted</text>
+  <text x="550" y="744" class="small green">Match validation_for to the active packet.</text>
+  <text x="1480" y="744" text-anchor="end" class="small rose">Evidence supports the owner’s decision.</text>
 
   <rect x="24" y="806" width="880" height="194" rx="18" class="panel"/>
-  <text x="54" y="846" class="panel-title"><tspan class="rose">4</tspan>  LEVEL 4 RELEASE GATE</text>
+  <text x="54" y="846" class="panel-title"><tspan class="rose">4</tspan>  OWNER GATES</text>
   <rect x="52" y="870" width="260" height="92" rx="12" class="node"/>
-  <text x="182" y="905" text-anchor="middle" class="small">Inspect / document / test</text>
-  <text x="182" y="936" text-anchor="middle" class="node-sub">Standard minimum</text>
+  <text x="182" y="905" text-anchor="middle" class="small">Execution scope</text>
+  <text x="182" y="936" text-anchor="middle" class="node-sub">unit or packet</text>
   <rect x="334" y="870" width="260" height="92" rx="12" class="node-rose"/>
-  <text x="464" y="905" text-anchor="middle" class="small">Change / accept / execute</text>
-  <text x="464" y="936" text-anchor="middle" class="node-sub">Full + Level 4</text>
+  <text x="464" y="905" text-anchor="middle" class="small">Protected action</text>
+  <text x="464" y="936" text-anchor="middle" class="node-sub">check permission first</text>
   <path d="M594 916 H635" class="route"/>
   <rect x="637" y="870" width="238" height="92" rx="12" class="node-green"/>
-  <text x="756" y="904" text-anchor="middle" class="small">Evidence-ready -> owner gate</text>
-  <text x="756" y="936" text-anchor="middle" class="node-sub">then push -> tag -> publish</text>
+  <text x="756" y="904" text-anchor="middle" class="small">Owner decision</text>
+  <text x="756" y="936" text-anchor="middle" class="node-sub">authorize, defer or decline</text>
 
   <rect x="928" y="806" width="584" height="194" rx="18" class="panel"/>
   <text x="958" y="846" class="panel-title"><tspan class="amber">5</tspan>  CORE RULES</text>

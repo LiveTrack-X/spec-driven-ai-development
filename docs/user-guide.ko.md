@@ -32,9 +32,9 @@ evidence, unresolved state, owner authority를 일관되게 유지합니다. AI�
 | 여러 세션, review, TODO, 상태 유지가 필요 | Standard | `execution_scope: packet` |
 | release, migration, security, data, production 위험 | Full | `execution_scope: packet` + 필요한 owner gates |
 
-사용자는 평소 목표만 말하면 됩니다. AI가 repository와 요청을 근거로 먼저 추론하고,
-판단할 수 없는 항목이 Scale이나 owner gate를 실질적으로 바꿀 때만 추천 답안이 있는
-blocking 질문을 하나 묻습니다.
+평소에는 목표만 말하면 됩니다. AI가 요청과 저장소를 먼저 살펴봅니다.
+진행 방향, 권한, 범위, 승인 조건이나 검증으로 뒷받침할 수 있는 결론에 중요한
+불확실성이 남을 때만 추천안과 함께 한 번에 한 가지를 묻습니다.
 
 권장 해석 보고:
 
@@ -179,8 +179,8 @@ claim을 hold하고, owner reconciliation record가 모든 competing successor�
 
 장기 작업 중 SPEC, source, dependency, environment, artifact, gate, 외부 결과가 바뀌면
 Plan -> Route로 재진입합니다. 같은 미완료 objective와 acceptance 경계일 때만 같은 packet을
-유지합니다. 읽기 전용 review나 planning은 Implement를 생략할 수 있지만 보고서에 N/A 또는
-blocked 이유를 쓰고, 생략한 단계의 evidence를 주장하면 안 됩니다.
+유지합니다. 읽기 전용 검토나 계획에서는 해당하지 않는 단계를 일일이 나열할 필요가 없습니다.
+중요한 검사를 건너뛰거나 진행할 수 없었다면 그 이유를 밝히고 실제 확인한 범위만 보고하세요.
 
 ## Evidence와 주장 한계
 
@@ -198,8 +198,8 @@ partial/degraded/unverified behavior, open findings, 필요한 Owner decision을
 
 ### AI가 repository를 보기 전에 질문합니다
 
-먼저 code, tests, active docs, SPEC, TODO, findings, ADR을 확인하게 하세요. 그 뒤에도
-Scale이나 gate를 바꾸는 불확실성이 있으면 추천 답안이 있는 질문 하나만 허용합니다.
+먼저 현재 요청과 관련된 코드, 테스트와 문서에서 답을 찾도록 하세요. 방향, 권한, 작업 범위,
+승인 조건이나 검증 결과의 해석을 결정할 수 없을 때만 추천안과 함께 한 번에 한 가지를 묻습니다.
 
 ### 승인 요청이 너무 잦거나 AI가 너무 멀리 갑니다
 

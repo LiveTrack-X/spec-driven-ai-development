@@ -918,7 +918,7 @@ class DoctorGeminiDocumentationContractTests(unittest.TestCase):
                     re.search(r"\bdoctor\b|scripts[/\\]sdad\.py", content, flags=re.I)
                 )
 
-    def test_v3_2_artwork_and_expanded_copy_prompt_are_canonical(self) -> None:
+    def test_current_artwork_and_expanded_copy_prompt_are_canonical(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         no_clone = (ROOT / "docs/no-clone-quick-install.md").read_text(
             encoding="utf-8"
@@ -932,8 +932,13 @@ class DoctorGeminiDocumentationContractTests(unittest.TestCase):
             hashlib.sha256(
                 (ROOT / "assets/spec-driven-ai-development-infographic.png").read_bytes()
             ).hexdigest(),
-            "915eec2f2bc257897483c2616a0d08506f96db138d3f41c2bf827e039018f9c8",
+            "9cbf9308e310fe176bc6971262b599eb8fa1c163ec269f7c3bface409631adf8",
         )
+        for name in ("README.md", "README.ko.md", "README.ja.md", "README.zh.md"):
+            with self.subTest(name=name):
+                content = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn("](assets/spec-driven-ai-development-infographic.png)", content)
+                self.assertNotIn("Spec-Driven", content)
 
 
 class PublicV32DocumentationContractTests(unittest.TestCase):
@@ -1097,7 +1102,7 @@ class PublicV32DocumentationContractTests(unittest.TestCase):
         cases = (
             (
                 "README.md",
-                "SPEC-Directed AI Development: a repository-local operating protocol",
+                "SPEC-Directed AI Development is a repository-local operating protocol",
                 "SPEC-Driven AI Development: a development methodology",
             ),
             (
@@ -1556,7 +1561,7 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
 
     def test_doctor_source_uses_three_exact_named_version_domains(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
-        self.assertRegex(source, r'(?m)^DOCTOR_VERSION = "3\.3\.0"$')
+        self.assertRegex(source, r'(?m)^DOCTOR_VERSION = "3\.3\.1"$')
         self.assertRegex(source, r"(?m)^LEGACY_REPORT_SCHEMA_VERSION = 1$")
         self.assertRegex(source, r"(?m)^REPORT_SCHEMA_VERSION = 2$")
         self.assertNotRegex(source, r"(?m)^SCHEMA_VERSION\s*=")
@@ -1572,8 +1577,8 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
     def test_rejects_computed_doctor_version_hidden_by_literal_decoy(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
         mutated = source.replace(
-            'DOCTOR_VERSION = "3.3.0"',
-            '# DOCTOR_VERSION = "3.3.0"\nDOCTOR_VERSION = "3." + "3.0"',
+            'DOCTOR_VERSION = "3.3.1"',
+            '# DOCTOR_VERSION = "3.3.1"\nDOCTOR_VERSION = "3." + "3.1"',
             1,
         )
         self.assertNotEqual(mutated, source)
@@ -1582,8 +1587,8 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
     def test_rejects_version_reassignment_after_correct_literal(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
         mutated = source.replace(
-            'DOCTOR_VERSION = "3.3.0"',
-            'DOCTOR_VERSION = "3.3.0"\nDOCTOR_VERSION = "3.2.5"',
+            'DOCTOR_VERSION = "3.3.1"',
+            'DOCTOR_VERSION = "3.3.1"\nDOCTOR_VERSION = "3.2.5"',
             1,
         )
         self.assertNotEqual(mutated, source)
@@ -1592,8 +1597,8 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
     def test_rejects_augmented_version_reassignment(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
         mutated = source.replace(
-            'DOCTOR_VERSION = "3.3.0"',
-            'DOCTOR_VERSION = "3.3.0"\nDOCTOR_VERSION += ".1"',
+            'DOCTOR_VERSION = "3.3.1"',
+            'DOCTOR_VERSION = "3.3.1"\nDOCTOR_VERSION += ".1"',
             1,
         )
         self.assertNotEqual(mutated, source)
@@ -1602,8 +1607,8 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
     def test_rejects_named_expression_version_reassignment(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
         mutated = source.replace(
-            'DOCTOR_VERSION = "3.3.0"',
-            'DOCTOR_VERSION = "3.3.0"\n(DOCTOR_VERSION := "3.2.5")',
+            'DOCTOR_VERSION = "3.3.1"',
+            'DOCTOR_VERSION = "3.3.1"\n(DOCTOR_VERSION := "3.2.5")',
             1,
         )
         self.assertNotEqual(mutated, source)
@@ -1612,8 +1617,8 @@ class DoctorSourceVersionContractTests(unittest.TestCase):
     def test_rejects_starred_version_reassignment(self) -> None:
         source = (ROOT / "scripts" / "sdad.py").read_text(encoding="utf-8")
         mutated = source.replace(
-            'DOCTOR_VERSION = "3.3.0"',
-            'DOCTOR_VERSION = "3.3.0"\n*DOCTOR_VERSION, = ["3.2.5"]',
+            'DOCTOR_VERSION = "3.3.1"',
+            'DOCTOR_VERSION = "3.3.1"\n*DOCTOR_VERSION, = ["3.2.5"]',
             1,
         )
         self.assertNotEqual(mutated, source)
@@ -1726,10 +1731,10 @@ class StableReleaseContractTests(unittest.TestCase):
         },
     }
 
-    def test_manifest_has_exact_v3_3_0_identity_and_baseline_sources(self) -> None:
+    def test_manifest_has_exact_v3_3_1_identity_and_baseline_sources(self) -> None:
         manifest = json.loads((ROOT / "install-sources.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["schema_version"], 1)
-        self.assertEqual(manifest["label"], "v3.3.0 stable baseline")
+        self.assertEqual(manifest["label"], "v3.3.1 stable baseline")
         self.assertEqual(manifest["revision"], self.EXPECTED_BASELINE_REVISION)
         self.assertEqual(
             manifest["capabilities"],
@@ -1740,19 +1745,19 @@ class StableReleaseContractTests(unittest.TestCase):
         self.assertNotIn("doctor", manifest["sources"])
         self.assertEqual(VALIDATE_REPO.STABLE_RELEASE_SOURCES, self.EXPECTED_SOURCES)
 
-    def test_v3_3_0_release_identity_surfaces_are_present(self) -> None:
-        release = (ROOT / "docs/releases/v3.3.0.md").read_text(encoding="utf-8")
-        self.assertIn("# SDAD v3.3.0", release)
-        self.assertIn("Release date: 2026-12-10", release)
-        self.assertIn("Tag: `v3.3.0`", release)
+    def test_v3_3_1_release_identity_surfaces_are_present(self) -> None:
+        release = (ROOT / "docs/releases/v3.3.1.md").read_text(encoding="utf-8")
+        self.assertIn("# SDAD v3.3.1", release)
+        self.assertIn("Release date: 2026-12-13", release)
+        self.assertIn("Tag: `v3.3.1`", release)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertRegex(
             changelog,
             r"(?s)\A# Changelog\n\n## Unreleased\n\n.+?\n\n"
-            r"## 3\.3\.0 - 2026-12-10\n",
+            r"## 3\.3\.1 - 2026-12-13\n",
         )
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("docs/releases/v3.3.0.md", readme)
+        self.assertIn("docs/releases/v3.3.1.md", readme)
         self.assertNotIn("<details", readme)
         self.assertNotIn("<summary", readme)
 

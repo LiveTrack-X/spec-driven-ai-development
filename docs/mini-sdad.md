@@ -63,7 +63,7 @@ Evidence-ready is not owner-accepted.
 
 ## What Mini SDAD Creates
 
-Mini creates one instruction file for the active tool. Use the stable v3.3.0
+Mini creates one instruction file for the active tool. Use the stable v3.3.1
 source pinned to the immutable release baseline:
 
 ```text

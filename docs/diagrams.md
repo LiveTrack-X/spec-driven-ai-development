@@ -7,18 +7,20 @@ Status: Active reference
 ```mermaid
 flowchart LR
     P["Plan\noutcome, scope, evidence"] --> R["Route\nstate -> INDEX -> targeted context"]
-    R --> I["Implement\nsmall reviewable changes"]
+    R --> A{"Protected action in scope?"}
+    A -- "No" --> I["Implement\nsmall reviewable changes"]
+    A -- "Yes" --> B{"Current permission and conditions met?"}
+    B -- "Yes" --> I
+    B -- "No" --> S["Pause that action and report the decision needed"]
     I --> V["Verify\nrun checks, bound claims"]
     V --> O["Report\nevidence, limits, risk"]
-    O --> G{"Protected action?"}
-    G -- "Yes" --> D["Owner gate\nauthorize, revise, defer, reject"]
-    G -- "No" --> H{"Continuity needed?"}
-    D --> H
+    O --> H{"Continuity needed?"}
     H -- "Yes" --> C["Handoff\nlinks and last observed results"]
     H -- "No" --> N["Next unit or packet"]
 ```
 
-Owner gate and handoff are triggered branches, not extra loop modes.
+Recheck permission before each protected action, including a release after
+verification. A successful check alone cannot authorize publication.
 
 ## Rule 5 Feedback Loop
 
@@ -46,9 +48,10 @@ flowchart TD
     S --> X["docs/INDEX.md\nrouting map"]
     X --> C["Current source and tests"]
     C --> Q{"Current intent"}
-    Q --> T["One targeted path, heading,\nactive section, or match"]
+    Q --> T["Read the targeted paths or sections once"]
     T --> B{"Large, old, generated,\nprivate, or archived?"}
     B -- "Yes" --> L["Bounded read with limits"]
+    L --> W
     B -- "No" --> W["Work with current evidence"]
 ```
 
@@ -135,18 +138,18 @@ flowchart TD
 
 Use these when a static or interactive visual is more useful than Mermaid:
 
-- `assets/spec-driven-ai-development-infographic.png`: confirmed SDAD 3.0
-  artwork used as the current SDAD Protocol 3.2 public overview in the README.
-  Its embedded `Spec-Driven` label is historical; current protocol wording is
-  SPEC-Directed AI Development.
-- `assets/spec-driven-ai-development-infographic.svg`: separate legacy,
-  versionless progressive-control-plane companion visual; it is not the
-  editable source for the README PNG.
-- `assets/sdad-control-loop.archify.png`: rendered SDAD Control Loop diagram.
-- `assets/sdad-control-loop.archify.html`: interactive Archify export for the
-  same control loop.
-- `assets/sdad-control-loop.archify.workflow.json`: source workflow used to
-  regenerate the Archify export.
+- The [README overview](../assets/spec-driven-ai-development-infographic.png)
+  shows the five steps of SPEC-Directed AI Development, the scope of the work,
+  the evidence behind a claim and the owner's decision.
+- The [separate SVG diagram](../assets/spec-driven-ai-development-infographic.svg)
+  shows the State v2 reading order, scope, validation and owner gates.
+
+The earlier Archify [image](../assets/sdad-control-loop.archify.png),
+[interactive export](../assets/sdad-control-loop.archify.html) and
+[workflow](../assets/sdad-control-loop.archify.workflow.json) document the
+legacy numbered autonomy model. Use the [migration guide](autonomy-levels.md)
+to interpret those labels. State v2 declares execution scope and owner gates
+separately.
 
 Rendered assets are explanatory references. They do not outrank the active
 SPEC, source code, tests, current control files, or validator output.

@@ -62,7 +62,8 @@ adapter -> sdad-state.yaml -> docs/INDEX.md
 The AI then reads current source/tests and only the route, heading, active
 section, or targeted match required by the current intent. `routed_docs` is an
 eligible selection set, not an instruction to read every listed file. The
-report should name only routed documents actually read.
+report should name only routed documents actually read when an audit or
+handoff needs that detail.
 An owner-named current input may still be inspected within the request when a
 stale route omits it; if adopted, update the active authority and routes before
 stateful implementation.
@@ -165,9 +166,9 @@ Long-running work re-enters Plan -> Route when a SPEC, source, dependency,
 environment, artifact, owner gate, or external result changes. Keep the same
 packet only for the same unfinished objective and acceptance boundary;
 otherwise create a never-reused packet. Validate the integrated branch and
-final artifact after merge/rebase/cherry-pick. Read-only review, planning, or a
-blocked packet may omit Implement or Verify, but the report must mark the phase
-not applicable or blocked and must not claim its missing evidence.
+final artifact after merge/rebase/cherry-pick. For a read-only review or plan,
+skip inapplicable phases without listing each one. Explain any important check
+that was blocked or omitted and limit claims to evidence actually obtained.
 
 An owner-decision record is one durable authority per decision, not a mandatory
 global file. It can be a repository approval, issue/PR decision, signed record,
@@ -187,18 +188,21 @@ Use a real SDAD checkout for a stateful Standard or Full project:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 ```
 
 Replace `<SDAD_CHECKOUT>` with the checkout path. A shell-neutral wrapper may
 resolve an operator-configured checkout and invoke `--strict
---require-version 3.3.0`; a PowerShell `$env:` example is not portable.
+--require-version 3.3.1`; a PowerShell `$env:` example is not portable.
 
 Doctor version, state schema version, and report schema version are separate.
 Existing v1 JSON calls remain report schema 1; guarded/state-v2 calls use report
 schema 2. `root` and `state_version` can be null when no project state was
 loaded. `--json` returns one versioned document. `--strict` changes policy exit
 behavior without changing finding severity.
+
+For repeated diagnostics use [`--compact-json`](doctor-compact.md) instead of
+`--json`. Existing consumers such as Inspector expect the regular JSON format.
 
 A missing `sdad-state.yaml` is a completed `state.missing` finding with exit
 `1`, not a parser crash. Exit `2` is reserved for fatal invocation or report

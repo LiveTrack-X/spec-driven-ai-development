@@ -9,10 +9,10 @@ The fastest path is the expanded
 to [No-Clone Option 1](no-clone-quick-install.md#option-1-give-this-to-your-ai-agent).
 Use that large prompt once for install, upgrade, migration, or repair.
 
-The stable v3.3.0 install sources are pinned by
+The stable v3.3.1 install sources are pinned by
 [`install-sources.json`](../install-sources.json) to immutable behavior baseline
 `b3e53b5b8b50196b88c993db90fa92b83689b422`. See the
-[v3.3.0 release notes](releases/v3.3.0.md) for the bounded change and evidence.
+[v3.3.1 release notes](releases/v3.3.1.md) for the bounded change and evidence.
 The pin covers the seven Mini/adapter files. Doctor, instruction audits and
 the optional receipt tools run from the Protocol source checkout.
 
@@ -30,10 +30,10 @@ protected actions still require the owner.
 | Full | Risk-bearing work needs additional controls | `packet` | Named for applicable risks |
 
 The AI should infer scale, execution scope, claim boundary, and owner gates from
-the request and repository, then report them with explicit assumptions. It asks
-at most one question only when the unresolved fact would change the scale or an
-owner gate; otherwise it proceeds with the stated assumptions. The owner may
-override the inference.
+the request and repository, then report them with explicit assumptions. Ask
+one blocking question at a time if an unresolved fact could materially change
+the direction, authority, scope, owner gate or supported claim. Otherwise
+proceed with the stated assumptions. The owner may override the inference.
 
 ## Install Once
 
@@ -80,6 +80,12 @@ Ordinary project work follows the installed repository adapter.
 
 ## Bootstrap Standard Or Full
 
+The adapter installer copies one instruction file. For a new stateful project,
+use the [control templates](../templates/project-control-files/) to prepare
+the state, INDEX, active SPEC, TODO and review files. Fill in the actual
+objective, validation command and supported claim. Preserve existing project
+instructions and skip legacy migration files when starting from scratch.
+
 New stateful projects use state `version: 2`:
 
 - `scale: standard | full`
@@ -100,8 +106,9 @@ After bootstrap, the fixed startup route is:
 adapter -> sdad-state.yaml -> docs/INDEX.md
 ```
 
-Then read current source/tests and only one intent-selected path, heading,
-active section, or targeted match. Do not load the full rulebook.
+Then inspect current source/tests and the sections required for the task.
+For one clear intent, [select one routing row](context-stability.md#select-one-working-route-row).
+For combined requests, use all applicable rows and read shared sources once.
 
 Optional product-evidence templates such as `docs/evidence-matrix.md`,
 `docs/claim-registry.md`, `docs/artifact-contracts.md`,
@@ -141,14 +148,14 @@ that adopts the `sdad-state.yaml` contract:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 ```
 
 Replace `<SDAD_CHECKOUT>` with the actual checkout path. A shell-neutral wrapper
 may resolve an operator-configured checkout; do not present PowerShell `$env:`
 syntax as portable validation.
 
-The guard identifies Doctor version 3.3.0. Doctor version, state schema version,
+The guard identifies Doctor version 3.3.1. Doctor version, state schema version,
 and report schema version are separate. Existing v1 JSON calls remain schema 1;
 guarded/state-v2 calls use schema 2. `root` and `state_version` may be null when
 state cannot be loaded. `--json` emits exactly one versioned JSON document.
@@ -168,7 +175,7 @@ sensitive-data access, auth, money, security, rollback, and risk acceptance.
 Execution scope does not bypass them.
 
 Record a conditional owner authorization with Decision, Authorized action,
-Packet, Conditions, Expires when, and Evidence required before action. Reuse it
+Packet, Conditions, Source/artifact identity, Expires when, and Evidence required before action. Reuse it
 only while those terms and source/artifact identity remain unchanged.
 
 ## Daily Recovery

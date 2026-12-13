@@ -26,6 +26,34 @@ class SharedReceiptConformanceTests(unittest.TestCase):
     def setUp(self):
         self.corpus = fixture.load_corpus(CORPUS, MANIFEST_SHA256)
 
+    def test_review_agrees_with_pinned_reader_observations_without_running_or_writing(self):
+        for case in self.corpus["cases"]:
+            with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory).resolve()
+                value, path = fixture.materialize(root, self.corpus, case)
+                state = root / "sdad-state.yaml"
+                if not case.get("registered"):
+                    text = state.read_bytes().decode("utf-8")
+                    state.write_bytes(fixture.register_text(text, path).encode("utf-8"))
+                before = fixture.fingerprint(root)
+                with patch.object(collector.subprocess, "Popen", side_effect=AssertionError("Review executed a command")):
+                    if case["preview"] == "reject":
+                        with self.assertRaises((OSError, ValueError)):
+                            collector.review_receipt(project=root, receipt=path)
+                    else:
+                        result = collector.review_receipt(project=root, receipt=path)
+                        self.assertEqual(result["packet_relation"], "current" if value["packet"] == "P1" else "historical")
+                        self.assertEqual((result["validation_for"], result["validation_relation"]), ("P1", "matched"))
+                        self.assertEqual(result["source_match"], case["reader"])
+                        after_run = "unknown" if case["id"] == "source-changed-during" else case["reader"]
+                        self.assertEqual(result["files_since_run"], after_run)
+                        self.assertEqual(result["log_match"], case.get("log_match", "matched"))
+                        for field in ("id", "requirement", "scope", "outcome", "exit_code", "source_stability"):
+                            self.assertEqual(result[field], value[field])
+                        for field in ("truncated", "complete", "bytes", "total_bytes"):
+                            self.assertEqual(result["log"][field], value["log"][field])
+                self.assertEqual(fixture.fingerprint(root), before)
+
     def test_preview_shared_cases_are_bounded_read_only_and_idempotent(self):
         for case in self.corpus["cases"]:
             with self.subTest(case=case["id"]), tempfile.TemporaryDirectory() as directory:

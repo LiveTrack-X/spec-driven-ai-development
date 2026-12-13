@@ -433,7 +433,7 @@ class Task8MinimalExampleTests(DoctorAssertions, unittest.TestCase):
                     "doctor",
                     str(project),
                     "--strict",
-                    "--require-version=3.3.0",
+                    "--require-version=3.3.1",
                 ],
                 cwd=ROOT,
                 text=True,
@@ -2138,6 +2138,28 @@ class DoctorPacketAndGateTests(DoctorAssertions, unittest.TestCase):
             ),
         )
 
+    def test_v2_default_deployment_hints_respect_policy_and_existing_gates(self) -> None:
+        custom = DoctorPolicy(today=date(2026, 7, 10), q5_keywords=frozenset({"launch"}))
+        for objective in ("Deploy the build", "빌드를 배포해", "앱을 배포해 주세요.", "앱을 배포해주세요"):
+            with self.subTest(objective=objective):
+                state = valid_v2_state(objective=objective)
+                report = diagnose(state)
+                self.assertFinding(report, "gate.q5-review", Severity.WARNING)
+                self.assertNotFinding(report, "gate.required")
+                self.assertNotFinding(diagnose(state, policy=custom), "gate.q5-review")
+                self.assertNotFinding(diagnose(valid_state(objective=objective)), "gate.q5-review")
+                gated = valid_v2_state(objective=objective, owner_gates=("Approve the build",))
+                self.assertNotFinding(diagnose(gated), "gate.q5-review")
+
+    def test_v2_gate_hint_is_lexical_and_does_not_infer_authority(self) -> None:
+        for objective in ("Do not release the build", "Do not deploy this build"):
+            report = diagnose(valid_v2_state(objective=objective))
+            self.assertFinding(report, "gate.q5-review", Severity.WARNING)
+            self.assertNotFinding(report, "gate.required")
+        for objective in ("Review deployment notes", "Check redeployable modules", "배포 문서를 검토해"):
+            report = diagnose(valid_v2_state(objective=objective))
+            self.assertNotFinding(report, "gate.q5-review")
+
     def test_q5_matching_has_whole_token_boundaries_and_no_hidden_keywords(self) -> None:
         nonmatches = (
             ("Improve authentication handling.", frozenset({"auth"})),
@@ -2302,6 +2324,165 @@ class DoctorPacketAndGateTests(DoctorAssertions, unittest.TestCase):
 
 
 class DoctorV2LedgerTests(DoctorAssertions, unittest.TestCase):
+    def test_noncanonical_record_bullets_are_diagnosed_without_promoting_them(self) -> None:
+        cases = (
+            ("docs/TODO-Open-Items.md", "production_ready", Severity.ERROR,
+             "## Active Work", "[ ]", "\n## Release / Production Readiness\n"),
+            ("review-findings.md", "release_candidate", Severity.WARNING,
+             "## Active Findings", "[Critical]", ""),
+        )
+        for path, status, severity, heading, marker, tail in cases:
+            for bullet in (" - ", "* ", "+ ", "-\t", "1. "):
+                with self.subTest(path=path, bullet=bullet):
+                    text = f"{heading}\n\n{bullet}{marker} [packet:WP-001] Verify CSV\n{tail}"
+                    report = diagnose(valid_v2_state(status=status), files={path: text})
+                    self.assertEqual(
+                        [(f.id, f.severity, f.line) for f in report.findings if f.path == path],
+                        [("ledger.open-item-malformed-record", severity, 3)],
+                    )
+
+    def test_alternate_bullets_cannot_hide_malformed_checkbox_spacing(self) -> None:
+        path = "docs/TODO-Open-Items.md"
+        for bullet in (" - ", "* ", "+ ", "-\t", "1. "):
+            for checkbox in ("[\t]", "[  ]", "[]"):
+                with self.subTest(bullet=bullet, checkbox=checkbox):
+                    text = (
+                        "## Active Work\n"
+                        f"{bullet}{checkbox} [packet:WP-001] Verify CSV\n"
+                        "## Release / Production Readiness\n"
+                    )
+                    report = diagnose(valid_v2_state(status="production_ready"), files={path: text})
+                    self.assertEqual(
+                        [(f.id, f.severity, f.line) for f in report.findings if f.path == path],
+                        [("ledger.open-item-malformed-record", Severity.ERROR, 2)],
+                    )
+
+    def test_noncanonical_closed_records_keep_their_closed_diagnostic(self) -> None:
+        report = diagnose(
+            valid_v2_state(status="in_progress"),
+            files={
+                "docs/TODO-Open-Items.md": (
+                    "## Active Work\n"
+                    " - [X] [packet:WP-001] Old\n"
+                    "## Release / Production Readiness\n"
+                ),
+                "review-findings.md": (
+                    "## Active Findings\n"
+                    "* [x] [Critical] [packet:WP-001] Old\n"
+                ),
+            },
+        )
+        self.assertCountEqual(
+            [f.id for f in report.findings],
+            ["ledger.closed-todo-in-active-section", "ledger.closed-review-in-active-section"],
+        )
+
+    def test_record_like_metadata_and_examples_are_outside_v2_records(self) -> None:
+        report = diagnose(
+            valid_v2_state(status="production_ready"),
+            files={
+                "docs/TODO-Open-Items.md": (
+                    "## Active Work\n"
+                    "  - Lane: worker-a\n"
+                    "  - Depends on: [packet:WP-002]\n"
+                    "* See [packet:WP-002] for background.\n"
+                    "    - [ ] [packet:WP-001] Indented example\n"
+                    "~~~md\n* [ ] [packet:WP-001] Example\n~~~\n"
+                    "## Release / Production Readiness\n"
+                ),
+                "review-findings.md": (
+                    "## Active Findings\n"
+                    "   ~~~~md\n  ~~~\n~~~~\u00a0\n+ [Critical] [packet:WP-001] Example\n~~~~\t\n"
+                    "## Recently Closed\n"
+                    "* [Critical] [packet:WP-001] Old issue\n"
+                ),
+            },
+        )
+        self.assertFalse(report.findings)
+
+    def test_v2_bom_before_opening_fence_cannot_hide_the_actual_ledger(self) -> None:
+        path = "review-findings.md"
+        text = (
+            "\ufeff~~~md\n## Active Findings\nNone.\n~~~\n"
+            "## Active Findings\n- [Critical] [packet:WP-001] Missing CSV\n"
+        )
+        report = diagnose(valid_v2_state(status="release_candidate"), files={path: text})
+        self.assertEqual(
+            [(f.id, f.line) for f in report.findings if f.path == path],
+            [("packet.open-critical-finding", 6)],
+        )
+
+    def test_active_section_boundaries_match_context_pages(self) -> None:
+        from sdad_context import read_page
+
+        path = "docs/TODO-Open-Items.md"
+        for boundary in ("# History", "## History", " ## History", "   ##\tHistory ##", "##"):
+            with self.subTest(boundary=boundary):
+                text = (
+                    "## Active Work\n"
+                    "~~~md\n# Example\n~~~\n"
+                    "### Current child\n"
+                    "- [ ] [packet:WP-001] Current\n"
+                    f"{boundary}\n"
+                    "- [ ] [packet:WP-001] Historical\n"
+                    "## Release / Production Readiness\n"
+                )
+                view = make_view(valid_v2_state(status="production_ready"), files={path: text})
+                result = DiagnosticEngine().diagnose(view, DoctorPolicy(today=date(2026, 7, 10)))
+                self.assertEqual(
+                    [(f.id, f.line) for f in result.findings if f.path == path],
+                    [("packet.open-todo", 6)],
+                )
+                page = read_page(view, path, heading="Active Work")
+                self.assertEqual(page["lines"], text.splitlines()[:6])
+
+    def test_noncanonical_required_headings_do_not_open_v2_sections(self) -> None:
+        for heading in (" ## Active Findings", "## Active Findings ##", "##\tActive Findings"):
+            with self.subTest(heading=heading):
+                report = diagnose(
+                    valid_v2_state(status="release_candidate"),
+                    files={"review-findings.md": f"{heading}\n- [Critical] [packet:WP-001] Old\n"},
+                )
+                self.assertFinding(report, "review.structure.missing-section", Severity.WARNING)
+                self.assertNotFinding(report, "packet.open-critical-finding")
+
+    def test_noncanonical_duplicate_headings_warn_without_activating_contents(self) -> None:
+        todo = "docs/TODO-Open-Items.md"
+        cases = (
+            (todo, "Active Work", "## Release / Production Readiness\n", "[ ]"),
+            (todo, "Release / Production Readiness", "## Active Work\n", "[ ]"),
+            ("review-findings.md", "Active Findings", "", "[Critical]"),
+        )
+        for path, title, tail, marker in cases:
+            kind = "todo" if path == todo else "review"
+            for variant in (f" ## {title}", f"## {title} ##", f"##\t{title}", f"## {title} "):
+                with self.subTest(path=path, variant=variant):
+                    text = (
+                        f"## {title}\nNone.\n{variant}\n"
+                        f"- {marker} [packet:WP-001] Private details\n{tail}"
+                    )
+                    report = diagnose(valid_v2_state(status="production_ready"), files={path: text})
+                    matches = [f for f in report.findings if f.path == path]
+                    self.assertEqual(
+                        [(f.id, f.severity, f.line) for f in matches],
+                        [(f"{kind}.structure.missing-section", Severity.WARNING, 3)],
+                    )
+                    self.assertEqual(matches[0].evidence, f"noncanonical duplicate section excluded: ## {title}")
+
+    def test_lookalike_heading_checks_respect_depth_fences_and_legacy_sections(self) -> None:
+        path = "docs/TODO-Open-Items.md"
+        text = (
+            "## Active Work\n### Active Work ##\n~~~md\n ## Active Work\n~~~\n"
+            " ## History\n## Active Work\n## Release / Production Readiness\n"
+        )
+        self.assertFalse(diagnose(valid_v2_state(status="production_ready"), files={path: text}).findings)
+        text += " ## Active Work\n"
+        self.assertFalse(diagnose(valid_state(status="production_ready"), files={path: text}).findings)
+        # A missing required section already produces a single structure warning.
+        text = text.replace("## Release / Production Readiness\n", "")
+        report = diagnose(valid_v2_state(status="production_ready"), files={path: text})
+        self.assertEqual([(f.id, f.line) for f in report.findings], [("todo.structure.missing-section", None)])
+
     def test_deferred_noncurrent_finding_is_outside_active_ledger(self) -> None:
         report = diagnose(
             valid_v2_state(packet_id="WP-CHILD"),

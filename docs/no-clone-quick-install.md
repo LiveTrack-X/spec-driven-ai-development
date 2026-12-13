@@ -53,7 +53,7 @@ files from different revisions. A full 40-character commit SHA provides the
 stable baseline; `/main/` is only for intentionally testing changing content.
 
 [install-sources.json](../install-sources.json) is the canonical
-revision/path/hash contract. Pins use the stable v3.3.0 release source baseline; keep
+revision/path/hash contract. Pins use the stable v3.3.1 release source baseline; keep
 the revision, source path, and checksum from that one manifest together.
 The pin identifies the seven 3.3 Mini and adapter files. The checkout also
 contains Doctor, the instruction audit and the receipt tools.
@@ -355,8 +355,9 @@ the handoff. Add `current_handoff` only while that handoff is current and requir
 its packet marker to match `active_packet.id`; clear or replace the pointer when
 the packet changes or the handoff is retired.
 
-When I authorize a protected action conditionally, record: Decision, Authorized
-action, Packet, Conditions, Expires when, and Evidence required before action.
+When I authorize a protected action conditionally, record the Decision, Authorized
+action, Packet, Conditions, Source/artifact identity, Expires when, and
+Evidence required before action.
 Reuse that authorization only while the action, packet, conditions, source/artifact identity, and
 expiry remain unchanged. Ask again when any term changes or the authorization
 expires.
@@ -369,13 +370,13 @@ commands are conveniences, not substitutes for SDAD state, handoff, or Doctor.
 For a stateful Standard or Full project, use a real SDAD checkout and run:
 
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.0 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
 
 Doctor version, state schema version, and JSON report schema version are
-separate contracts. The version guard identifies the Doctor code being run.
+separate contracts. The version guard checks the version reported by Doctor.
 Doctor green proves structural consistency only; it does not execute validation
-commands, prove product correctness, grant owner acceptance, or prove that SDAD
-3.2 is more effective than another method.
+commands, prove product correctness, grant owner acceptance, or establish
+that SDAD improves results.
 
 Sensitive data is an authorization boundary, not a size threshold. Use
 metadata-only inspection by default. Do not read, copy, transmit, summarize, or
@@ -406,7 +407,7 @@ Change `$adapter = "codex"` if you use another tool.
 ```powershell
 $ErrorActionPreference = "Stop"
 $adapter = "codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-$revision = "b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.0 baseline
+$revision = "b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.1 baseline
 $base = "https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 $files = @{
   "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf")
@@ -470,7 +471,7 @@ Change `adapter="codex"` if you use another tool.
 ```bash
 set -euo pipefail
 adapter="codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-revision="b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.0 baseline
+revision="b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.1 baseline
 base="https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 case "$adapter" in
   codex)
@@ -570,9 +571,9 @@ echo "Next prompt: Read $target_path and bootstrap this project with the SDAD Pr
 
 ## After The Installer
 
-Check the capability disclosed above. The stable v3.3.0 manifest declares
+Check the capability disclosed above. The stable v3.3.1 manifest declares
 `progressive_control_plane=true`, so the prompt below applies to both a local
-v3.3.0 checkout and its pinned no-clone sources. Keep the revision, source path,
+v3.3.1 checkout and its pinned no-clone sources. Keep the revision, source path,
 and checksum from one manifest together.
 
 Open your AI coding tool in the target project and say:

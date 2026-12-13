@@ -2,12 +2,17 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-ステータス: `3.3.0` 正式リリース。ローカルで `instruction-audit` を実行してエージェントの指示を点検できます。
+ステータス: `3.3.1` 正式リリース · [リリースノート](docs/releases/v3.3.1.md)
 
-[3.3.0 リリースノート](docs/releases/v3.3.0.md)と
-[任意の検証記録・リンクのプレビュー](docs/verification-receipts.md)を参照してください。
-このツールは Protocol のソースチェックアウトから実行します。Inspector 0.0.5
-には別途検証された Doctor 3.2.3 が含まれ、バージョンと適用範囲は別です。
+![SDAD Protocol の計画、経路選択、実装、検証、報告とオーナーの承認](assets/spec-driven-ai-development-infographic.png)
+
+Protocol のソースから、[目的に合う経路の選択](docs/context-stability.md#select-one-working-route-row)、
+[重複する Doctor 診断の集約](docs/doctor-compact.md)、
+[検証記録と現在のファイルの照合](docs/verification-receipts.md#review-one-registered-run)、
+[エージェントへの指示の点検](docs/instruction-audit.md)を実行できます。
+
+別途配布の [Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)
+には Protocol 3.3.0 の Doctor が含まれます。新しい診断にはこのリポジトリの CLI を使用してください。
 
 有効性は project fit、Owner の運用規律、evidence quality に依存します。
 

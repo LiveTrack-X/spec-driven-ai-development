@@ -4,6 +4,22 @@
 
 - No unreleased changes recorded.
 
+## 3.3.1 - 2026-12-13
+
+- Detect malformed State v2 task and review rows, flag ambiguous active
+  headings and keep examples and historical sections out of current work.
+  Include common English and Korean deployment terms in owner-gate review.
+- Keep state paths and hashes on the same revision. Use `route --intent` for
+  one clear task on a standard project index.
+- Compare a registered verification receipt with current files, retained logs
+  and the validation plan. Keep previous command results intact.
+- Add `doctor --compact-json` for repeated diagnostics. Preserve all fields,
+  ordering and exit codes when expanded. Existing JSON remains available.
+- Update the overview artwork, multilingual guides, installation instructions
+  and guidance on closing tasks with evidence.
+- See the [3.3.1 release notes](docs/releases/v3.3.1.md). Inspector 3.3.0
+  continues to use its own bundled Doctor 3.3.0.
+
 ## 3.3.0 - 2026-12-10
 
 - Give agents observable completion criteria, room to choose permitted tools,

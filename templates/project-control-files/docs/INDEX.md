@@ -4,11 +4,11 @@ Status: Active
 
 ## First Read
 
-1. Read `../sdad-state.yaml` for scale, packet, gates, checks and routes.
-2. Route by intent and inspect current source/tests/runtime.
-3. Read only the selected path/heading/section/match.
+1. Read `../sdad-state.yaml` (scale, packet, gates, checks, routes).
+2. Route by intent. Check current source/tests/runtime.
+3. Read only the relevant section or match.
 
-Do not load rules/history/evidence by default.
+Load rules/history/evidence on demand.
 
 ## Working Route
 
@@ -19,7 +19,7 @@ bypass gates. Inspect before asking and reuse scoped authorization.
 | --- | --- | --- | --- |
 | Explain (“Why does saving fail?”) | source/tests/SPEC, in-memory probes | none | project writes, even temp files/dirs |
 | Review/audit | target, SPEC, active findings | findings if recording authorized | implementation/status promotion |
-| Implement/fix (“Could you fix saving?”) | SPEC, source/tests, linked TODO/findings | scoped work/evidence/state | notes/ADR without a decision |
+| Implement/fix (“Could you fix saving?”) | SPEC, source/tests, linked TODO/findings | scoped work/evidence/state | closed TODOs in active sections, notes/ADR without a decision |
 | Correct; new/conflicting SPEC | owner request, active SPEC, affected code/tests | adopted SPEC/work/evidence/state | unrelated criteria/history |
 | Docs cleanup | target, current constraints, inbound links | affected docs/links | unrelated functional tests |
 | Resume/handoff | current request/state/SPEC/source; checkpoint | changed facts | routine handoff/replay |
@@ -71,5 +71,5 @@ Checkpoint means last resume record, not live state or authority.
 
 ## Maintenance
 
-Keep routes short. Preserve open work and archive closed history.
-At handoff, report docs changed/checked and checks run.
+Keep routes short. Retain open work and archive closed items.
+At handoff, list docs changed/reviewed and checks run.
