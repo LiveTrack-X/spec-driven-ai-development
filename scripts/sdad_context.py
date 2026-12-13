@@ -17,6 +17,11 @@ from typing import Sequence, TextIO
 # Keep a project-local copy of this reader free of import caches.
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
+    # Python -I omits the entry point's directory. Resolve the checkout's
+    # own validator the same way as Doctor, regardless of the project cwd.
+    script_dir = str(Path(__file__).resolve().parent)
+    if not sys.path or sys.path[0] != script_dir:
+        sys.path.insert(0, script_dir)
 
 from sdad_validator.checks.review_state import _visible_markdown_lines, markdown_headings as headings
 from sdad_validator.diagnostics import DiagnosticError

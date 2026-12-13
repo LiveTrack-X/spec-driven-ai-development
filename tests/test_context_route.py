@@ -172,6 +172,15 @@ class RouteTests(unittest.TestCase):
                 self.assertIn("changed", self.cli("review", *pins, expected=2)["error"])
 
     def test_cli_requires_an_explicit_known_intent(self):
+        # The isolated interpreter must find the checkout validator even
+        # when the working directory is the separate project under review.
+        valid = subprocess.run(
+            [sys.executable, "-I", "-X", "utf8", str(ROOT / "scripts/sdad_context.py"),
+             "route", "--intent", "review"],
+            cwd=self.root, capture_output=True, encoding="utf-8", timeout=15,
+        )
+        self.assertEqual(valid.returncode, 0, valid.stderr)
+        self.assertEqual(json.loads(valid.stdout), self.cli("review"))
         for flags in ([], ["--intent", "auto"], ["--intent", "review", "--intent", "implement"]):
             result = subprocess.run(
                 [sys.executable, "-B", "-X", "utf8", str(ROOT / "scripts/sdad_context.py"),
