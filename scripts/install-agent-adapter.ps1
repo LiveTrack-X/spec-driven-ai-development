@@ -19,7 +19,7 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 function Get-ProjectRulesBlock {
     param([string]$Text, [string]$Label)
     $normalized = $Text.Replace("`r`n", "`n")
-    $lines = $normalized -split "`n", -1
+    $lines = $normalized.Split([string[]]@("`n"), [System.StringSplitOptions]::None)
     $starts = @()
     $ends = @()
     for ($i = 0; $i -lt $lines.Length; $i++) {
@@ -33,6 +33,17 @@ function Get-ProjectRulesBlock {
         throw "Malformed project-rules markers in $Label. Repair the markers or pass -DiscardProjectRules."
     }
     return ($lines[$starts[0]..$ends[0]] -join "`n")
+}
+
+function Join-RelativeSegments {
+    param([string]$Base, [string]$Relative)
+    $current = $Base
+    foreach ($part in ($Relative -split '[\\/]')) {
+        if ($part) {
+            $current = Join-Path $current $part
+        }
+    }
+    return $current
 }
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -85,8 +96,8 @@ $siblingRuleCandidates = @(
 )
 
 foreach ($copy in $copies[$Adapter]) {
-    $source = Join-Path $repoRoot $copy.Source
-    $target = Join-Path $targetRoot $copy.Target
+    $source = Join-RelativeSegments -Base $repoRoot -Relative $copy.Source
+    $target = Join-RelativeSegments -Base $targetRoot -Relative $copy.Target
 
     if (-not (Test-Path -LiteralPath $source)) {
         throw "Adapter source not found: $source"
@@ -136,7 +147,7 @@ foreach ($copy in $copies[$Adapter]) {
             }
             if (($null -eq $blockToApply -or $blockToApply -eq "<!-- project-rules:start -->`n<!-- project-rules:end -->") -and $SyncProjectRules) {
                 foreach ($relCandidate in $siblingRuleCandidates) {
-                    $candidatePath = Join-Path $targetRoot $relCandidate
+                    $candidatePath = Join-RelativeSegments -Base $targetRoot -Relative $relCandidate
                     if ($candidatePath -eq $target -or -not (Test-Path -LiteralPath $candidatePath -PathType Leaf)) { continue }
                     $candItem = Get-Item -Force -LiteralPath $candidatePath
                     if (($candItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
@@ -201,11 +212,11 @@ foreach ($copy in $copies[$Adapter]) {
     Write-Host "Installed $Adapter adapter file: $target"
 }
 
-$agyOverlap = @("AGENTS.md", "GEMINI.md", ".agents\rules\sdad.md") | Where-Object { Test-Path -LiteralPath (Join-Path $targetRoot $_) -PathType Leaf }
+$agyOverlap = @("AGENTS.md", "GEMINI.md", ".agents/rules/sdad.md") | Where-Object { Test-Path -LiteralPath (Join-RelativeSegments -Base $targetRoot -Relative $_) -PathType Leaf }
 if ($agyOverlap.Count -gt 1) {
     Write-Host ("Note: Antigravity loads {0} simultaneously; share a single file (for example AGENTS.md + CLAUDE.md) to avoid duplicate context." -f ($agyOverlap -join ", "))
 }
-$claudeOverlap = @("CLAUDE.md", ".claude\rules\sdad.md") | Where-Object { Test-Path -LiteralPath (Join-Path $targetRoot $_) -PathType Leaf }
+$claudeOverlap = @("CLAUDE.md", ".claude/rules/sdad.md") | Where-Object { Test-Path -LiteralPath (Join-RelativeSegments -Base $targetRoot -Relative $_) -PathType Leaf }
 if ($claudeOverlap.Count -gt 1) {
     Write-Host ("Note: Claude Code loads {0} simultaneously; keep only one Claude instruction file to avoid duplicate context." -f ($claudeOverlap -join ", "))
 }

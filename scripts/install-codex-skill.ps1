@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $repoRoot "skills\ai-spec-project-start"
+$source = Join-Path (Join-Path $repoRoot "skills") "ai-spec-project-start"
 
 if (-not (Test-Path -LiteralPath $source)) {
     throw "Skill source not found: $source"
@@ -24,7 +24,7 @@ function Resolve-SkillRoots {
     param([string]$SelectedTarget)
     $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
     $claudeHome = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME ".claude" }
-    $agyHome = if ($env:ANTIGRAVITY_CONFIG_HOME) { $env:ANTIGRAVITY_CONFIG_HOME } else { Join-Path $HOME ".gemini\config" }
+    $agyHome = if ($env:ANTIGRAVITY_CONFIG_HOME) { $env:ANTIGRAVITY_CONFIG_HOME } else { Join-Path (Join-Path $HOME ".gemini") "config" }
     $geminiHome = if ($env:GEMINI_CLI_HOME) { $env:GEMINI_CLI_HOME } else { Join-Path $HOME ".gemini" }
     $agentsHome = if ($env:AGENTS_HOME) { $env:AGENTS_HOME } else { Join-Path $HOME ".agents" }
 
@@ -44,9 +44,9 @@ function Resolve-SkillRoots {
         }
         "workspace"   {
             $wsRoot = (Resolve-Path -LiteralPath $WorkspacePath).Path
-            $entries = @( @{ Label = "Workspace (.agents)"; Root = (Join-Path $wsRoot ".agents\skills") } )
+            $entries = @( @{ Label = "Workspace (.agents)"; Root = (Join-Path (Join-Path $wsRoot ".agents") "skills") } )
             if ($IncludeClaudeWorkspace) {
-                $entries += @{ Label = "Workspace (.claude)"; Root = (Join-Path $wsRoot ".claude\skills") }
+                $entries += @{ Label = "Workspace (.claude)"; Root = (Join-Path (Join-Path $wsRoot ".claude") "skills") }
             }
             return $entries
         }
