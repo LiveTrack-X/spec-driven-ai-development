@@ -90,6 +90,9 @@ or protocol version is more effective.
 - Let the AI infer first; ask only one material question at a time.
 - Reuse a valid conditional authorization until its recorded expiry.
 - Treat `routed_docs` as selectable routes, never a full-read requirement.
+- Let small fixes stay small: when the active SPEC and owner gates are
+  unchanged, accept an in-place micro-fix with a short report instead of a new
+  packet.
 - Let a current owner-named input enter Plan/Route even if a stale route omits it;
   update routes before implementation when it is adopted.
 - Keep one fact in one authoritative home; handoffs link rather than copy.
@@ -118,6 +121,13 @@ Warning signs are stale handoffs, broad full-read instructions, validation that
 belongs to another packet, repeated facts across files, expired authorization,
 competing SPECs with no lineage decision, closed work with no evidence, or
 effectiveness claims based only on Doctor/unit-test output.
+
+Router bloat is also a warning sign. State v2 Doctor flags
+`state.routes.over-budget` (more than 24 `routed_docs`) and
+`index.router-over-budget` (`docs/INDEX.md` over 120 lines or 8,000
+characters). In a mixed-tool team, check that each tool loads the SDAD rules
+once: `AGENTS.md` plus `CLAUDE.md` covers most agents, while `AGENTS.md` plus
+`GEMINI.md` loads twice in Antigravity.
 
 ## Migrating From SDAD 3.1
 

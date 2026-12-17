@@ -74,6 +74,11 @@ Mini defaults to `execution_scope: unit`. Standard defaults to `packet`. Full
 also defaults to `packet` and adds only applicable owner gates; scale never
 grants protected-action permission.
 
+A micro-fix inside the active packet costs nothing extra. When the active SPEC
+acceptance criteria and owner gates are unchanged, run the existing validation
+in place, create no new packet or evidence file, and report in three short
+parts: changed, verified or omitted, and limits or next decision.
+
 ## Create-On-Demand Evidence Files
 
 Create these only when a real claim triggers them:

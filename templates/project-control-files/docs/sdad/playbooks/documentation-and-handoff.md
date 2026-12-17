@@ -52,8 +52,13 @@ time or ID order never chooses authority.
 
 `routed_docs` is an eligible current-packet selection set. Current intent chooses
 the path, heading, active section, or targeted match actually read. Membership
-never means load every listed file in full. Report only routed documents that
-were actually read.
+never means load every listed file in full. Keep `routed_docs` trimmed to active
+packet selections (typically 24 entries or fewer) and drop closed per-packet
+evidence paths when switching packets so startup routing stays compact. Report
+only routed documents that were actually read. Keep `docs/INDEX.md` as a static
+trigger-to-file router rather than prepending per-packet completion banners, and
+update active SPEC sections in place while recording packet chronology in
+evidence records.
 
 ## Evidence Home And Concise Reporting
 

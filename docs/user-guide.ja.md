@@ -78,6 +78,22 @@ scope を拡張しません。`evidence-ready` も Owner が受け入れるま�
 Owner Gate は保護対象アクションがある場合、Handoff はセッション継続が必要な場合だけ使う
 条件付き checkpoint です。毎 packet の必須追加ステップにはしません。
 
+新しい project は 1 ファイルの `Mini`、または最小コア（`adapter` + `sdad-state.yaml` +
+`docs/INDEX.md` + `SPEC/SPEC-COMPLETE.md`）で軽く始め、追加の ledger や playbook は必要に
+なったときだけ増やします。active SPEC の acceptance と `owner_gates` を変えない小さな修正・
+リファクタリング・文書整理は micro-fix fast path として扱い、新しい packet や evidence ファイルを
+作らずに既存 validation を実行し、`変更`、`検証/省略`、`限界/次の判断` の短い 3 行で報告します。
+
+`docs/INDEX.md` は packet ごとの告知を追記しない静的ルーターに保ち、`routed_docs` は現在の
+active packet の選択リストとして短く保ちます。active SPEC は時系列で積み上げず、現在の動作基準で
+その場で更新（in-place update）します。adapter 下部の
+`<!-- project-rules:start --> ... <!-- project-rules:end -->` に project 固有の rule を書くと、
+`-Force` / `--force` での更新時にも自動で保持されます。
+
+複数のツールを併用する場合は `AGENTS.md` + `CLAUDE.md` の組み合わせを推奨します。Antigravity は
+`AGENTS.md` と `GEMINI.md`、Claude Code は `CLAUDE.md` と `.claude/rules/sdad.md` を同時に読むため、
+同じ rule を二重に置かないでください。
+
 ## Context を読む順序
 
 Standard/Full の開始時は次の順序を使います。

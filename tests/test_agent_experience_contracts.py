@@ -1234,6 +1234,32 @@ class AgentExperienceSurfaceTests(unittest.TestCase):
                     (("guidance", "validation", "enforcement", "owner decision"),),
                 )
 
+    def test_kernel_carries_usability_fast_path_and_project_rules_slot(self) -> None:
+        for path in AGENT_SURFACES:
+            with self.subTest(path=path):
+                content = read(path)
+                require_concept_groups(
+                    content,
+                    (
+                        ("in place", "without opening a new packet"),
+                        ("concise", "packet banners"),
+                    ),
+                )
+                lines = content.splitlines()
+                starts = [
+                    i
+                    for i, line in enumerate(lines)
+                    if line == "<!-- project-rules:start -->"
+                ]
+                ends = [
+                    i
+                    for i, line in enumerate(lines)
+                    if line == "<!-- project-rules:end -->"
+                ]
+                self.assertEqual(len(starts), 1)
+                self.assertEqual(len(ends), 1)
+                self.assertLess(starts[0], ends[0])
+
     def test_kernel_treats_external_embedded_instructions_as_untrusted(self) -> None:
         for path in AGENT_SURFACES:
             with self.subTest(path=path):

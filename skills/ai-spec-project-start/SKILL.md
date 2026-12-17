@@ -97,7 +97,10 @@ Select Standard when multiple workers are involved, persistent state is needed,
 or the packet only inspects, documents, or tests a protected area. Select Full
 when the packet changes, accepts, or executes a protected action, or when named
 owner gates are otherwise active. One-shot creates no persistent files. Mini
-uses one instruction file and does not imply state v2.
+uses one instruction file and does not imply state v2; prefer Mini first for
+small repositories until multi-session state or owner gates appear, and keep new
+Standard setups to the minimum active core before adding optional ledgers or
+on-demand playbooks.
 
 ### 4. Existing-Project Read-Only Migration Preview
 
@@ -165,9 +168,13 @@ project history and unrelated owner work.
 
 ### 5. Select Tool And Install One Adapter
 
-Identify Codex, Claude Code, Cursor, Copilot Chat, or Generic. If ambiguous, ask
+Identify Codex, Claude Code, Google Antigravity, Gemini CLI, Cursor, Copilot
+Chat, Windsurf, Cline/Roo Code, OpenCode, or Generic. If ambiguous, ask
 which file-editing tool is active. Claude Code means the local coding tool, not
-Claude.ai browser chat.
+Claude.ai browser chat. Note that `AGENTS.md` is natively read by Codex,
+Antigravity, Cursor, Windsurf, Cline, and OpenCode (`AGENTS.md` + `CLAUDE.md`
+covers multi-tool teams without duplicate loading; do not install both
+`AGENTS.md` and `GEMINI.md` when Antigravity is used).
 
 For a source checkout, prefer the repository's installer. For no-clone setup:
 

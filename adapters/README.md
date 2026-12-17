@@ -13,7 +13,13 @@ model-neutral; an adapter does not turn it into a harness or orchestrator:
 
 Install the adapter matching the active tool. Install multiple adapters only
 when the repository intentionally uses multiple tools and will keep them
-synchronized.
+synchronized (for example `AGENTS.md` + `CLAUDE.md` covers Codex, Google
+Antigravity, Claude Code, Cursor, Copilot, Windsurf, Cline, and OpenCode
+without duplicate loading; avoid installing both `AGENTS.md` and `GEMINI.md`
+when using Antigravity because Antigravity loads both simultaneously). Modular
+rule paths (`.claude/rules/sdad.md` via `claude-rules`, `.agents/rules/sdad.md`
+via `antigravity`, `.windsurf/rules/sdad.md` via `windsurf`, and
+`.clinerules/sdad.md` via `cline`) are also supported by the installer.
 
 Verify this checkout first:
 

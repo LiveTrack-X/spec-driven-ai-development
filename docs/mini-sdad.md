@@ -77,11 +77,14 @@ Use `main` only when changing, unpinned instructions are intentional.
 
 | Tool | Save as |
 | --- | --- |
-| Codex | `AGENTS.md` |
+| Codex, OpenCode | `AGENTS.md` |
 | Claude Code | `CLAUDE.md` |
 | Gemini CLI | `GEMINI.md` |
+| Google Antigravity | `AGENTS.md` or `.agents/rules/sdad.md` |
 | Cursor | `.cursor/rules/mini-sdad.mdc` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
+| Windsurf | `.windsurf/rules/sdad.md` |
+| Cline/Roo Code | `.clinerules/sdad.md` |
 | Generic AI tool | `AI-SESSION-INSTRUCTIONS.md` |
 
 Cursor requires MDC frontmatter. From a clone, copy

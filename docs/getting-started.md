@@ -61,12 +61,20 @@ Replace the example destination with the project you want to work on.
 bash ./scripts/install-agent-adapter.sh codex "/path/to/my-app"
 ```
 
-Available targets are Codex (`AGENTS.md`), Claude Code (`CLAUDE.md`), Gemini CLI
-(`GEMINI.md`), Cursor, Copilot Chat, and a generic instruction file. Do not
-create all adapters.
+Available targets are Codex (`AGENTS.md`, also natively read by Google
+Antigravity, Cursor, Windsurf, Cline, and OpenCode), Claude Code (`CLAUDE.md` or
+`claude-rules` -> `.claude/rules/sdad.md`), Gemini CLI (`GEMINI.md`),
+Antigravity isolated rule (`antigravity` -> `.agents/rules/sdad.md`), Cursor,
+Windsurf (`windsurf`), Cline (`cline`), Copilot Chat, and a generic instruction
+file. Do not create all adapters; `AGENTS.md` + `CLAUDE.md` is the clean two-file
+pair for multi-tool teams (avoid combining `AGENTS.md` and `GEMINI.md` in
+Antigravity workspaces so the kernel is not loaded twice).
 
-The optional global Codex start skill is for install, upgrade, migration,
-Doctor, and control-file operations:
+The optional `ai-spec-project-start` skill is for install, upgrade, migration,
+Doctor, and control-file operations across Codex, Claude Code, Antigravity,
+Gemini CLI, and `.agents/skills`-compatible tools (`-Target` / `--target`
+accepts `codex`, `claude-code`, `antigravity`, `gemini-cli`, `agents`,
+`all-global`, or `workspace`):
 
 ```powershell
 .\scripts\install-codex-skill.ps1
@@ -80,11 +88,17 @@ Ordinary project work follows the installed repository adapter.
 
 ## Bootstrap Standard Or Full
 
-The adapter installer copies one instruction file. For a new stateful project,
-use the [control templates](../templates/project-control-files/) to prepare
-the state, INDEX, active SPEC, TODO and review files. Fill in the actual
+Start small: if the project only needs scope and evidence discipline for single
+units, install **Mini SDAD** (one instruction file) first and escalate later.
+For a new stateful project, start with the compact 4-file core (one installed
+adapter, `sdad-state.yaml`, `docs/INDEX.md`, and `SPEC/SPEC-COMPLETE.md`) from
+the [control templates](../templates/project-control-files/), then add
+`docs/TODO-Open-Items.md`, `review-findings.md`, `docs/Repository-Operating-Rules.md`,
+and on-demand `docs/sdad/playbooks/` as multi-session work or policy triggers
+require them. Fill in the actual
 objective, validation command and supported claim. Preserve existing project
-instructions and skip legacy migration files when starting from scratch.
+instructions (for example inside `<!-- project-rules:start -->` and
+`<!-- project-rules:end -->`) and skip legacy migration files when starting from scratch.
 
 New stateful projects use state `version: 2`:
 

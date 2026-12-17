@@ -17,8 +17,8 @@ or [audit agent instructions](docs/instruction-audit.md).
 
 Effectiveness depends on project fit, owner discipline, and evidence quality.
 
-Works with Codex, Claude Code, Gemini CLI, Cursor, Copilot Chat, and generic AI
-coding agents.
+Works with Codex, Claude Code, Google Antigravity, Gemini CLI, Cursor, Copilot
+Chat, Windsurf, Cline/Roo Code, OpenCode, and generic AI coding agents.
 
 **Start fast:** [User Guide](docs/user-guide.md) |
 [Owner Guide](docs/owners-guide.md) |
@@ -158,8 +158,8 @@ different protected action. Obey a current stop/redirect immediately.
 Use these defaults unless I say otherwise:
 
 - One-shot -> current request only; create no persistent SDAD files.
-- Mini -> `unit`; create one tool instruction file.
-- Standard -> `packet`; create the compact state and routing controls.
+- Mini -> `unit`; create one tool instruction file (prefer Mini first for small projects until multi-session state or owner gates are needed).
+- Standard -> `packet`; create the compact state and routing controls (start with the minimal active core and create optional ledgers or playbooks on demand).
 - Full -> `packet` plus named owner gates for the applicable risks.
 
 The only state-v2 execution-scope values are `unit` and `packet`. `ask_first`
@@ -237,9 +237,12 @@ tool. Do not infer adapter paths. Use exactly one of these source URLs:
 
 Before fetching, state which adapter you are installing and why.
 If you cannot determine the current tool, ask me to specify one of:
-Codex / Claude Code / Gemini CLI / Cursor / Copilot Chat / Generic.
+Codex / Claude Code / Google Antigravity / Gemini CLI / Cursor / Copilot Chat / Windsurf / Cline / Generic.
 Claude Code means the local/CLI coding tool with project filesystem access. It
-does not mean Claude.ai chat.
+does not mean Claude.ai chat. Google Antigravity, Cursor, Windsurf, Cline, and
+OpenCode natively read `./AGENTS.md` (`AGENTS.md` + `CLAUDE.md` covers
+multi-tool teams cleanly; avoid saving both `AGENTS.md` and `GEMINI.md` in an
+Antigravity workspace so rules are not loaded twice).
 
 - Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf
 - Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d
@@ -305,8 +308,15 @@ preserve their v1 behavior while previewing the v2 mapping before edits.
 Keep the fixed read path compact: adapter -> sdad-state.yaml -> docs/INDEX.md ->
 current source/tests -> only the intent-selected route, heading, active section,
 or targeted match. `routed_docs` is an eligible selection set, not a startup
-read-all list. Report only the routed documents actually read. Do not load the
-whole rulebook or optional evidence set by default.
+read-all list; keep it trimmed to active packet selections. Report only the routed documents actually read. Do not load the
+whole rulebook or optional evidence set by default. Keep docs/INDEX.md as a
+static router without per-packet banners, update active SPEC sections in place
+while keeping per-packet chronology in evidence files, and preserve any custom
+`<!-- project-rules:start --> ... <!-- project-rules:end -->` block when
+upgrading an installed adapter. Small fixes, refactors, or doc cleanups that
+leave active SPEC criteria and owner gates unchanged run existing validation in
+place without opening a new packet or evidence file, and ordinary replies stay
+concise (changed, verified/omitted, limits/next).
 Inspect a current owner-named input within the request even when stale
 `routed_docs` omits it; if it is adopted, reconcile authority and routes before
 stateful implementation.
@@ -502,6 +512,11 @@ Plan -> Route -> Implement -> Verify -> Report
 Owner gates and handoffs are conditional branches. Evidence-ready is not
 owner-accepted.
 
+Small fixes stay small. When the active SPEC acceptance criteria and owner
+gates are unchanged, a micro-fix is validated in place without a new packet or
+evidence file, and the report stays short: what changed, what was verified or
+omitted, and the limits or next step.
+
 ## The Three Controls
 
 | Control | What it decides | What it does not decide |
@@ -532,6 +547,18 @@ Then the AI reads current source/tests and only the path, heading, active
 section, or targeted match needed for the current intent. `routed_docs` is an
 eligible selection set, not a startup read-all list. Reports name the routed
 documents actually read.
+
+Three habits keep this context from growing:
+
+- `docs/INDEX.md` is a static router. It carries no per-packet banners or
+  status history.
+- The active SPEC is a living document. Accepted changes are updated in place
+  rather than appended as new SPEC files.
+- `routed_docs` lists only what the current packet may need.
+
+State v2 Doctor warns with `state.routes.over-budget` when `routed_docs` lists
+more than 24 entries, and with `index.router-over-budget` when `docs/INDEX.md`
+exceeds 120 lines or 8,000 characters.
 
 The large Copy-Paste Start Prompt is a one-time bootstrap, upgrade, migration,
 or repair entry point. Ordinary sessions follow the installed adapter and
@@ -618,7 +645,8 @@ owner adoption gate.
 - [中文](README.zh.md)
 - [日本語](README.ja.md)
 
-Localized status remains synchronized with the stable release during Task 12.
+Localized READMEs and user guides summarize this English README. The English
+documents remain canonical.
 
 ## Choose Scale First
 
@@ -631,6 +659,9 @@ separately and keep protected actions behind named owner gates.
 Stateful projects maintain one active packet, one packet-owned validation
 contract, packet-tagged active TODO/findings, and at most one current
 packet-bound handoff. Optional evidence records and ADRs are create-on-demand.
+Mini projects need one instruction file. Micro-fixes reuse the current packet
+and validation. Doctor flags oversized `routed_docs` lists and `docs/INDEX.md`
+routers before they become startup cost.
 
 ## Project Structure
 
@@ -640,9 +671,24 @@ them:
 - Codex: `AGENTS.md`
 - Claude Code: `CLAUDE.md`
 - Gemini CLI: `GEMINI.md`
+- Google Antigravity: `AGENTS.md`, or the modular rule `.agents/rules/sdad.md`
 - Cursor: `.cursor/rules/spec-driven-ai-development.mdc`
 - Copilot Chat: `.github/copilot-instructions.md`
+- Windsurf: `.windsurf/rules/sdad.md`
+- Cline/Roo Code: `.clinerules/sdad.md`
+- OpenCode and other `AGENTS.md` readers: `AGENTS.md`
 - Generic agent: `AI-SESSION-INSTRUCTIONS.md`
+
+Claude Code can use the modular `.claude/rules/sdad.md` instead of `CLAUDE.md`.
+For a team that mixes tools, `AGENTS.md` plus `CLAUDE.md` covers most agents.
+Avoid loading the same rules twice: Antigravity reads `AGENTS.md` and
+`GEMINI.md` together, and Claude Code reads `CLAUDE.md` and `.claude/rules/`
+together. The installer warns about these pairs.
+
+Project-specific rules belong between `<!-- project-rules:start -->` and
+`<!-- project-rules:end -->`. Reinstalling with `-Force`/`--force` preserves
+that block, and `-SyncProjectRules`/`--sync-project-rules` copies it to the
+other installed adapters. See [Tool Adapters](docs/tool-adapters.md).
 
 Stateful Standard and Full projects add `sdad-state.yaml`, a routing-only
 `docs/INDEX.md`, the active SPEC, TODO/findings, and only the on-demand

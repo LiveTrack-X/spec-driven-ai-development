@@ -558,6 +558,169 @@ class InstallAgentAdapterSmokeTests(unittest.TestCase):
                         if target.exists():
                             target.chmod(0o666)
 
+    def test_powershell_force_preserves_and_optionally_discards_project_rules(self) -> None:
+        script = ROOT / "scripts" / "install-agent-adapter.ps1"
+        custom_block = (
+            "<!-- project-rules:start -->\n"
+            "Follow SPEC/module-standard.md for new protocol modules.\n"
+            "<!-- project-rules:end -->"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            target_root = sandbox / "codex"
+            target = target_root / "AGENTS.md"
+            target.parent.mkdir(parents=True)
+            target.write_text(f"# Old Adapter\n\n{custom_block}\n", encoding="utf-8")
+
+            subprocess.run(
+                powershell_command(script, "codex", target_root, "-Force"),
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            expected = read(ROOT / "adapters/codex/AGENTS.md").replace(
+                "<!-- project-rules:start -->\n<!-- project-rules:end -->",
+                custom_block,
+            )
+            self.assertEqual(read(target), expected)
+            self.assertFalse(target.read_bytes().startswith(b"\xef\xbb\xbf"))
+            self.assertNotIn(b"\r\n", target.read_bytes())
+
+            subprocess.run(
+                powershell_command(
+                    script, "codex", target_root, "-Force", "-DiscardProjectRules"
+                ),
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assert_file_matches_source(target, "adapters/codex/AGENTS.md")
+
+            malformed = "# Old Adapter\n<!-- project-rules:start -->\norphan\n"
+            target.write_text(malformed, encoding="utf-8")
+            failed = subprocess.run(
+                powershell_command(script, "codex", target_root, "-Force"),
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertEqual(read(target), malformed)
+            self.assert_no_transaction_artifacts(target_root)
+
+    def test_bash_force_preserves_and_optionally_discards_project_rules(self) -> None:
+        bash = find_bash()
+        if not bash:
+            self.skipTest("bash is not available")
+        script = ROOT / "scripts" / "install-agent-adapter.sh"
+        custom_block = (
+            "<!-- project-rules:start -->\n"
+            "Follow SPEC/module-standard.md for new protocol modules.\n"
+            "<!-- project-rules:end -->"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            target_root = sandbox / "codex"
+            target = target_root / "AGENTS.md"
+            target.parent.mkdir(parents=True)
+            target.write_text(f"# Old Adapter\n\n{custom_block}\n", encoding="utf-8")
+
+            subprocess.run(
+                [bash, str(script), "codex", str(target_root), "--force"],
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            expected = read(ROOT / "adapters/codex/AGENTS.md").replace(
+                "<!-- project-rules:start -->\n<!-- project-rules:end -->",
+                custom_block,
+            )
+            self.assertEqual(read(target), expected)
+
+            subprocess.run(
+                [
+                    bash,
+                    str(script),
+                    "codex",
+                    str(target_root),
+                    "--force",
+                    "--discard-project-rules",
+                ],
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assert_file_matches_source(target, "adapters/codex/AGENTS.md")
+
+            malformed = "# Old Adapter\n<!-- project-rules:start -->\norphan\n"
+            target.write_text(malformed, encoding="utf-8")
+            failed = subprocess.run(
+                [bash, str(script), "codex", str(target_root), "--force"],
+                cwd=ROOT,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertEqual(read(target), malformed)
+            self.assert_no_transaction_artifacts(target_root)
+
+    def test_multi_agent_modular_targets_sync_rules_and_duplicate_warnings(self) -> None:
+        ps_script = ROOT / "scripts" / "install-agent-adapter.ps1"
+        custom_block = (
+            "<!-- project-rules:start -->\n"
+            "Shared rule across Codex, Antigravity, and Claude Code.\n"
+            "<!-- project-rules:end -->"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            target_root = Path(tmp) / "multi-agent"
+            target_root.mkdir(parents=True)
+            agents = target_root / "AGENTS.md"
+            agents.write_text(
+                read(ROOT / "adapters/codex/AGENTS.md").replace(
+                    "<!-- project-rules:start -->\n<!-- project-rules:end -->",
+                    custom_block,
+                ),
+                encoding="utf-8",
+            )
+            claude_res = subprocess.run(
+                powershell_command(
+                    ps_script, "claude-code", target_root, "-SyncProjectRules"
+                ),
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotIn("Antigravity loads", claude_res.stdout)
+            self.assertIn(custom_block, read(target_root / "CLAUDE.md"))
+
+            agy_res = subprocess.run(
+                powershell_command(
+                    ps_script, "antigravity", target_root, "-SyncProjectRules"
+                ),
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assertTrue((target_root / ".agents/rules/sdad.md").is_file())
+            self.assertIn(custom_block, read(target_root / ".agents/rules/sdad.md"))
+            self.assertIn("Antigravity loads", agy_res.stdout)
+
+            claude_mod_res = subprocess.run(
+                powershell_command(ps_script, "claude-rules", target_root),
+                cwd=ROOT,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assertTrue((target_root / ".claude/rules/sdad.md").is_file())
+            self.assertIn("Claude Code loads", claude_mod_res.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

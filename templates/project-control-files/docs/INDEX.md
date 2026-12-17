@@ -57,8 +57,8 @@ bypass gates. Inspect before asking and reuse scoped authorization.
 
 Active SPEC owns intended scope/acceptance; source/tests/runtime show observed
 behavior; state owns execution; handoff owns continuity. Persist owner redirects
-before affected implementation. References/archives/names/dates do not activate
-scope. Decisions have one authoritative home; summaries link it.
+before implementation. References/archives/names/dates never activate scope.
+Decisions have one home; summaries link it.
 
 ## Active Catalog
 
@@ -71,5 +71,5 @@ Checkpoint means last resume record, not live state or authority.
 
 ## Maintenance
 
-Keep routes short. Retain open work and archive closed items.
+Keep routes static (no packet banners); trim stale `routed_docs` and archive closed items.
 At handoff, list docs changed/reviewed and checks run.

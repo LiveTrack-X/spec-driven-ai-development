@@ -2,7 +2,23 @@
 
 ## Unreleased
 
-- No unreleased changes recorded.
+- Added micro-fix fast-path, concise human-first reporting, in-place active SPEC
+  updates, static routing-only `docs/INDEX.md` guidance, lightweight minimal-file
+  bootstrap guidance, and a preserved `<!-- project-rules:start/end -->` adapter
+  slot across all rendered adapters, Mini templates, and adapter installers.
+- Added State v2 Doctor anti-bloat warnings (`state.routes.over-budget` and
+  `index.router-over-budget`) when `routed_docs` or `docs/INDEX.md` accumulates
+  historical packet bloat.
+- Added multi-agent adapter and skill installation targets across Google
+  Antigravity, Claude Code (`CLAUDE.md` and `.claude/rules/sdad.md`), Windsurf,
+  Cline/Roo Code, OpenCode, and shared `.agents/skills`, including cross-adapter
+  `project-rules` synchronization and duplicate-load warnings.
+- Refreshed the README overview infographic and the State v2 SVG diagram for
+  the current work loop, micro-fix fast path, router budgets and supported
+  agent instruction files; replaced the legacy owner-checkpoint loop labels.
+- Updated localized READMEs, Japanese and Chinese user guides, owner guide,
+  context-stability, maintenance-cost and Mini SDAD docs with multi-agent
+  adapter paths, duplicate-load guidance and anti-bloat rules.
 
 ## 3.3.1 - 2026-12-13
 

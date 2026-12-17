@@ -19,6 +19,12 @@ Use the smallest persistent control surface that protects the work:
 - Standard: one executable packet.
 - Full: one executable packet plus every applicable owner gate.
 
+Inside a Standard or Full repository, small maintenance fixes, refactors, or
+documentation cleanups that keep active SPEC acceptance criteria and owner gates
+unchanged may execute as an in-place micro-fix: run the existing validation
+contract and report concisely without opening a new packet ID or creating a new
+`docs/sdad/evidence/<packet-id>.md` file.
+
 Standard is suitable for work that inspects, documents, or tests a protected
 area without taking the protected action. Full is suitable when the packet
 changes, accepts, or executes a release, production, migration, destructive, data, auth,

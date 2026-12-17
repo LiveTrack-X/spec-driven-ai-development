@@ -91,6 +91,16 @@ Standard/Full の開始経路は tool adapter -> `sdad-state.yaml` -> `docs/INDE
 `routed_docs` は開始時に全件読むリストではなく、現在の packet で選択できる文書の集合です。
 エージェントは intent に必要な文書だけを読み、実際に読んだ path を報告します。
 
+context が膨らまないよう 3 つを守ります。`docs/INDEX.md` は packet バナーや状態履歴を持たない
+静的ルーターです。active SPEC は新しい SPEC ファイルを追加せずその場で更新する living document です。
+`routed_docs` には現在の packet に必要なものだけを置きます。State v2 Doctor は `routed_docs` が
+24 件を超えると `state.routes.over-budget`、`docs/INDEX.md` が 120 行または 8,000 文字を超えると
+`index.router-over-budget` を警告します。
+
+active SPEC の acceptance と owner gate が変わらない小さな修正は、micro-fix fast path として
+新しい packet や evidence ファイルなしにその場で検証し、報告も変更点・検証/省略・限界/次の手順に
+短くまとめます。
+
 state v2 では、`current_handoff` が唯一の任意の現在継続性ポインタです。
 `save-state.md` は v3.1 プロジェクトの移行時だけ使う legacy migration input であり、
 現在 state の第 2 の source of truth ではありません。
@@ -137,13 +147,26 @@ project では [docs/mini-sdad.md](docs/mini-sdad.md) を使います。
 適合度は [docs/fit-assessment.md](docs/fit-assessment.md)、維持コストは
 [docs/maintenance-cost.md](docs/maintenance-cost.md) を参照してください。
 
-ツール別 adapter:
+ツール別 adapter（ツールごとに 1 つだけ導入）:
 
-- Codex: `AGENTS.md` + `ai-spec-project-start` skill
-- Claude Code: `CLAUDE.md`
+- Codex、OpenCode: `AGENTS.md` + `ai-spec-project-start` skill
+- Claude Code: `CLAUDE.md` またはモジュール型 `.claude/rules/sdad.md`
+- Gemini CLI: `GEMINI.md`
+- Google Antigravity: `AGENTS.md` またはモジュール型 `.agents/rules/sdad.md`
 - Cursor: `.cursor/rules/spec-driven-ai-development.mdc`
 - GitHub Copilot: `.github/copilot-instructions.md`
+- Windsurf: `.windsurf/rules/sdad.md`
+- Cline/Roo Code: `.clinerules/sdad.md`
 - Generic AI tool: `AI-SESSION-INSTRUCTIONS.md`
+
+複数のツールを併用するチームでは、`AGENTS.md` + `CLAUDE.md` の組み合わせで大半のエージェントを
+カバーできます。Antigravity は `AGENTS.md` と `GEMINI.md` を、Claude Code は `CLAUDE.md` と
+`.claude/rules/` を同時に読むため、同じ rule を二重に置かないでください。インストーラーがこの重複を
+警告します。プロジェクト固有の rule を `<!-- project-rules:start -->` と
+`<!-- project-rules:end -->` の間に置くと `-Force`/`--force` の再インストールでも保持され、
+`-SyncProjectRules`/`--sync-project-rules` で他の adapter にコピーされます。
+`ai-spec-project-start` skill は `-Target`/`--target` で Codex 以外に Claude Code、Antigravity、
+Gemini CLI にも導入できます。
 
 Claude.ai や ChatGPT web のように project filesystem を編集できない chat-only 環境では
 planning のみが可能で、adapter をインストールしたと主張してはいけません。

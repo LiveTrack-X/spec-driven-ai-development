@@ -146,7 +146,8 @@ persistent implementation-notes file unless the project escalates.
 
 ## Handoff
 
-At the end of work, report:
+Keep ordinary replies concise (changed, verified/omitted, limits/next) without
+repeating unchanged boilerplate. At the end of work, report:
 
 - active task,
 - what changed,
@@ -156,3 +157,6 @@ At the end of work, report:
 - what remains uncertain,
 - owner decision needed,
 - whether the project should stay Mini SDAD or escalate.
+
+<!-- project-rules:start -->
+<!-- project-rules:end -->

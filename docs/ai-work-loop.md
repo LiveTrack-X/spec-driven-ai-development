@@ -62,6 +62,9 @@ stateful implementation.
 Work within `execution_scope: unit | packet`. A unit is one review-worthy
 change slice. A packet may contain related units and is the default Standard and
 Full boundary. Do not pause for micro-approval inside an authorized boundary.
+Small fixes, refactors, or documentation cleanups that do not change active SPEC
+acceptance criteria or owner gates may run existing validation in place without
+minting a new packet ID or separate evidence file.
 
 Give each fact one authoritative home:
 
@@ -149,7 +152,8 @@ phase-by-phase N/A list or routine control writes.
 
 ## Report
 
-Report findings first, then:
+Keep ordinary replies concise (`changed`, `verified/omitted`, `limits/next`) and
+omit unchanged boilerplate disclaimers. Report findings first when reviewing, then:
 
 - interpreted intent and active boundary,
 - changed files or artifacts,

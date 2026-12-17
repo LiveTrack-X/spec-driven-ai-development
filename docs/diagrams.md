@@ -139,10 +139,13 @@ flowchart TD
 Use these when a static or interactive visual is more useful than Mermaid:
 
 - The [README overview](../assets/spec-driven-ai-development-infographic.png)
-  shows the five steps of SPEC-Directed AI Development, the scope of the work,
-  the evidence behind a claim and the owner's decision.
+  shows the five steps of SPEC-Directed AI Development, the conditional owner
+  gate, handoff and micro-fix fast path, progressive context with the Doctor
+  router budgets, the three separate controls, the supported agent
+  instruction files and the owner's acceptance decision.
 - The [separate SVG diagram](../assets/spec-driven-ai-development-infographic.svg)
-  shows the State v2 reading order, scope, validation and owner gates.
+  shows the State v2 reading order, scale, the five-step work loop with a
+  conditional owner gate, validation and owner gates.
 
 The earlier Archify [image](../assets/sdad-control-loop.archify.png),
 [interactive export](../assets/sdad-control-loop.archify.html) and

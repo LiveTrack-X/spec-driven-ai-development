@@ -76,6 +76,19 @@ Unresolved question: none
 Owner Gate 只在存在受保护操作时使用，Handoff 只在需要跨会话连续性时使用。它们是条件式
 checkpoint，不应成为每个 packet 都必须增加的步骤。
 
+新 project 可以用单文件 `Mini`，或最小核心（`adapter` + `sdad-state.yaml` + `docs/INDEX.md` +
+`SPEC/SPEC-COMPLETE.md`）轻量起步，其他 ledger 与 playbook 只在需要时再添加。不改变 active SPEC
+acceptance 与 `owner_gates` 的小修复、重构或文档整理走 micro-fix fast path：不新建 packet 或 evidence
+文件，只运行现有 validation，并以 `变更`、`已验证/省略`、`限制/下一步决定` 三行简短报告。
+
+`docs/INDEX.md` 保持为不追加 packet 公告的静态路由，`routed_docs` 保持为当前 active packet 的精简
+选择列表，active SPEC 按当前行为就地更新（in-place update），而不是按时间累积。把项目专属规则写在
+adapter 底部的 `<!-- project-rules:start --> ... <!-- project-rules:end -->` 区块中，使用
+`-Force` / `--force` 升级时会自动保留。
+
+混用多种工具时推荐 `AGENTS.md` + `CLAUDE.md` 组合。Antigravity 会同时读取 `AGENTS.md` 与
+`GEMINI.md`，Claude Code 会同时读取 `CLAUDE.md` 与 `.claude/rules/sdad.md`，请勿重复放置相同规则。
+
 ## Context 读取顺序
 
 Standard/Full 启动时使用以下顺序：

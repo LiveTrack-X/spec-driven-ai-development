@@ -77,6 +77,8 @@ scope를 넓히지 않습니다. `evidence-ready`도 Owner가 수락하기 전�
 
 Owner Gate는 보호 행동이 있을 때만, Handoff는 세션 연속성이 필요할 때만 적용하는
 조건부 checkpoint입니다. 둘을 매 packet의 의무적인 추가 단계로 만들지 않습니다.
+새 프로젝트는 1파일 `Mini` 또는 최소 핵심 파일(`adapter` + `sdad-state.yaml` + `docs/INDEX.md` + `SPEC/SPEC-COMPLETE.md`)로 가볍게 시작하고, 추가 원장·플레이북은 필요할 때만 늘립니다. 활성 SPEC의 인수 기준과 `owner_gates`를 바꾸지 않는 자잘한 수정·리팩터링·문서 정리는 새 패킷이나 새 evidence 파일을 만들지 않고 기존 validation 실행과 간결한 3줄 요약(`변경`, `검증/생략`, `한계/다음 결정`)만으로 마칩니다.
+또한 `docs/INDEX.md`는 패킷별 공지를 덧붙이지 않는 정적 라우터로 유지하고, `routed_docs`는 현재 활성 패킷 선택 목록으로 슬림하게 유지하며, 활성 SPEC은 연대기 누적 대신 현재 동작 기준으로 제자리 갱신(In-place update)합니다. 어댑터 하단의 `<!-- project-rules:start --> ... <!-- project-rules:end -->` 구간에 프로젝트 고유 규칙을 적으면 `-Force` / `--force` 업그레이드 시 자동 보존됩니다.
 
 ## 완료 조건과 에이전트 지침 점검
 

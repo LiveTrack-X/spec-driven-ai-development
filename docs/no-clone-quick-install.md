@@ -111,8 +111,8 @@ different protected action. Obey a current stop/redirect immediately.
 Use these defaults unless I say otherwise:
 
 - One-shot -> current request only; create no persistent SDAD files.
-- Mini -> `unit`; create one tool instruction file.
-- Standard -> `packet`; create the compact state and routing controls.
+- Mini -> `unit`; create one tool instruction file (prefer Mini first for small projects until multi-session state or owner gates are needed).
+- Standard -> `packet`; create the compact state and routing controls (start with the minimal active core and create optional ledgers or playbooks on demand).
 - Full -> `packet` plus named owner gates for the applicable risks.
 
 The only state-v2 execution-scope values are `unit` and `packet`. `ask_first`
@@ -190,9 +190,12 @@ tool. Do not infer adapter paths. Use exactly one of these source URLs:
 
 Before fetching, state which adapter you are installing and why.
 If you cannot determine the current tool, ask me to specify one of:
-Codex / Claude Code / Gemini CLI / Cursor / Copilot Chat / Generic.
+Codex / Claude Code / Google Antigravity / Gemini CLI / Cursor / Copilot Chat / Windsurf / Cline / Generic.
 Claude Code means the local/CLI coding tool with project filesystem access. It
-does not mean Claude.ai chat.
+does not mean Claude.ai chat. Google Antigravity, Cursor, Windsurf, Cline, and
+OpenCode natively read `./AGENTS.md` (`AGENTS.md` + `CLAUDE.md` covers
+multi-tool teams cleanly; avoid saving both `AGENTS.md` and `GEMINI.md` in an
+Antigravity workspace so rules are not loaded twice).
 
 - Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf
 - Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d
@@ -258,8 +261,15 @@ preserve their v1 behavior while previewing the v2 mapping before edits.
 Keep the fixed read path compact: adapter -> sdad-state.yaml -> docs/INDEX.md ->
 current source/tests -> only the intent-selected route, heading, active section,
 or targeted match. `routed_docs` is an eligible selection set, not a startup
-read-all list. Report only the routed documents actually read. Do not load the
-whole rulebook or optional evidence set by default.
+read-all list; keep it trimmed to active packet selections. Report only the routed documents actually read. Do not load the
+whole rulebook or optional evidence set by default. Keep docs/INDEX.md as a
+static router without per-packet banners, update active SPEC sections in place
+while keeping per-packet chronology in evidence files, and preserve any custom
+`<!-- project-rules:start --> ... <!-- project-rules:end -->` block when
+upgrading an installed adapter. Small fixes, refactors, or doc cleanups that
+leave active SPEC criteria and owner gates unchanged run existing validation in
+place without opening a new packet or evidence file, and ordinary replies stay
+concise (changed, verified/omitted, limits/next).
 Inspect a current owner-named input within the request even when stale
 `routed_docs` omits it; if it is adopted, reconcile authority and routes before
 stateful implementation.

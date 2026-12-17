@@ -46,7 +46,11 @@ SPEC/
 review-findings.md
 ```
 
-Handoffs and evidence files are create-on-demand.
+Handoffs, optional product-evidence ledgers, and unused playbooks are
+create-on-demand: a lightweight Standard project can start with the 4-file core
+(`<tool adapter>`, `sdad-state.yaml`, `docs/INDEX.md`, `SPEC/SPEC-COMPLETE.md`)
+and add `docs/TODO-Open-Items.md`, `review-findings.md`,
+`docs/Repository-Operating-Rules.md`, and triggered playbooks as work grows.
 
 When a source checkout is available, use the exact files under
 `templates/project-control-files/`. When only the installed skill is

@@ -91,6 +91,16 @@ Standard/Full 시작 경로는 tool adapter -> `sdad-state.yaml` -> `docs/INDEX.
 문서 집합입니다. 에이전트는 현재 intent에 필요한 문서만 읽고 실제로 읽은 경로를
 보고해야 합니다.
 
+컨텍스트가 불어나지 않도록 세 가지를 지킵니다. `docs/INDEX.md`는 packet 배너나 상태 이력이
+없는 정적 라우터이고, active SPEC은 새 SPEC 파일을 덧붙이지 않고 제자리에서 갱신하는
+living document이며, `routed_docs`는 현재 packet에 필요한 것만 둡니다. State v2 Doctor는
+`routed_docs`가 24개를 넘으면 `state.routes.over-budget`, `docs/INDEX.md`가 120줄 또는
+8,000자를 넘으면 `index.router-over-budget`을 경고합니다.
+
+active SPEC의 acceptance와 owner gate가 그대로인 작은 수정은 micro-fix fast path로
+새 packet이나 evidence 파일 없이 제자리에서 검증하고, 보고도 변경 사항 · 검증/생략 ·
+한계/다음 단계로 짧게 남깁니다.
+
 state v2에서는 `current_handoff`가 유일한 선택적 현재 연속성 포인터입니다.
 `save-state.md`는 v3.1 프로젝트를 옮길 때만 사용하는 legacy migration 입력이며,
 현재 상태의 두 번째 source of truth가 아닙니다.
@@ -137,13 +147,25 @@ AI는 변경 파일, 실행한 검사, 문서 확인, 한계, 미검증 항목, 
 적합도는 [docs/fit-assessment.md](docs/fit-assessment.md), 유지 비용은
 [docs/maintenance-cost.md](docs/maintenance-cost.md)를 참고하세요.
 
-도구별 adapter:
+도구별 adapter (도구마다 하나만 설치):
 
-- Codex: `AGENTS.md` + `ai-spec-project-start` skill
-- Claude Code: `CLAUDE.md`
+- Codex, OpenCode: `AGENTS.md` + `ai-spec-project-start` skill
+- Claude Code: `CLAUDE.md` 또는 모듈형 `.claude/rules/sdad.md`
+- Gemini CLI: `GEMINI.md`
+- Google Antigravity: `AGENTS.md` 또는 모듈형 `.agents/rules/sdad.md`
 - Cursor: `.cursor/rules/spec-driven-ai-development.mdc`
 - GitHub Copilot: `.github/copilot-instructions.md`
+- Windsurf: `.windsurf/rules/sdad.md`
+- Cline/Roo Code: `.clinerules/sdad.md`
 - Generic AI tool: `AI-SESSION-INSTRUCTIONS.md`
+
+여러 도구를 함께 쓰는 팀은 `AGENTS.md` + `CLAUDE.md` 조합이면 대부분의 에이전트를 덮습니다.
+Antigravity는 `AGENTS.md`와 `GEMINI.md`를, Claude Code는 `CLAUDE.md`와 `.claude/rules/`를
+함께 읽으므로 같은 규칙을 두 번 넣지 마세요. 설치 스크립트가 이 중복을 경고합니다.
+프로젝트 고유 규칙은 `<!-- project-rules:start -->`와 `<!-- project-rules:end -->` 사이에 두면
+`-Force`/`--force` 재설치에도 보존되고, `-SyncProjectRules`/`--sync-project-rules`로 다른
+adapter에 복사됩니다. `ai-spec-project-start` skill은 `-Target`/`--target`으로 Codex 외에
+Claude Code, Antigravity, Gemini CLI에도 설치할 수 있습니다.
 
 Claude.ai나 ChatGPT web처럼 project filesystem을 편집할 수 없는 chat-only 환경에서는
 계획만 할 수 있으며 adapter를 설치했다고 주장하면 안 됩니다.

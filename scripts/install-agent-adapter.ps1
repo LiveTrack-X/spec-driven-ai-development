@@ -1,15 +1,39 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("codex", "claude-code", "gemini-cli", "cursor", "github-copilot", "generic")]
+    [ValidateSet("codex", "claude-code", "claude-rules", "gemini-cli", "antigravity", "cursor", "windsurf", "cline", "github-copilot", "generic")]
     [string]$Adapter,
 
     [Parameter(Mandatory = $false)]
     [string]$TargetPath = ".",
 
-    [switch]$Force
+    [switch]$Force,
+
+    [switch]$DiscardProjectRules,
+
+    [switch]$SyncProjectRules
 )
 
 $ErrorActionPreference = "Stop"
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+
+function Get-ProjectRulesBlock {
+    param([string]$Text, [string]$Label)
+    $normalized = $Text.Replace("`r`n", "`n")
+    $lines = $normalized -split "`n", -1
+    $starts = @()
+    $ends = @()
+    for ($i = 0; $i -lt $lines.Length; $i++) {
+        if ($lines[$i] -eq "<!-- project-rules:start -->") { $starts += $i }
+        elseif ($lines[$i] -eq "<!-- project-rules:end -->") { $ends += $i }
+    }
+    if ($starts.Count -eq 0 -and $ends.Count -eq 0) {
+        return $null
+    }
+    if ($starts.Count -ne 1 -or $ends.Count -ne 1 -or $starts[0] -ge $ends[0]) {
+        throw "Malformed project-rules markers in $Label. Repair the markers or pass -DiscardProjectRules."
+    }
+    return ($lines[$starts[0]..$ends[0]] -join "`n")
+}
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $targetRoot = (Resolve-Path -LiteralPath $TargetPath).Path
@@ -21,11 +45,23 @@ $copies = @{
     "claude-code" = @(
         @{ Source = "adapters\claude-code\CLAUDE.md"; Target = "CLAUDE.md" }
     )
+    "claude-rules" = @(
+        @{ Source = "adapters\claude-code\CLAUDE.md"; Target = ".claude\rules\sdad.md" }
+    )
     "gemini-cli" = @(
         @{ Source = "adapters\gemini-cli\GEMINI.md"; Target = "GEMINI.md" }
     )
+    "antigravity" = @(
+        @{ Source = "adapters\generic\AI-SESSION-INSTRUCTIONS.md"; Target = ".agents\rules\sdad.md" }
+    )
     "cursor" = @(
         @{ Source = "adapters\cursor\.cursor\rules\spec-driven-ai-development.mdc"; Target = ".cursor\rules\spec-driven-ai-development.mdc" }
+    )
+    "windsurf" = @(
+        @{ Source = "adapters\generic\AI-SESSION-INSTRUCTIONS.md"; Target = ".windsurf\rules\sdad.md" }
+    )
+    "cline" = @(
+        @{ Source = "adapters\generic\AI-SESSION-INSTRUCTIONS.md"; Target = ".clinerules\sdad.md" }
     )
     "github-copilot" = @(
         @{ Source = "adapters\github-copilot\.github\copilot-instructions.md"; Target = ".github\copilot-instructions.md" }
@@ -34,6 +70,19 @@ $copies = @{
         @{ Source = "adapters\generic\AI-SESSION-INSTRUCTIONS.md"; Target = "AI-SESSION-INSTRUCTIONS.md" }
     )
 }
+
+$siblingRuleCandidates = @(
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude\rules\sdad.md",
+    "GEMINI.md",
+    ".agents\rules\sdad.md",
+    ".cursor\rules\spec-driven-ai-development.mdc",
+    ".windsurf\rules\sdad.md",
+    ".clinerules\sdad.md",
+    ".github\copilot-instructions.md",
+    "AI-SESSION-INSTRUCTIONS.md"
+)
 
 foreach ($copy in $copies[$Adapter]) {
     $source = Join-Path $repoRoot $copy.Source
@@ -79,6 +128,35 @@ foreach ($copy in $copies[$Adapter]) {
     $preserveBackup = $false
     try {
         Copy-Item -LiteralPath $source -Destination $stage -Force
+        $blockToApply = $null
+        if (-not $DiscardProjectRules) {
+            if ($targetItem -and $Force) {
+                $existingText = [System.IO.File]::ReadAllText($target, $utf8NoBom)
+                $blockToApply = Get-ProjectRulesBlock -Text $existingText -Label $target
+            }
+            if (($null -eq $blockToApply -or $blockToApply -eq "<!-- project-rules:start -->`n<!-- project-rules:end -->") -and $SyncProjectRules) {
+                foreach ($relCandidate in $siblingRuleCandidates) {
+                    $candidatePath = Join-Path $targetRoot $relCandidate
+                    if ($candidatePath -eq $target -or -not (Test-Path -LiteralPath $candidatePath -PathType Leaf)) { continue }
+                    $candItem = Get-Item -Force -LiteralPath $candidatePath
+                    if (($candItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+                    $candBlock = Get-ProjectRulesBlock -Text ([System.IO.File]::ReadAllText($candidatePath, $utf8NoBom)) -Label $candidatePath
+                    if ($null -ne $candBlock -and $candBlock -ne "<!-- project-rules:start -->`n<!-- project-rules:end -->") {
+                        $blockToApply = $candBlock
+                        break
+                    }
+                }
+            }
+        }
+        if ($null -ne $blockToApply -and $blockToApply -ne "<!-- project-rules:start -->`n<!-- project-rules:end -->") {
+            $sourceText = [System.IO.File]::ReadAllText($stage, $utf8NoBom).Replace("`r`n", "`n")
+            $emptySlot = "<!-- project-rules:start -->`n<!-- project-rules:end -->"
+            if (-not $sourceText.Contains($emptySlot)) {
+                throw "Adapter source is missing the project-rules slot: $source"
+            }
+            $merged = $sourceText.Replace($emptySlot, $blockToApply)
+            [System.IO.File]::WriteAllBytes($stage, $utf8NoBom.GetBytes($merged))
+        }
         if ($targetItem -and $targetItem.IsReadOnly) {
             $backup = $stage + ".previous"
             [System.IO.File]::Move($target, $backup)
@@ -121,6 +199,15 @@ foreach ($copy in $copies[$Adapter]) {
         }
     }
     Write-Host "Installed $Adapter adapter file: $target"
+}
+
+$agyOverlap = @("AGENTS.md", "GEMINI.md", ".agents\rules\sdad.md") | Where-Object { Test-Path -LiteralPath (Join-Path $targetRoot $_) -PathType Leaf }
+if ($agyOverlap.Count -gt 1) {
+    Write-Host ("Note: Antigravity loads {0} simultaneously; share a single file (for example AGENTS.md + CLAUDE.md) to avoid duplicate context." -f ($agyOverlap -join ", "))
+}
+$claudeOverlap = @("CLAUDE.md", ".claude\rules\sdad.md") | Where-Object { Test-Path -LiteralPath (Join-Path $targetRoot $_) -PathType Leaf }
+if ($claudeOverlap.Count -gt 1) {
+    Write-Host ("Note: Claude Code loads {0} simultaneously; keep only one Claude instruction file to avoid duplicate context." -f ($claudeOverlap -join ", "))
 }
 
 Write-Host "Done. Review the installed file and adapt project-specific paths if needed."

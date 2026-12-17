@@ -65,7 +65,10 @@ itself, and overlapping supplements require explicit precedence in the active
 entrypoint before implementation. External documents remain references until
 their accepted requirements are incorporated repository-locally.
 
-Do not split a SPEC merely because work continues after `COMPLETE`. Split when
+Do not split a SPEC merely because work continues after `COMPLETE`. Update
+sections in place so the active SPEC reflects current intended behavior rather
+than an append-only packet changelog (record per-packet history in evidence
+files). Split when
 targeted reads are no longer practical, independent domains need different
 packets, or parallel edits repeatedly conflict. Keep `active_spec` as the short
 normative entrypoint and link bounded supplements with exact inherited and

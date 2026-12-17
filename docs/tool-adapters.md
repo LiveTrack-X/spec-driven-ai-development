@@ -13,15 +13,38 @@ for the current intent.
 
 | Tool | Adapter file |
 | --- | --- |
-| Codex | `AGENTS.md` plus optional `ai-spec-project-start` install/upgrade skill |
-| Claude Code | `CLAUDE.md` |
-| Gemini CLI | repository-root `GEMINI.md` |
-| Cursor | `.cursor/rules/spec-driven-ai-development.mdc` |
-| GitHub Copilot | `.github/copilot-instructions.md` |
+| Codex / Antigravity / Windsurf / Cline / OpenCode | `AGENTS.md` (shared open `AGENTS.md` standard) |
+| Claude Code | `CLAUDE.md` (or `.claude/rules/sdad.md` via `claude-rules`) |
+| Google Antigravity (isolated rule) | `AGENTS.md` (recommended shared), `GEMINI.md`, or `.agents/rules/sdad.md` via `antigravity` |
+| Gemini CLI | repository-root `GEMINI.md` (or shared `AGENTS.md` via `context.fileName`) |
+| Cursor | `.cursor/rules/spec-driven-ai-development.mdc` (or shared `AGENTS.md`) |
+| Windsurf / Cline / Roo Code (isolated rule) | `.windsurf/rules/sdad.md` (`windsurf`) or `.clinerules/sdad.md` (`cline`) |
+| GitHub Copilot | `.github/copilot-instructions.md` (or shared `AGENTS.md`) |
 | Generic AI coding tool | `AI-SESSION-INSTRUCTIONS.md` |
 
 Install one adapter unless the repository intentionally uses multiple tools and
 will keep their shared contract synchronized.
+
+### Multi-Tool Sharing Without Duplicate Context
+
+- **Universal 2-file setup (`AGENTS.md` + `CLAUDE.md`)**: covers Codex, Google
+  Antigravity, Claude Code, Cursor, Copilot, Windsurf, Cline/Roo Code, and
+  OpenCode at once without double-loading. Pass `-SyncProjectRules` or
+  `--sync-project-rules` when installing/upgrading the second file to copy any
+  custom `<!-- project-rules:start/end -->` block automatically.
+- **Avoid Antigravity double-loading**: Google Antigravity automatically loads
+  `AGENTS.md`, `GEMINI.md`, and `.agents/rules/*.md` simultaneously (deduplicated
+  by file path, 24 KB per-file cap). Keep only **one** of those three in a
+  repository.
+- **Avoid Claude Code double-loading**: Claude Code loads both `CLAUDE.md` and
+  `.claude/rules/*.md`; use `claude-rules` (`.claude/rules/sdad.md`) only when
+  you want to keep an existing `CLAUDE.md` separate.
+- **Cross-agent `ai-spec-project-start` skill**: `scripts/install-codex-skill.ps1`
+  and `scripts/install-codex-skill.sh` support `-Target` / `--target` values
+  `codex` (`~/.codex/skills`), `claude-code` (`~/.claude/skills`),
+  `antigravity` (`~/.gemini/config/skills`), `gemini-cli` (`~/.gemini/skills`),
+  `agents` (`~/.agents/skills`), `all-global`, and `workspace`
+  (`<project>/.agents/skills`).
 
 ## Install An Adapter
 
@@ -35,8 +58,12 @@ PowerShell:
 ```powershell
 .\scripts\install-agent-adapter.ps1 -Adapter codex -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter claude-code -TargetPath C:\path\to\project
+.\scripts\install-agent-adapter.ps1 -Adapter claude-rules -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter gemini-cli -TargetPath C:\path\to\project
+.\scripts\install-agent-adapter.ps1 -Adapter antigravity -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter cursor -TargetPath C:\path\to\project
+.\scripts\install-agent-adapter.ps1 -Adapter windsurf -TargetPath C:\path\to\project
+.\scripts\install-agent-adapter.ps1 -Adapter cline -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter github-copilot -TargetPath C:\path\to\project
 .\scripts\install-agent-adapter.ps1 -Adapter generic -TargetPath C:\path\to\project
 ```
@@ -46,8 +73,12 @@ macOS/Linux:
 ```bash
 ./scripts/install-agent-adapter.sh codex /path/to/project
 ./scripts/install-agent-adapter.sh claude-code /path/to/project
+./scripts/install-agent-adapter.sh claude-rules /path/to/project
 ./scripts/install-agent-adapter.sh gemini-cli /path/to/project
+./scripts/install-agent-adapter.sh antigravity /path/to/project
 ./scripts/install-agent-adapter.sh cursor /path/to/project
+./scripts/install-agent-adapter.sh windsurf /path/to/project
+./scripts/install-agent-adapter.sh cline /path/to/project
 ./scripts/install-agent-adapter.sh github-copilot /path/to/project
 ./scripts/install-agent-adapter.sh generic /path/to/project
 ```
@@ -59,7 +90,10 @@ bash ./scripts/install-agent-adapter.sh claude-code /path/to/project
 ```
 
 The installer refuses to overwrite existing files unless `-Force` or `--force`
-is used.
+is used. When overwriting an existing adapter file that contains one well-formed
+`<!-- project-rules:start --> ... <!-- project-rules:end -->` block, `-Force` and
+`--force` preserve that custom project-rules block inside the upgraded adapter
+unless `-DiscardProjectRules` or `--discard-project-rules` is passed.
 
 ## Runtime Contract
 

@@ -106,6 +106,23 @@ If an active control file becomes long, repetitive, or hard to audit:
 Do not delete history just to reduce context. Move it out of the default startup
 path.
 
+### Router budgets
+
+The startup router must stay small enough to read every session:
+
+- `docs/INDEX.md` is a static router. Do not prepend per-packet banners, status
+  history, or completion notes; those belong in state, TODO/findings, or the
+  handoff.
+- `routed_docs` lists only what the current packet may need. Remove entries when
+  a packet closes instead of accumulating every document ever routed.
+- The active SPEC is updated in place. Rewrite the affected requirement or
+  acceptance criterion instead of appending dated change sections.
+
+State v2 Doctor reports `state.routes.over-budget` when `routed_docs` has more
+than 24 entries and `index.router-over-budget` when `docs/INDEX.md` exceeds 120
+lines or 8,000 characters. Both are warnings, not failures; fix them by moving
+history out of the startup path.
+
 Common split routes:
 
 - completed TODOs -> `docs/archive/todo-history/YYYY-MM-DD-<packet-id>-topic.md`,

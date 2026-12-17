@@ -86,6 +86,14 @@ Standard/Full 的启动路径是 tool adapter -> `sdad-state.yaml` -> `docs/INDE
 `routed_docs` 是当前 packet 可选择的文档集合，不是启动时全部读取的列表。Agent 只读取
 当前 intent 所需的文档，并报告实际读取的路径。
 
+为避免 context 膨胀，需坚持三点：`docs/INDEX.md` 是不含 packet 横幅或状态历史的静态路由；
+active SPEC 是就地更新的 living document，不追加新的 SPEC 文件；`routed_docs` 只保留当前 packet
+需要的内容。State v2 Doctor 在 `routed_docs` 超过 24 项时报告 `state.routes.over-budget`，在
+`docs/INDEX.md` 超过 120 行或 8,000 字符时报告 `index.router-over-budget`。
+
+当 active SPEC 的 acceptance 与 owner gate 均未改变时，小修改走 micro-fix fast path：无需新建
+packet 或 evidence 文件，就地验证，并以“变更 · 已验证/省略 · 限制/下一步”简短报告。
+
 在 state v2 中，`current_handoff` 是唯一可选的当前连续性指针。`save-state.md` 仅作为
 v3.1 项目迁移时的 legacy migration input，不是当前 state 的第二个 source of truth。
 
@@ -131,13 +139,24 @@ Evidence required before action:
 [docs/fit-assessment.md](docs/fit-assessment.md)，维护成本见
 [docs/maintenance-cost.md](docs/maintenance-cost.md)。
 
-各工具 adapter：
+各工具 adapter（每个工具只安装一个）：
 
-- Codex: `AGENTS.md` + `ai-spec-project-start` skill
-- Claude Code: `CLAUDE.md`
+- Codex、OpenCode: `AGENTS.md` + `ai-spec-project-start` skill
+- Claude Code: `CLAUDE.md` 或模块化 `.claude/rules/sdad.md`
+- Gemini CLI: `GEMINI.md`
+- Google Antigravity: `AGENTS.md` 或模块化 `.agents/rules/sdad.md`
 - Cursor: `.cursor/rules/spec-driven-ai-development.mdc`
 - GitHub Copilot: `.github/copilot-instructions.md`
+- Windsurf: `.windsurf/rules/sdad.md`
+- Cline/Roo Code: `.clinerules/sdad.md`
 - Generic AI tool: `AI-SESSION-INSTRUCTIONS.md`
+
+混用多种工具的团队，使用 `AGENTS.md` + `CLAUDE.md` 即可覆盖大多数 agent。Antigravity 会同时读取
+`AGENTS.md` 与 `GEMINI.md`，Claude Code 会同时读取 `CLAUDE.md` 与 `.claude/rules/`，因此不要重复放置
+相同规则；安装脚本会对此发出警告。把项目专属规则放在 `<!-- project-rules:start -->` 与
+`<!-- project-rules:end -->` 之间，使用 `-Force`/`--force` 重新安装时会被保留，并可通过
+`-SyncProjectRules`/`--sync-project-rules` 同步到其他 adapter。`ai-spec-project-start` skill 可通过
+`-Target`/`--target` 安装到 Codex 之外的 Claude Code、Antigravity 和 Gemini CLI。
 
 在 Claude.ai、ChatGPT web 等不能编辑 project filesystem 的 chat-only 环境中，只能进行
 planning，不能声称已安装 adapter。

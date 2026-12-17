@@ -49,7 +49,11 @@ Plan -> Route -> Implement -> Verify -> Report
 ```
 
 An owner gate and a handoff happen only when triggered. Verification can make
-work evidence-ready; owner acceptance is a separate decision.
+work evidence-ready; owner acceptance is a separate decision. Inside an active
+project, small fixes, refactors, or doc cleanups that leave active SPEC
+acceptance criteria and owner gates unchanged run existing validation in place
+without minting a new packet ID or evidence file, and ordinary replies stay
+concise (`changed`, `verified/omitted`, `limits/next`).
 
 ## How SDAD Uses Context
 
@@ -107,7 +111,13 @@ New Standard and Full projects use state `version: 2`:
 - `validation_for`: equals `active_packet.id`
 - active TODO and review records: carry the packet ID
 - `current_handoff`: optional and packet-bound
-- `routed_docs`: eligible routes, not a read-all list
+- `routed_docs`: eligible routes, not a read-all list (keep trimmed to active packet selections)
+
+Keep `docs/INDEX.md` as a static router rather than prepending per-packet
+banners, and update active SPEC sections in place while recording per-packet
+chronology in evidence files. Place project-specific instructions inside
+`<!-- project-rules:start --> ... <!-- project-rules:end -->` in the installed
+adapter so `-Force` / `--force` adapter upgrades preserve them automatically.
 
 State v2 has no `intensity` or numeric `autonomy`. It does not create or route
 `save-state.md`; that file remains a valid state-v1 migration input.

@@ -136,12 +136,14 @@ V2_ONLY_FINDING_IDS = frozenset(
         "handoff.structure.invalid-marker",
         "handoff.structure.missing-marker",
         "index.current-handoff-source",
+        "index.router-over-budget",
         "ledger.closed-review-in-active-section",
         "ledger.closed-todo-in-active-section",
         "ledger.open-item-invalid-marker",
         "ledger.open-item-malformed-record",
         "ledger.open-item-missing-marker",
         "ledger.open-item-packet-mismatch",
+        "state.routes.over-budget",
         "validation.packet-mismatch",
     }
 )
@@ -3686,6 +3688,57 @@ class DoctorReviewStateTests(DoctorAssertions, unittest.TestCase):
             )
         )
         self.assertEqual(emitted & REVIEW_TODO_FINDING_IDS, REVIEW_TODO_FINDING_IDS)
+
+    def test_v2_routed_docs_and_index_router_budget_warnings(self) -> None:
+        within_routes = tuple(f"docs/doc-{index}.md" for index in range(24))
+        over_routes = tuple(f"docs/doc-{index}.md" for index in range(25))
+        route_files = {path: "# Doc\n" for path in over_routes}
+
+        clean_report = diagnose(
+            valid_v2_state(routed_docs=within_routes),
+            files=route_files,
+        )
+        self.assertEqual(clean_report.findings, ())
+
+        over_routes_report = diagnose(
+            valid_v2_state(routed_docs=over_routes),
+            files=route_files,
+        )
+        self.assertEqual(
+            [finding.id for finding in over_routes_report.findings],
+            ["state.routes.over-budget"],
+        )
+        self.assertEqual(over_routes_report.findings[0].severity, Severity.WARNING)
+        self.assertEqual(over_routes_report.findings[0].path, "sdad-state.yaml")
+
+        v1_over_routes = diagnose(
+            valid_state(routed_docs=over_routes),
+            files=route_files,
+        )
+        self.assertEqual(v1_over_routes.findings, ())
+
+        bloated_lines_index = V2_INDEX_TEXT + ("- extra line\n" * 120)
+        line_bloat_report = diagnose(
+            valid_v2_state(),
+            files={"docs/INDEX.md": bloated_lines_index},
+        )
+        self.assertEqual(
+            [finding.id for finding in line_bloat_report.findings],
+            ["index.router-over-budget"],
+        )
+        self.assertEqual(line_bloat_report.findings[0].severity, Severity.WARNING)
+        self.assertEqual(line_bloat_report.findings[0].path, "docs/INDEX.md")
+        self.assertEqual(line_bloat_report.findings[0].line, 121)
+
+        bloated_chars_index = V2_INDEX_TEXT + ("x" * 8_000) + "\n"
+        char_bloat_report = diagnose(
+            valid_v2_state(),
+            files={"docs/INDEX.md": bloated_chars_index},
+        )
+        self.assertEqual(
+            [finding.id for finding in char_bloat_report.findings],
+            ["index.router-over-budget"],
+        )
 
 
 if __name__ == "__main__":

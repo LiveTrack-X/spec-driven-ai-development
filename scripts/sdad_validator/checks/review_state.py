@@ -27,6 +27,8 @@ INDEX_SOURCE_LINE = (
     "- Current handoff: use "
     "`../sdad-state.yaml#current_handoff` when declared."
 )
+MAX_V2_INDEX_LINES = 120
+MAX_V2_INDEX_CHARS = 8_000
 REVIEW_HEADING = "## Active Findings"
 TODO_HEADINGS = (
     "## Active Work",
@@ -384,6 +386,9 @@ def _finding(
         "index.current-handoff-source": (
             "The INDEX current-handoff source is missing, duplicate, or noncanonical."
         ),
+        "index.router-over-budget": (
+            "docs/INDEX.md exceeds the static router budget."
+        ),
         "review.structure.missing-section": "The review document is missing its exact active section.",
         "todo.structure.missing-section": "The TODO document is missing a required exact section.",
         "packet.open-finding": "An active review finding remains for the current packet.",
@@ -429,6 +434,10 @@ def _finding(
         "index.current-handoff-source": (
             "Use the canonical current-handoff source line in the first exact "
             "Active Catalog section."
+        ),
+        "index.router-over-budget": (
+            "Keep docs/INDEX.md as a compact static router and move per-packet "
+            "summaries or closed evidence links to evidence records."
         ),
         "review.structure.missing-section": "Add the exact ## Active Findings section before diagnosing its contents.",
         "todo.structure.missing-section": "Add the exact TODO headings listed in the evidence before diagnosing their contents.",
@@ -584,7 +593,25 @@ def _index_source_findings(context: DoctorContext) -> list[Finding]:
     if text is None:
         return []
 
-    section = _visible_section_lines(text.splitlines(), INDEX_HEADING, first_only=True)
+    findings: list[Finding] = []
+    lines = text.splitlines()
+    line_count = len(lines)
+    char_count = len(text)
+    if line_count > MAX_V2_INDEX_LINES or char_count > MAX_V2_INDEX_CHARS:
+        findings.append(
+            _finding(
+                "index.router-over-budget",
+                Severity.WARNING,
+                path=INDEX_PATH,
+                line=MAX_V2_INDEX_LINES + 1 if line_count > MAX_V2_INDEX_LINES else None,
+                evidence=(
+                    f"docs/INDEX.md has {line_count} lines and {char_count} characters "
+                    f"(recommended maximum: {MAX_V2_INDEX_LINES} lines / {MAX_V2_INDEX_CHARS} characters)"
+                ),
+            )
+        )
+
+    section = _visible_section_lines(lines, INDEX_HEADING, first_only=True)
     candidates = (
         []
         if section is None
@@ -595,7 +622,7 @@ def _index_source_findings(context: DoctorContext) -> list[Finding]:
         ]
     )
     if len(candidates) == 1 and candidates[0][1] == INDEX_SOURCE_LINE:
-        return []
+        return findings
 
     if section is None:
         evidence = f"missing exact section: {INDEX_HEADING}"
@@ -607,7 +634,7 @@ def _index_source_findings(context: DoctorContext) -> list[Finding]:
         evidence = f"found {len(candidates)} current-handoff source candidates"
     else:
         evidence = f"noncanonical current-handoff source: {candidates[0][1]}"
-    return [
+    findings.append(
         _finding(
             "index.current-handoff-source",
             Severity.WARNING,
@@ -615,7 +642,8 @@ def _index_source_findings(context: DoctorContext) -> list[Finding]:
             line=candidates[0][0] if candidates else None,
             evidence=evidence,
         )
-    ]
+    )
+    return findings
 
 
 def _coherence_findings(

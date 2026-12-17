@@ -251,6 +251,85 @@ class InstallCodexSkillSmokeTests(unittest.TestCase):
             )
             self.assertEqual(marker.read_text(encoding="utf-8"), "preserve me\n")
 
+    def test_powershell_and_bash_install_across_claude_antigravity_agents_and_workspace(
+        self,
+    ) -> None:
+        ps_script = ROOT / "scripts" / "install-codex-skill.ps1"
+        bash = find_bash()
+        sh_script = ROOT / "scripts" / "install-codex-skill.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            env = {
+                **os.environ,
+                "CODEX_HOME": str(sandbox / "codex"),
+                "CLAUDE_CONFIG_DIR": str(sandbox / "claude"),
+                "ANTIGRAVITY_CONFIG_HOME": str(sandbox / "agy"),
+                "GEMINI_CLI_HOME": str(sandbox / "gemini"),
+                "AGENTS_HOME": str(sandbox / "agents"),
+            }
+            subprocess.run(
+                powershell_command(ps_script, "-Target", "all-global"),
+                cwd=ROOT,
+                env=env,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            for folder in ("codex", "claude", "agy", "agents"):
+                self.assert_installed_skill_matches_source(
+                    sandbox / folder / "skills" / "ai-spec-project-start"
+                )
+
+            ws = sandbox / "workspace"
+            ws.mkdir()
+            subprocess.run(
+                powershell_command(
+                    ps_script,
+                    "-Target",
+                    "workspace",
+                    "-WorkspacePath",
+                    str(ws),
+                    "-IncludeClaudeWorkspace",
+                ),
+                cwd=ROOT,
+                env=env,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            self.assert_installed_skill_matches_source(
+                ws / ".agents" / "skills" / "ai-spec-project-start"
+            )
+            self.assert_installed_skill_matches_source(
+                ws / ".claude" / "skills" / "ai-spec-project-start"
+            )
+
+            if bash:
+                sh_ws = sandbox / "sh-workspace"
+                sh_ws.mkdir()
+                subprocess.run(
+                    [
+                        bash,
+                        str(sh_script),
+                        "--target",
+                        "workspace",
+                        "--workspace-path",
+                        str(sh_ws),
+                        "--include-claude-workspace",
+                    ],
+                    cwd=ROOT,
+                    env=env,
+                    check=True,
+                    text=True,
+                    capture_output=True,
+                )
+                self.assert_installed_skill_matches_source(
+                    sh_ws / ".agents" / "skills" / "ai-spec-project-start"
+                )
+                self.assert_installed_skill_matches_source(
+                    sh_ws / ".claude" / "skills" / "ai-spec-project-start"
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
