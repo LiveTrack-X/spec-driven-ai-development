@@ -1693,41 +1693,41 @@ class InternalWorkspaceIgnoreContractTests(unittest.TestCase):
 
 
 class StableReleaseContractTests(unittest.TestCase):
-    EXPECTED_BASELINE_REVISION = "b3e53b5b8b50196b88c993db90fa92b83689b422"
+    EXPECTED_BASELINE_REVISION = "eb3278f421be8825bccf2820be6b9b5574aa77ce"
     EXPECTED_SOURCES = {
         "mini": {
             "path": "templates/mini-sdad/MINI-SDAD.md",
-            "sha256": "8d435f0595f7ce634f3c3cc1a43c9e557df25b8194931f45a1c74b32c2dab6f9",
+            "sha256": "07c51f46c05e2c02c497a223c7babdd095258ae96acf728c8a1623ebd7f20d48",
         },
         "codex": {
             "path": "adapters/codex/AGENTS.md",
             "target": "AGENTS.md",
-            "sha256": "4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf",
+            "sha256": "d723b5fe60462962a3ceabee805ed0c5b0432702267b706dee5099f9a757f6fa",
         },
         "claude-code": {
             "path": "adapters/claude-code/CLAUDE.md",
             "target": "CLAUDE.md",
-            "sha256": "22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d",
+            "sha256": "6508639458a7ef1c94ca8978af533e11e991fa6c703c7c3660e2099b0c527f2e",
         },
         "gemini-cli": {
             "path": "adapters/gemini-cli/GEMINI.md",
             "target": "GEMINI.md",
-            "sha256": "17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1",
+            "sha256": "4f8cb56835fb571dc3778d6b9dcb5aedf121e1fb2944fe3aff2169708f001cd1",
         },
         "cursor": {
             "path": "adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc",
             "target": ".cursor/rules/spec-driven-ai-development.mdc",
-            "sha256": "6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a",
+            "sha256": "ae412840321c87d82a772977883ee3547ea40620fb6a2993ff0afff218527535",
         },
         "github-copilot": {
             "path": "adapters/github-copilot/.github/copilot-instructions.md",
             "target": ".github/copilot-instructions.md",
-            "sha256": "052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7",
+            "sha256": "f626bb115691ac666532cc95ae501c027630e763ebda6762b7510a0db83d93b8",
         },
         "generic": {
             "path": "adapters/generic/AI-SESSION-INSTRUCTIONS.md",
             "target": "AI-SESSION-INSTRUCTIONS.md",
-            "sha256": "9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006",
+            "sha256": "e1bd21eedd198e86147be404af8b978424575b92ede5c288d64f398e8ca2c03a",
         },
     }
 
@@ -1748,13 +1748,13 @@ class StableReleaseContractTests(unittest.TestCase):
     def test_v3_3_1_release_identity_surfaces_are_present(self) -> None:
         release = (ROOT / "docs/releases/v3.3.1.md").read_text(encoding="utf-8")
         self.assertIn("# SDAD v3.3.1", release)
-        self.assertIn("Release date: 2026-12-13", release)
+        self.assertIn("Release date: 2026-12-17", release)
         self.assertIn("Tag: `v3.3.1`", release)
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertRegex(
             changelog,
             r"(?s)\A# Changelog\n\n## Unreleased\n\n.+?\n\n"
-            r"## 3\.3\.1 - 2026-12-13\n",
+            r"## 3\.3\.1 - 2026-12-17\n",
         )
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("docs/releases/v3.3.1.md", readme)

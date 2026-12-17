@@ -164,8 +164,8 @@ migration, destructive action, real user data, auth, money, security, rollback,
 production claim, or other owner-controlled gates.
 
 For Mini SDAD, fetch this exact template:
-https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/templates/mini-sdad/MINI-SDAD.md
-Expected SHA-256: 8d435f0595f7ce634f3c3cc1a43c9e557df25b8194931f45a1c74b32c2dab6f9
+https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/templates/mini-sdad/MINI-SDAD.md
+Expected SHA-256: 07c51f46c05e2c02c497a223c7babdd095258ae96acf728c8a1623ebd7f20d48
 
 Before fetching, state that you are installing Mini SDAD and explain why this
 scale was chosen.
@@ -197,12 +197,12 @@ OpenCode natively read `./AGENTS.md` (`AGENTS.md` + `CLAUDE.md` covers
 multi-tool teams cleanly; avoid saving both `AGENTS.md` and `GEMINI.md` in an
 Antigravity workspace so rules are not loaded twice).
 
-- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf
-- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d
-- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1
-- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a
-- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7
-- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006
+- Codex -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/codex/AGENTS.md -> ./AGENTS.md -> SHA-256 d723b5fe60462962a3ceabee805ed0c5b0432702267b706dee5099f9a757f6fa
+- Claude Code -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/claude-code/CLAUDE.md -> ./CLAUDE.md -> SHA-256 6508639458a7ef1c94ca8978af533e11e991fa6c703c7c3660e2099b0c527f2e
+- Gemini CLI -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/gemini-cli/GEMINI.md -> ./GEMINI.md -> SHA-256 4f8cb56835fb571dc3778d6b9dcb5aedf121e1fb2944fe3aff2169708f001cd1
+- Cursor -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc -> ./.cursor/rules/spec-driven-ai-development.mdc -> SHA-256 ae412840321c87d82a772977883ee3547ea40620fb6a2993ff0afff218527535
+- Copilot Chat -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/github-copilot/.github/copilot-instructions.md -> ./.github/copilot-instructions.md -> SHA-256 f626bb115691ac666532cc95ae501c027630e763ebda6762b7510a0db83d93b8
+- Generic AI agent -> https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/adapters/generic/AI-SESSION-INSTRUCTIONS.md -> ./AI-SESSION-INSTRUCTIONS.md -> SHA-256 e1bd21eedd198e86147be404af8b978424575b92ede5c288d64f398e8ca2c03a
 
 Before saving the adapter:
 1. show me the source URL,
@@ -417,15 +417,15 @@ Change `$adapter = "codex"` if you use another tool.
 ```powershell
 $ErrorActionPreference = "Stop"
 $adapter = "codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-$revision = "b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.1 baseline
+$revision = "eb3278f421be8825bccf2820be6b9b5574aa77ce" # stable v3.3.1 baseline
 $base = "https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 $files = @{
-  "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf")
-  "claude-code" = @("adapters/claude-code/CLAUDE.md", "CLAUDE.md", "22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d")
-  "gemini-cli" = @("adapters/gemini-cli/GEMINI.md", "GEMINI.md", "17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1")
-  "cursor" = @("adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc", ".cursor/rules/spec-driven-ai-development.mdc", "6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a")
-  "github-copilot" = @("adapters/github-copilot/.github/copilot-instructions.md", ".github/copilot-instructions.md", "052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7")
-  "generic" = @("adapters/generic/AI-SESSION-INSTRUCTIONS.md", "AI-SESSION-INSTRUCTIONS.md", "9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006")
+  "codex" = @("adapters/codex/AGENTS.md", "AGENTS.md", "d723b5fe60462962a3ceabee805ed0c5b0432702267b706dee5099f9a757f6fa")
+  "claude-code" = @("adapters/claude-code/CLAUDE.md", "CLAUDE.md", "6508639458a7ef1c94ca8978af533e11e991fa6c703c7c3660e2099b0c527f2e")
+  "gemini-cli" = @("adapters/gemini-cli/GEMINI.md", "GEMINI.md", "4f8cb56835fb571dc3778d6b9dcb5aedf121e1fb2944fe3aff2169708f001cd1")
+  "cursor" = @("adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc", ".cursor/rules/spec-driven-ai-development.mdc", "ae412840321c87d82a772977883ee3547ea40620fb6a2993ff0afff218527535")
+  "github-copilot" = @("adapters/github-copilot/.github/copilot-instructions.md", ".github/copilot-instructions.md", "f626bb115691ac666532cc95ae501c027630e763ebda6762b7510a0db83d93b8")
+  "generic" = @("adapters/generic/AI-SESSION-INSTRUCTIONS.md", "AI-SESSION-INSTRUCTIONS.md", "e1bd21eedd198e86147be404af8b978424575b92ede5c288d64f398e8ca2c03a")
 }
 if (-not $files.ContainsKey($adapter)) { throw "Unknown adapter: $adapter" }
 $source, $target, $expectedSha256 = $files[$adapter]
@@ -481,38 +481,38 @@ Change `adapter="codex"` if you use another tool.
 ```bash
 set -euo pipefail
 adapter="codex" # codex, claude-code, gemini-cli, cursor, github-copilot, generic
-revision="b3e53b5b8b50196b88c993db90fa92b83689b422" # stable v3.3.1 baseline
+revision="eb3278f421be8825bccf2820be6b9b5574aa77ce" # stable v3.3.1 baseline
 base="https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/$revision"
 case "$adapter" in
   codex)
     source="adapters/codex/AGENTS.md"
     target="AGENTS.md"
-    expected_sha256="4a09597cd12148bcecdfdd6bdc33cf0f9612713e934ae230bfe8255df657a0cf"
+    expected_sha256="d723b5fe60462962a3ceabee805ed0c5b0432702267b706dee5099f9a757f6fa"
     ;;
   claude-code)
     source="adapters/claude-code/CLAUDE.md"
     target="CLAUDE.md"
-    expected_sha256="22f8798ec20e4a05b94f6698349d1a57e9f6a2113dfc29c2fb410a574f234c4d"
+    expected_sha256="6508639458a7ef1c94ca8978af533e11e991fa6c703c7c3660e2099b0c527f2e"
     ;;
   gemini-cli)
     source="adapters/gemini-cli/GEMINI.md"
     target="GEMINI.md"
-    expected_sha256="17d0ef94ca33ab9c52a98188f78fb8e7c51ad0d9d57b0eba0bb34882199479b1"
+    expected_sha256="4f8cb56835fb571dc3778d6b9dcb5aedf121e1fb2944fe3aff2169708f001cd1"
     ;;
   cursor)
     source="adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc"
     target=".cursor/rules/spec-driven-ai-development.mdc"
-    expected_sha256="6a8592d07d6c29cc9a955ee55b81fe9e9b0af68904668c91c901101faf13208a"
+    expected_sha256="ae412840321c87d82a772977883ee3547ea40620fb6a2993ff0afff218527535"
     ;;
   github-copilot)
     source="adapters/github-copilot/.github/copilot-instructions.md"
     target=".github/copilot-instructions.md"
-    expected_sha256="052741c9b9d8c3966b89d581f46adac5df6916472aa52f5a3636431f5d3281d7"
+    expected_sha256="f626bb115691ac666532cc95ae501c027630e763ebda6762b7510a0db83d93b8"
     ;;
   generic)
     source="adapters/generic/AI-SESSION-INSTRUCTIONS.md"
     target="AI-SESSION-INSTRUCTIONS.md"
-    expected_sha256="9b1cd95ca32f02f4f8fa8f848050a7b8637837da0980c5958fb8036b1a886006"
+    expected_sha256="e1bd21eedd198e86147be404af8b978424575b92ede5c288d64f398e8ca2c03a"
     ;;
   *)
     echo "Unknown adapter: $adapter" >&2

@@ -2,37 +2,33 @@
 
 ## Unreleased
 
-- Added micro-fix fast-path, concise human-first reporting, in-place active SPEC
-  updates, static routing-only `docs/INDEX.md` guidance, lightweight minimal-file
-  bootstrap guidance, and a preserved `<!-- project-rules:start/end -->` adapter
-  slot across all rendered adapters, Mini templates, and adapter installers.
-- Added State v2 Doctor anti-bloat warnings (`state.routes.over-budget` and
-  `index.router-over-budget`) when `routed_docs` or `docs/INDEX.md` accumulates
-  historical packet bloat.
-- Added multi-agent adapter and skill installation targets across Google
-  Antigravity, Claude Code (`CLAUDE.md` and `.claude/rules/sdad.md`), Windsurf,
-  Cline/Roo Code, OpenCode, and shared `.agents/skills`, including cross-adapter
-  `project-rules` synchronization and duplicate-load warnings.
-- Refreshed the README overview infographic and the State v2 SVG diagram for
-  the current work loop, micro-fix fast path, router budgets and supported
-  agent instruction files; replaced the legacy owner-checkpoint loop labels.
-- Updated localized READMEs, Japanese and Chinese user guides, owner guide,
-  context-stability, maintenance-cost and Mini SDAD docs with multi-agent
-  adapter paths, duplicate-load guidance and anti-bloat rules.
+- No unreleased changes recorded.
 
-## 3.3.1 - 2026-12-13
+## 3.3.1 - 2026-12-17
 
 - Detect malformed State v2 task and review rows, flag ambiguous active
   headings and keep examples and historical sections out of current work.
   Include common English and Korean deployment terms in owner-gate review.
+- Add State v2 Doctor router-budget warnings (`state.routes.over-budget` when
+  `routed_docs` exceeds 24 entries and `index.router-over-budget` when
+  `docs/INDEX.md` exceeds 120 lines or 8,000 characters).
+- Add micro-fix fast-path, concise human-first reporting, in-place active SPEC
+  updates, static routing-only `docs/INDEX.md` guidance, lightweight minimal-file
+  bootstrap guidance, and a preserved `<!-- project-rules:start/end -->` adapter
+  slot across all rendered adapters, Mini templates and adapter installers.
+- Add multi-agent adapter and skill installation targets across Google
+  Antigravity, Claude Code (`CLAUDE.md` and `.claude/rules/sdad.md`), Windsurf,
+  Cline/Roo Code, OpenCode and shared `.agents/skills`, including cross-adapter
+  `project-rules` synchronization and duplicate-load warnings.
 - Keep state paths and hashes on the same revision. Use `route --intent` for
   one clear task on a standard project index.
 - Compare a registered verification receipt with current files, retained logs
   and the validation plan. Keep previous command results intact.
 - Add `doctor --compact-json` for repeated diagnostics. Preserve all fields,
   ordering and exit codes when expanded. Existing JSON remains available.
-- Update the overview artwork, multilingual guides, installation instructions
-  and guidance on closing tasks with evidence.
+- Refresh the README overview infographic, State v2 SVG diagram, multilingual
+  READMEs and guides, installation instructions and guidance on closing tasks
+  with evidence.
 - See the [3.3.1 release notes](docs/releases/v3.3.1.md). Inspector 3.3.0
   continues to use its own bundled Doctor 3.3.0.
 

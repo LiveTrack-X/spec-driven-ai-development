@@ -67,11 +67,11 @@ Mini creates one instruction file for the active tool. Use the stable v3.3.1
 source pinned to the immutable release baseline:
 
 ```text
-https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/templates/mini-sdad/MINI-SDAD.md
+https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/templates/mini-sdad/MINI-SDAD.md
 ```
 
 Expected SHA-256:
-`8d435f0595f7ce634f3c3cc1a43c9e557df25b8194931f45a1c74b32c2dab6f9`.
+`07c51f46c05e2c02c497a223c7babdd095258ae96acf728c8a1623ebd7f20d48`.
 
 Use `main` only when changing, unpinned instructions are intentional.
 
@@ -104,8 +104,8 @@ alwaysApply: true
 Use Mini SDAD for this project. The default execution boundary is one unit.
 
 Fetch this exact template:
-https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/b3e53b5b8b50196b88c993db90fa92b83689b422/templates/mini-sdad/MINI-SDAD.md
-Expected SHA-256: 8d435f0595f7ce634f3c3cc1a43c9e557df25b8194931f45a1c74b32c2dab6f9
+https://raw.githubusercontent.com/LiveTrack-X/spec-driven-ai-development/eb3278f421be8825bccf2820be6b9b5574aa77ce/templates/mini-sdad/MINI-SDAD.md
+Expected SHA-256: 07c51f46c05e2c02c497a223c7babdd095258ae96acf728c8a1623ebd7f20d48
 
 Before fetching, state that you are installing Mini SDAD and why Mini fits.
 Save it at the correct tool-native path. For Cursor, prepend the documented MDC
