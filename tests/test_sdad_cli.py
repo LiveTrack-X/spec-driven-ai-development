@@ -145,8 +145,8 @@ class DoctorCliSubprocessTests(unittest.TestCase):
             project = Path(tmp)
             _write_project(project)
             for arguments in (
-                ("doctor", str(project), "--require-version", "3.3.1", "--json"),
-                ("doctor", str(project), "--require-version=3.3.1", "--json"),
+                ("doctor", str(project), "--require-version", "3.3.2", "--json"),
+                ("doctor", str(project), "--require-version=3.3.2", "--json"),
             ):
                 with self.subTest(arguments=arguments):
                     result = _run(*arguments)
@@ -154,7 +154,7 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                     self.assertIn(result.returncode, (0, 1))
                     self.assertEqual(result.stderr, "")
                     self.assertEqual(payload["schema_version"], 2)
-                    self.assertEqual(payload["doctor_version"], "3.3.1")
+                    self.assertEqual(payload["doctor_version"], "3.3.2")
                     self.assertEqual(payload["state_version"], 1)
 
     def test_version_requirement_is_accepted_before_or_after_project_root(self) -> None:
@@ -165,13 +165,13 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                 (
                     "doctor",
                     "--require-version",
-                    "3.3.1",
+                    "3.3.2",
                     str(project),
                     "--json",
                 ),
                 (
                     "doctor",
-                    "--require-version=3.3.1",
+                    "--require-version=3.3.2",
                     str(project),
                     "--json",
                 ),
@@ -179,13 +179,13 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                     "doctor",
                     str(project),
                     "--require-version",
-                    "3.3.1",
+                    "3.3.2",
                     "--json",
                 ),
                 (
                     "doctor",
                     str(project),
-                    "--require-version=3.3.1",
+                    "--require-version=3.3.2",
                     "--json",
                 ),
             )
@@ -207,13 +207,13 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                 "doctor",
                 str(project),
                 "--require-version",
-                "3.3.1",
+                "3.3.2",
             )
             strict_json = _run(
                 "doctor",
                 str(project),
                 "--strict",
-                "--require-version=3.3.1",
+                "--require-version=3.3.2",
                 "--json",
             )
 
@@ -241,13 +241,13 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                     "doctor",
                     str(project),
                     "--require-version",
-                    "3.3.1",
+                    "3.3.2",
                     "--json",
                     "--unknown",
                 ),
                 (
                     "doctor",
-                    "--require-version=3.3.1",
+                    "--require-version=3.3.2",
                     "--unknown",
                     str(project),
                     "--json",
@@ -277,7 +277,7 @@ class DoctorCliSubprocessTests(unittest.TestCase):
         payload = json.loads(result.stdout)
         self.assertIn(result.returncode, (0, 1), result.stderr)
         self.assertEqual(payload["schema_version"], 2)
-        self.assertEqual(payload["doctor_version"], "3.3.1")
+        self.assertEqual(payload["doctor_version"], "3.3.2")
         self.assertEqual(payload["state_version"], 2)
         self.assertFalse(
             {"state.schema.missing-key", "state.schema.unknown-key"}
@@ -295,7 +295,7 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                 "doctor",
                 str(project),
                 "--require-version",
-                "3.3.1",
+                "3.3.2",
                 "--json",
             )
 
@@ -319,7 +319,7 @@ class DoctorCliSubprocessTests(unittest.TestCase):
                     result = _run(
                         "doctor",
                         str(project),
-                        "--require-version=3.3.1",
+                        "--require-version=3.3.2",
                         "--json",
                     )
                     payload = json.loads(result.stdout)
@@ -814,7 +814,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
     def test_version_domains_are_separate_named_constants(self) -> None:
         from sdad_validator.state_contract import SUPPORTED_STATE_VERSIONS
 
-        self.assertEqual(self.sdad.DOCTOR_VERSION, "3.3.1")
+        self.assertEqual(self.sdad.DOCTOR_VERSION, "3.3.2")
         self.assertEqual(self.sdad.LEGACY_REPORT_SCHEMA_VERSION, 1)
         self.assertEqual(self.sdad.REPORT_SCHEMA_VERSION, 2)
         self.assertEqual(SUPPORTED_STATE_VERSIONS, frozenset({1, 2}))
@@ -835,7 +835,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
         ):
             code = self.sdad.run_cli(["--version"], stdout=stdout, stderr=stderr)
         self.assertEqual(code, 0)
-        self.assertEqual(stdout.getvalue(), "3.3.1\n")
+        self.assertEqual(stdout.getvalue(), "3.3.2\n")
         self.assertEqual(stderr.getvalue(), "")
         view.assert_not_called()
         path_text.assert_not_called()
@@ -877,22 +877,22 @@ class DoctorCliBoundaryTests(unittest.TestCase):
                 "duplicate-split",
                 (
                     "--require-version",
-                    "3.3.1",
+                    "3.3.2",
                     "--require-version",
-                    "3.3.1",
+                    "3.3.2",
                 ),
             ),
             (
                 "duplicate-equals",
-                ("--require-version=3.3.1", "--require-version=3.3.1"),
+                ("--require-version=3.3.2", "--require-version=3.3.2"),
             ),
             ("major-leading-zero", ("--require-version", "01.2.3")),
             ("minor-leading-zero", ("--require-version", "3.02.0")),
-            ("leading-whitespace", ("--require-version", " 3.3.1")),
-            ("trailing-whitespace", ("--require-version", "3.3.1 ")),
-            ("range", ("--require-version", ">=3.3.1")),
-            ("prerelease", ("--require-version", "3.3.1-rc.1")),
-            ("build", ("--require-version", "3.3.1+build.1")),
+            ("leading-whitespace", ("--require-version", " 3.3.2")),
+            ("trailing-whitespace", ("--require-version", "3.3.2 ")),
+            ("range", ("--require-version", ">=3.3.2")),
+            ("prerelease", ("--require-version", "3.3.2-rc.1")),
+            ("build", ("--require-version", "3.3.2+build.1")),
         )
         for name, guard in cases:
             with self.subTest(name=name):
@@ -935,7 +935,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
         code, stdout, stderr = self.run_raw(
             "doctor",
             "--require-version",
-            "3.3.1-rc.1",
+            "3.3.2-rc.1",
         )
         self.assertEqual(code, 2)
         self.assertEqual(stdout, "")
@@ -1036,10 +1036,10 @@ class DoctorCliBoundaryTests(unittest.TestCase):
 
     def test_guard_outside_doctor_lane_is_never_a_version_mismatch(self) -> None:
         cases = (
-            ("--require-version", "3.3.1", "--json"),
-            ("--require-version=3.3.1", "--json"),
-            ("--require-version", "3.3.1", "doctor", "--json"),
-            ("--help", "--require-version=3.3.1", "--json"),
+            ("--require-version", "3.3.2", "--json"),
+            ("--require-version=3.3.2", "--json"),
+            ("--require-version", "3.3.2", "doctor", "--json"),
+            ("--help", "--require-version=3.3.2", "--json"),
         )
         for arguments in cases:
             with self.subTest(arguments=arguments):
@@ -1127,7 +1127,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
             ],
         )
         self.assertEqual(payload["schema_version"], 2)
-        self.assertEqual(payload["doctor_version"], "3.3.1")
+        self.assertEqual(payload["doctor_version"], "3.3.2")
         self.assertEqual(payload["state_version"], 2)
 
     def test_no_guard_error_after_effective_v2_uses_schema_two(self) -> None:
@@ -1211,7 +1211,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
                 fail,
                 "--json",
                 "--require-version",
-                "3.3.1",
+                "3.3.2",
             )
         payload = json.loads(stdout)
         self.assertEqual(code, 2)
@@ -1273,7 +1273,7 @@ class DoctorCliBoundaryTests(unittest.TestCase):
                 [
                     "doctor",
                     "Z:/does-not-exist",
-                    "--require-version=3.3.1",
+                    "--require-version=3.3.2",
                     "--json",
                 ],
                 stdout=stdout,
@@ -1519,7 +1519,7 @@ class DoctorRepositoryContractTests(unittest.TestCase):
         (root / "docs").mkdir(parents=True)
         (root / "scripts" / "sdad.py").write_text(
             '"""Checkout-only, read-only SDAD doctor."""\n'
-            'DOCTOR_VERSION = "3.3.1"\n'
+            'DOCTOR_VERSION = "3.3.2"\n'
             "LEGACY_REPORT_SCHEMA_VERSION = 1\n"
             "REPORT_SCHEMA_VERSION = 2\n",
             encoding="utf-8",
@@ -1545,7 +1545,7 @@ class DoctorRepositoryContractTests(unittest.TestCase):
         self,
     ) -> None:
         replacements = (
-            ('DOCTOR_VERSION = "3.3.1"', 'DOCTOR_VERSION = "3.2.5"'),
+            ('DOCTOR_VERSION = "3.3.2"', 'DOCTOR_VERSION = "3.2.5"'),
             ("LEGACY_REPORT_SCHEMA_VERSION = 1", "LEGACY_REPORT_SCHEMA_VERSION = 2"),
             ("REPORT_SCHEMA_VERSION = 2", "REPORT_SCHEMA_VERSION = 1"),
             (

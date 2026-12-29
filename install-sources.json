@@ -1,44 +1,44 @@
 {
   "schema_version": 1,
-  "label": "v3.3.1 stable baseline",
-  "revision": "eb3278f421be8825bccf2820be6b9b5574aa77ce",
+  "label": "v3.3.2 stable baseline",
+  "revision": "1047f02c0609f34e1592ae20e68d7784aad95200",
   "capabilities": {
     "progressive_control_plane": true
   },
   "sources": {
     "mini": {
       "path": "templates/mini-sdad/MINI-SDAD.md",
-      "sha256": "07c51f46c05e2c02c497a223c7babdd095258ae96acf728c8a1623ebd7f20d48"
+      "sha256": "d74b88ac9b807ce58a54c378a103e8df51c621e05f6b5d02724fc8ee04947ba1"
     },
     "codex": {
       "path": "adapters/codex/AGENTS.md",
       "target": "AGENTS.md",
-      "sha256": "d723b5fe60462962a3ceabee805ed0c5b0432702267b706dee5099f9a757f6fa"
+      "sha256": "c837d18723836f6bc67de0bef5c32d1e0708b16103ddd1a9b9c4a90ff6e9146f"
     },
     "claude-code": {
       "path": "adapters/claude-code/CLAUDE.md",
       "target": "CLAUDE.md",
-      "sha256": "6508639458a7ef1c94ca8978af533e11e991fa6c703c7c3660e2099b0c527f2e"
+      "sha256": "df1484a000bba06bd220eb6be9e009264293d9c5e0aa8371eba1e9a432a05f8d"
     },
     "gemini-cli": {
       "path": "adapters/gemini-cli/GEMINI.md",
       "target": "GEMINI.md",
-      "sha256": "4f8cb56835fb571dc3778d6b9dcb5aedf121e1fb2944fe3aff2169708f001cd1"
+      "sha256": "9e5091f2948e3f356ae245b1d57a1bc231d361dbb7773a1ca85850724be81492"
     },
     "cursor": {
       "path": "adapters/cursor/.cursor/rules/spec-driven-ai-development.mdc",
       "target": ".cursor/rules/spec-driven-ai-development.mdc",
-      "sha256": "ae412840321c87d82a772977883ee3547ea40620fb6a2993ff0afff218527535"
+      "sha256": "88411e47729ead9a988de4bce0e0c99a8ebe1246c8a99975894622091f023b84"
     },
     "github-copilot": {
       "path": "adapters/github-copilot/.github/copilot-instructions.md",
       "target": ".github/copilot-instructions.md",
-      "sha256": "f626bb115691ac666532cc95ae501c027630e763ebda6762b7510a0db83d93b8"
+      "sha256": "0420deef29ea489f81f7bb1602db5c7125452c171b0cdf735d39c2b47982d53b"
     },
     "generic": {
       "path": "adapters/generic/AI-SESSION-INSTRUCTIONS.md",
       "target": "AI-SESSION-INSTRUCTIONS.md",
-      "sha256": "e1bd21eedd198e86147be404af8b978424575b92ede5c288d64f398e8ca2c03a"
+      "sha256": "2035b9974514030006ff913c84dc9f24f262f26441d6db83e811b767a7700f9e"
     }
   }
 }

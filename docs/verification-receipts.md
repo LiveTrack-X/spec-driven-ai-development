@@ -145,6 +145,99 @@ with code 2 and no report. The reads are sequential observations, not an
 atomic snapshot. Exit 0 means the review ran, including for a failed command.
 Review never grants acceptance or verifies the scope supplied by the author.
 
+## Compare a measured criterion
+
+Protocol 3.3.2 adds an optional numeric review. Check for
+`--review-evaluation` in `python scripts/sdad_evidence.py --help`.
+Use existing direct checks for routine work. A numeric comparison needs no new
+state keys, startup route, service or receipt schema. Ordinary reviews stay unchanged.
+
+1. In the State v2 `active_spec`, put one row under `## Completion Criteria`.
+   Start at column zero outside code and comments. The heading must be exact.
+   A peer or parent heading ends the section, including an underlined heading.
+   Choose a project principle
+   that settles a real tradeoff. Name units in the metric keys.
+
+```text
+- [eval:size] Preserve all rows before reducing output size | bytes <= 7 | lost = 0
+```
+
+2. Measure the same inputs under comparable conditions. For example, this
+   small `check.py` compares two serializations of one list. It prints only
+   the measurement. A real check should also cover edge cases relevant to the
+   principle, such as reordered or corrupted rows.
+
+```python
+import json
+
+rows = [1, 2, 3]
+
+def measure(text):
+    return {"bytes": len(text.encode()), "lost": len(rows) - len(json.loads(text))}
+
+print(json.dumps({
+    "eval": "size",
+    "baseline": measure(json.dumps(rows)),
+    "observed": measure(json.dumps(rows, separators=(",", ":"))),
+}))
+```
+
+3. From the Protocol checkout, use a trusted test project with active packet
+   `P1`, `validation_for: P1`, the SPEC path below, and the script at its root.
+   Include the SPEC and relevant code, tests and inputs in `--file`. Keep secrets
+   out of arguments and output. Only the first command runs the measurement.
+
+```sh
+python scripts/sdad_evidence.py --project /path/to/project --output run.json --packet P1 --requirement eval:size --scope "Three JSON rows" --file SPEC/SPEC-COMPLETE.md --file check.py --log-bytes 512 -- python check.py
+python scripts/sdad_evidence.py --project /path/to/project --preview-connection run.json
+```
+
+4. Review the preview and add the exact path to `routed_docs` once. Run the
+   following read-only command or select this receipt in Inspector 3.3.2.
+   Neither repeats the measurement. Keep the result in its original record.
+
+```sh
+python scripts/sdad_evidence.py --project /path/to/project --review-evaluation run.json
+```
+
+The example measures 9 bytes and then 7 with zero rows lost. Dropping a row
+produces 5 bytes and one lost row, which violates the required condition even if
+the program exits zero. A command's exit status and the comparison are separate.
+
+| Comparison | Review exit | Interpretation |
+| --- | --- | --- |
+| `target_met` | 0 | All declared numeric tests hold for the observed values. |
+| `target_missed` | 1 | The first test failed and the required conditions held. |
+| `guard_failed` | 1 | A required condition failed, regardless of the goal. |
+| `unverified` | 2 | Evidence is insufficient. Check the reason before rerunning. |
+
+If State v2 is invalid or the receipt is malformed or unregistered, the tool
+exits 2 without a comparison report. A valid comparison
+emits one compact JSON line. Values are decimal strings to preserve precision.
+The goal is first, followed by up to four required conditions. Each uses
+`name <= number`, `name >= number` or `name = number`. Use a unique 1–64 character
+ID starting with an ASCII letter or digit. Metric names start with a letter and
+have at most 48 characters. Use ASCII letters, digits, dots, underscores and
+hyphens in both. The principle is 1–240 printable characters without pipes.
+Use plain decimal numbers with at most 15 integer and 9 fractional digits.
+
+Retain exactly one UTF-8 JSON object of at most 4096 bytes in the merged log.
+The `eval` ID and `observed` metric names must match exactly. If supplied,
+`baseline` must contain the same metrics. Extra fields, repeated keys, numeric
+strings, boolean values, clipped or mixed output leave the result unverified.
+Use a baseline to substantiate a change. Meeting an absolute threshold alone
+does not establish an improvement.
+
+The reader uses only the selected receipt's declared files. It requires a
+successful run, a current packet and a matching `validation_for` ID, stable and
+matching sources including the exact active SPEC (up to 64 KiB for comparison),
+and a complete matching log. Even an unrelated edit to that SPEC invalidates
+the comparison. Use a new receipt for a new run. A result describes one unsigned
+sample. The ID links the declared plan to a packet. It does not attest that
+the recorded command is still the intended check. Review the command, scope,
+representativeness, dependency coverage and owner gates
+separately. No control or acceptance status changes.
+
 ## Shared conformance checks
 
 Protocol owns the versioned synthetic corpus in
@@ -167,9 +260,13 @@ digest drift must be investigated before its pins are changed.
 
 With an Inspector source checkout that supports `--check-reviews`, add that flag
 to compare each successfully registered run with the Protocol review. The
-candidate Inspector list and selected-record responses include `validation_for`
+Inspector 3.3.2 list and selected-record responses include `validation_for`
 and `validation_relation` for the pinned State revision. A legacy project
 with no State v2 plan yields `unknown`. The legacy batch response and receipt
 v1 schema are unchanged. The checker also changes only the plan ID in a
 temporary copy of the current-packet case and confirms a mismatch leaves
 the original observation intact. Omit this flag for the released 3.3.0 pair.
+
+With both 3.3.2 checkouts, add `--check-evaluations` to compare the
+bundled readers and paired trials in temporary projects. The trials
+run a fixed local example and never execute commands from inspected records.

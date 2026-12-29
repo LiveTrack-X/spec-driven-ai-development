@@ -24,23 +24,32 @@ permissions, hooks, sandbox, CI, branch protection, release, or deployment
 surface. Tool success and provider enforcement do not prove completion.
 Markdown does not technically block tools.
 
+## Measured checks
+
+The [optional numeric comparison](verification-receipts.md#compare-a-measured-criterion)
+tests absolute thresholds in a single declared sample. It cannot tell whether
+a benchmark is representative, a baseline is fair, or a measuring program
+covered everything it should. A matched plan checks the declared packet ID.
+Check the command, inputs and protected behavior before claiming improvement.
+The comparison cannot grant permission or change acceptance.
+
 ## Doctor Diagnostic Boundary
 
-`sdad doctor` remains checkout-only in 3.3.1. Adapter and no-clone installation
+`sdad doctor` remains checkout-only in 3.3.2. Adapter and no-clone installation
 do not install a standalone Doctor into downstream projects. An operator must
 resolve a trusted checkout and run:
 
 ```text
 python <SDAD_CHECKOUT>/scripts/sdad.py --version
-python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.1 [--json] [--strict]
+python <SDAD_CHECKOUT>/scripts/sdad.py doctor [PROJECT_ROOT] --require-version 3.3.2 [--json] [--strict]
 ```
 
-`--require-version 3.3.1` proves only that the invoked program reports the exact
+`--require-version 3.3.2` proves only that the invoked program reports the exact
 required Doctor version. It does not prove a clean checkout, hash provenance,
 command execution, or product correctness. A fork or dirty checkout may retain
 the same version string. Use a shell-neutral wrapper that resolves an
 operator-configured checkout and always supplies `--strict --require-version
-3.3.1` when a repeatable local command is needed.
+3.3.2` when a repeatable local command is needed.
 
 Doctor is a read-only structural diagnostic. It checks the declared state and
 selected control-plane coherence. It does not execute validation commands,
@@ -208,9 +217,9 @@ unexercised local conditions; they are not pass evidence for those scenarios.
 
 ## Raw URL Reproducibility
 
-The executable no-clone instructions are pinned to the stable v3.3.1 baseline
+The executable no-clone instructions are pinned to the stable v3.3.2 baseline
 at full 40-character commit SHA
-`eb3278f421be8825bccf2820be6b9b5574aa77ce`. Each downloaded adapter is verified
+`1047f02c0609f34e1592ae20e68d7784aad95200`. Each downloaded adapter is verified
 with SHA-256. `install-sources.json` is the revision/path/hash contract.
 The manifest identifies the seven Mini/adapter source blobs. Use a Protocol
 source checkout for Doctor, the instruction audit and the optional receipt tools.

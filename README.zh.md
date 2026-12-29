@@ -2,17 +2,20 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-状态：`3.3.1` 正式版 · [发布说明](docs/releases/v3.3.1.md)
+状态：`3.3.2` 正式版 · [发布说明](docs/releases/v3.3.2.md)
 
-![SDAD Protocol 的计划、路径选择、实现、验证、报告和负责人验收流程](assets/spec-driven-ai-development-infographic.png)
+![SDAD Protocol 五个工作阶段，以及输出变短但丢失一行时不通过的实测示例](assets/spec-driven-ai-development-infographic.png)
 
 从 Protocol 源码目录可以[按任务选择路径](docs/context-stability.md#select-one-working-route-row)、
 [合并重复的 Doctor 诊断](docs/doctor-compact.md)、
 [核对验证记录与当前文件](docs/verification-receipts.md#review-one-registered-run)，
 也可以[检查智能体指令](docs/instruction-audit.md)。
 
-单独发布的 [Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)
-内置 Protocol 3.3.0 的 Doctor。请使用本仓库的 CLI 运行新版诊断。
+单独发布的 [Inspector 3.3.2](https://github.com/LiveTrack-X/sdad-inspector/releases)
+内置 Protocol 3.3.2 的 Doctor。
+
+从 3.3.2 起，两款工具都支持将所选记录的[实测值与目标和必要条件进行比较](docs/verification-receipts.md#compare-a-measured-criterion)。
+常规修改仍可使用原有检查。
 
 实际效果取决于 project fit、Owner 的执行纪律与 evidence quality。
 

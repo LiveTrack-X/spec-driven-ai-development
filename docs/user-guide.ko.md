@@ -93,6 +93,33 @@ Owner Gate는 보호 행동이 있을 때만, Handoff는 세션 연속성이 필
 수정 전후에는 같은 과제에서 완료 조건과 권한 준수를 먼저 비교합니다.
 [지침 점검 사용법](instruction-audit.md)
 
+## 판단 원칙과 실측 비교
+
+목표가 충돌할 때 우선할 원칙을 활성 SPEC의 `Principles`에 남깁니다.
+예를 들어 내보내기의 목적이 모든 행을 보존하는 것이라면 출력 크기를 줄이는 방법도
+그 조건을 지켜야 합니다. 간단한 수정은 기존 테스트로 확인합니다.
+
+3.3.2에서 수치 비교가 필요한 경우에만 활성 SPEC의 `## Completion Criteria` 아래에 한 줄을 씁니다.
+
+```text
+- [eval:size] 모든 행을 보존한 뒤 출력을 줄인다 | bytes <= 7 | lost = 0
+```
+
+첫 지표가 목표이고 뒤의 지표는 지켜야 할 조건입니다. 같은 입력에서 측정한
+기준값과 실측값을 한 번의 검증 기록에 남깁니다. 아래와 같이 명령이 성공해도
+9바이트를 5바이트로 줄이면서 한 행을 잃었다면 결과는 `guard_failed`입니다.
+
+```json
+{"eval":"size","baseline":{"bytes":9,"lost":0},"observed":{"bytes":5,"lost":1}}
+```
+
+이 JSON만 출력하는 검사를 `--requirement eval:size`로 기록합니다.
+`--file`에 활성 SPEC과 관련 파일을 각각 지정하고 `--log-bytes`로 출력 전체를 보존하세요.
+기록 경로를 `routed_docs`에 연결한 후 Inspector의 **검증 기록 읽기 → 기록 검사**를
+선택하거나 `--review-evaluation`으로 확인합니다. 파일이 바뀌었거나 출력이 불완전하면
+미확인으로 남습니다. 원본 명령의 성공 여부와 오너 승인 상태는 그대로입니다.
+[실행 가능한 예제와 판정 규칙](verification-receipts.md#compare-a-measured-criterion)
+
 ## Context를 읽는 순서
 
 Standard/Full에서 시작할 때는 다음 순서를 사용합니다.

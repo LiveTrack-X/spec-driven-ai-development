@@ -4,6 +4,18 @@
 
 - No unreleased changes recorded.
 
+## 3.3.2 - 2026-12-29
+
+- Keep routine checks small. For a tradeoff, name the required behavior,
+  compare the same inputs and reject a gain that breaks a required condition.
+- Add opt-in `--review-evaluation` for one registered v1 receipt and one
+  measured SPEC criterion. Require current inputs and a complete log.
+  Ordinary receipt reviews, State v2 and startup routes stay unchanged.
+- Trim the common instructions, refresh the four README editions and diagram,
+  and pin all seven no-clone sources. See the [measured token counts](docs/releases/v3.3.2.md#verification-evidence).
+- Handle transient Windows skill installation locks while preserving a
+  destination created by a concurrent process.
+
 ## 3.3.1 - 2026-12-17
 
 - Detect malformed State v2 task and review rows, flag ambiguous active

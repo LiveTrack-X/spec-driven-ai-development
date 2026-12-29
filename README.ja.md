@@ -2,17 +2,20 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-ステータス: `3.3.1` 正式リリース · [リリースノート](docs/releases/v3.3.1.md)
+ステータス: `3.3.2` 正式リリース · [リリースノート](docs/releases/v3.3.2.md)
 
-![SDAD Protocol の計画、経路選択、実装、検証、報告とオーナーの承認](assets/spec-driven-ai-development-infographic.png)
+![SDAD Protocol の5段階と、出力を短くしても行が欠けると失敗する測定例](assets/spec-driven-ai-development-infographic.png)
 
 Protocol のソースから、[目的に合う経路の選択](docs/context-stability.md#select-one-working-route-row)、
 [重複する Doctor 診断の集約](docs/doctor-compact.md)、
 [検証記録と現在のファイルの照合](docs/verification-receipts.md#review-one-registered-run)、
 [エージェントへの指示の点検](docs/instruction-audit.md)を実行できます。
 
-別途配布の [Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)
-には Protocol 3.3.0 の Doctor が含まれます。新しい診断にはこのリポジトリの CLI を使用してください。
+別途配布の [Inspector 3.3.2](https://github.com/LiveTrack-X/sdad-inspector/releases)
+には Protocol 3.3.2 の Doctor が含まれます。
+
+3.3.2 からは両方のツールで、選択した記録の[実測値を目標と必須条件に照らして確認](docs/verification-receipts.md#compare-a-measured-criterion)できます。
+通常の修正には既存のチェックを使えます。
 
 有効性は project fit、Owner の運用規律、evidence quality に依存します。
 

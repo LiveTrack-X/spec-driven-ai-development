@@ -2,17 +2,21 @@
 
 [English](README.md) | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](README.ja.md)
 
-상태: `3.3.1` 정식 릴리스 · [릴리스 노트](docs/releases/v3.3.1.md)
+상태: `3.3.2` 정식 릴리스 · [릴리스 노트](docs/releases/v3.3.2.md)
 
-![SDAD Protocol의 계획, 경로 선택, 구현, 검증, 보고와 오너 수락](assets/spec-driven-ai-development-infographic.png)
+![SDAD Protocol의 다섯 작업 단계와 출력이 줄어도 행이 누락되면 실패하는 실측 예시](assets/spec-driven-ai-development-infographic.png)
 
 Protocol 소스에서 [작업에 맞는 경로 한 줄 조회](docs/context-stability.md#select-one-working-route-row),
 [반복되는 Doctor 진단 묶기](docs/doctor-compact.md),
 [검증 기록과 현재 파일 대조](docs/verification-receipts.md#review-one-registered-run),
 [에이전트 지침 점검](docs/instruction-audit.md)을 실행할 수 있습니다.
 
-별도 배포되는 [Inspector 3.3.0](https://github.com/LiveTrack-X/sdad-inspector/releases/tag/v3.3.0)은
-Protocol 3.3.0의 Doctor를 내장합니다. 새 진단은 이 저장소의 CLI에서 실행하세요.
+별도 배포되는 [Inspector 3.3.2](https://github.com/LiveTrack-X/sdad-inspector/releases)은
+Protocol 3.3.2의 Doctor를 내장합니다.
+
+두 도구 모두 3.3.2부터 선택한 검증 기록의
+[목표값과 필수 조건을 실측값과 비교](docs/user-guide.ko.md#판단-원칙과-실측-비교)할 수 있습니다.
+간단한 수정은 기존 검사로 확인합니다.
 
 효과는 프로젝트 적합도, 오너의 운영 규율, evidence 품질에 따라 달라집니다.
 
