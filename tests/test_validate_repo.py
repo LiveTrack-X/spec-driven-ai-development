@@ -932,7 +932,7 @@ class DoctorGeminiDocumentationContractTests(unittest.TestCase):
             hashlib.sha256(
                 (ROOT / "assets/spec-driven-ai-development-infographic.png").read_bytes()
             ).hexdigest(),
-            "abb55d7e5f0350c5add76bcab21262e498da7e76a47fb1b21ede48d506a5425b",
+            "62175564e9866e6aa8ea704cdf36400d245c8a6cf3a99d66a30db8267e105997",
         )
         for name in ("README.md", "README.ko.md", "README.ja.md", "README.zh.md"):
             with self.subTest(name=name):

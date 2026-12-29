@@ -137,6 +137,7 @@ REQUIRED_FILES = [
     "scripts/sdad_validator/agent_experience.py",
     "scripts/sdad_validator/state_contract.py",
     "scripts/sdad_validator/diagnostics.py",
+    "scripts/sdad_validator/evaluation.py",
     "scripts/sdad_validator/project_view.py",
     "scripts/sdad_validator/doctor.py",
     "scripts/sdad_validator/checks/__init__.py",
@@ -3197,6 +3198,9 @@ def validate_templates() -> None:
             "unit or packet",
             "check permission first",
             "Match validation_for to the active packet.",
+            "SDAD Protocol 3.3.2",
+            "Guard failed",
+            "The smaller output lost a row.",
         ],
     )
     validate_mermaid_node_id_consistency("docs/diagrams.md")

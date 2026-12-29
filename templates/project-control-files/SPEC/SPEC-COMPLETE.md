@@ -76,7 +76,7 @@ overridden scope; do not duplicate shared acceptance across leaf files.
 
 ## Product Definition
 
-Describe what this project is in one paragraph.
+State the user outcome and how to recognize success.
 
 ## Origin / Pain
 
@@ -88,16 +88,12 @@ Describe which decisions remain human-owned.
 
 ## Principles
 
-- The owner controls direction and final acceptance.
-- AI output is not completion evidence by itself.
-- The state-declared active SPEC entrypoint drives implementation.
-- Tests, docs, and reproducible commands prove behavior.
-- Future ideas stay out of active work until promoted.
-- Current active SPEC sections override older historical sections.
-- Obvious but consequential rules must be written down.
-- Fuzzy plans should be checked against repository evidence before owner
-  clarification.
-- Partial, degraded, skipped, or unverified behavior must be labeled.
+- The owner controls direction and final acceptance. The active SPEC overrides history.
+- Write down consequential priorities. Which project outcome must a local gain
+  preserve? Rank tradeoffs only where needed. Leave unresolved choices to the owner.
+- Check fuzzy plans against repository evidence first. Defer unpromoted ideas.
+- Use reproducible observations. AI confidence alone proves nothing.
+- Label partial, degraded, skipped or unverified behavior.
 
 ## Current Architecture
 
@@ -146,13 +142,11 @@ define the canonical terms here or route a small glossary from `docs/INDEX.md`.
 
 ## Completion Criteria
 
-Define tests, docs, reproducible evidence, and owner approval required for completion.
-
-For non-trivial work, give each requested outcome a short criterion label and
-observable result. Preserve constraints and behavior that must remain intact.
-Completion reports connect each criterion to actual evidence and remaining
-limits; a test count alone does not show that all requested outcomes are covered.
-Use this section as the inventory rather than adding another mandatory ledger.
+Give each substantial outcome a label, observable target, constraints and
+required tests, docs and approval. Reuse a direct test for simple fixes.
+For improvements, compare baseline and result on the same inputs. Check protected
+behavior first. Link each result to evidence and limits. Missing evidence stays
+unverified. Optional numeric checks use `[eval:ID]` (advanced extensions playbook).
 
 ## Release / Production Readiness Gate
 

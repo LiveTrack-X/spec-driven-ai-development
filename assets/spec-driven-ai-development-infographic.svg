@@ -1,145 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
-  <title id="title">SPEC-Directed AI Development control loop</title>
-  <desc id="desc">Read current project state by intent, choose a scale and scope, run plan, route, implement, verify and report, and confirm permission for protected actions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="960" viewBox="0 0 1536 960" role="img" aria-labelledby="title desc">
+  <title id="title">SDAD Protocol 3.3.2 · SPEC-Directed AI Development</title>
+  <desc id="desc">The five stages of work, State v2 reading order for a unit or packet and an optional measurement example. A smaller output that loses a row fails its guard. Match validation_for to the active packet.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#020817"/>
-      <stop offset="1" stop-color="#071b2b"/>
-    </linearGradient>
-    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#08233a"/>
-      <stop offset="1" stop-color="#0b1d34"/>
-    </linearGradient>
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="arrow" markerWidth="5" markerHeight="4" viewBox="0 0 10 8" refX="9" refY="4" orient="auto">
-      <path d="M0,0 L10,4 L0,8 Z" fill="#38bdf8"/>
-    </marker>
-    <marker id="green-arrow" markerWidth="5" markerHeight="4" viewBox="0 0 10 8" refX="9" refY="4" orient="auto">
-      <path d="M0,0 L10,4 L0,8 Z" fill="#34d399"/>
-    </marker>
+    <linearGradient id="header" x2="1" y2="0.25"><stop stop-color="#081832"/><stop offset="1" stop-color="#0b3260"/></linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#82cbfe" stroke-opacity=".12" stroke-width="1.5"/></pattern>
     <style>
-      .title { font: 700 58px "Segoe UI", Arial, sans-serif; fill: #f8fafc; letter-spacing: -1px; }
-      .subtitle { font: 400 25px "Segoe UI", Arial, sans-serif; fill: #93c5fd; }
-      .panel-title { font: 700 24px "Segoe UI", Arial, sans-serif; fill: #e0f2fe; letter-spacing: .5px; }
-      .node-title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #f8fafc; }
-      .node-sub { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
-      .small { font: 600 16px "Segoe UI", Arial, sans-serif; fill: #cbd5e1; }
-      .tiny { font: 400 14px "Segoe UI", Arial, sans-serif; fill: #94a3b8; }
-      .accent { fill: #38bdf8; }
-      .green { fill: #34d399; }
-      .rose { fill: #fb7185; }
-      .amber { fill: #fbbf24; }
-      .panel { fill: #071526; stroke: #1d4f70; stroke-width: 2; }
-      .node { fill: #0b2034; stroke: #38bdf8; stroke-width: 2; }
-      .node-green { fill: #09271f; stroke: #34d399; stroke-width: 2; }
-      .node-rose { fill: #2a111d; stroke: #fb7185; stroke-width: 2; }
-      .route { fill: none; stroke: #38bdf8; stroke-width: 3; marker-end: url(#arrow); }
-      .route-green { fill: none; stroke: #34d399; stroke-width: 3; marker-end: url(#green-arrow); }
+      text {font-family:'Segoe UI',Arial,sans-serif;fill:#122744}
+      .title {font-size:62px;font-weight:750;letter-spacing:-2px;fill:white}
+      .heading {font-size:34px;font-weight:700;letter-spacing:-.7px}
+      .step {font-size:30px;font-weight:700}
+      .lead {font-size:24px;fill:#c7e4ff}
+      .body {font-size:23px;fill:#405774}
+      .name {font-size:23px;font-weight:650}
+      .eyebrow {font-size:18px;letter-spacing:1.9px;font-weight:700;fill:#155ec3}
+      .mono {font:700 24px Consolas,monospace}
+      .white {fill:white}
+      .cyan {fill:#66f2ef}
+      .blue {fill:#1454c8}
+      .red {fill:#a12b21}
+      .teal {fill:#006b61}
+      .num {font-size:19px;font-weight:700;text-anchor:middle}
+      .mid {text-anchor:middle}
+      .end {text-anchor:end}
     </style>
   </defs>
-
-  <rect width="1536" height="1024" fill="url(#bg)"/>
-  <path d="M0 160 H1536 M0 530 H1536 M512 530 V790 M1018 530 V790" stroke="#0f3855" stroke-width="1" opacity=".7"/>
-
-  <rect x="24" y="22" width="1488" height="126" rx="18" fill="url(#hero)" stroke="#0ea5e9" stroke-width="2"/>
-  <text x="58" y="76" class="title">SPEC-Directed AI Development</text>
-  <text x="60" y="125" class="subtitle">SDAD Protocol   /   Project state, evidence and owner decisions</text>
-  <text x="1472" y="65" text-anchor="end" class="small accent">CURRENT OVER HISTORICAL</text>
-  <text x="1472" y="99" text-anchor="end" class="small green">EVIDENCE OVER CONFIDENCE</text>
-  <text x="1472" y="131" text-anchor="end" class="small rose">OWNER DECISION OVER AI MOMENTUM</text>
-
-  <rect x="24" y="170" width="1488" height="334" rx="18" class="panel"/>
-  <text x="54" y="211" class="panel-title"><tspan class="accent">1</tspan>  READ BY INTENT</text>
-  <text x="1482" y="211" text-anchor="end" class="tiny">Load the minimum context that can safely decide the next action.</text>
-
-  <g transform="translate(52 248)">
-    <rect width="230" height="118" rx="14" class="node"/>
-    <text x="115" y="48" text-anchor="middle" class="node-title">Tool adapter</text>
-    <text x="115" y="78" text-anchor="middle" class="node-sub">AGENTS.md, CLAUDE.md, rules</text>
+  <rect width="1536" height="960" fill="#f1f5fa"/>
+  <rect width="1536" height="172" fill="url(#header)"/>
+  <rect x="890" width="646" height="172" fill="url(#grid)"/>
+  <g transform="translate(56,39)">
+    <rect width="94" height="94" rx="24" fill="#1264e7"/>
+    <g stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M38 20H28v54h10m18-54h10v54H56"/>
+      <path d="m38 47 7 7 13-15" stroke="#66f2ef"/>
+    </g>
   </g>
-  <path d="M282 307 H326" class="route"/>
-  <g transform="translate(328 248)">
-    <rect width="230" height="118" rx="14" class="node"/>
-    <text x="115" y="48" text-anchor="middle" class="node-title">sdad-state.yaml</text>
-    <text x="115" y="78" text-anchor="middle" class="node-sub">packet, gates, checks</text>
+  <text x="180" y="83" class="title">SDAD Protocol <tspan class="cyan">3.3.2</tspan></text>
+  <text x="183" y="129" class="lead">SPEC-Directed AI Development</text>
+  <text x="1481" y="76" class="eyebrow cyan end">ONE WORK LOOP</text>
+  <text x="1481" y="120" class="heading white end">What would count as success?</text>
+  <rect y="172" width="1536" height="156" class="white"/>
+  <path d="M176 220H1360" stroke="#c0d5ed" stroke-width="3"/>
+  <g transform="translate(176,220)">
+    <circle r="25" fill="#175dcc" stroke="#fff" stroke-width="5"/>
+    <text y="7" class="num white">01</text>
+    <text y="55" class="step mid">Plan</text>
+    <text y="87" class="body mid">Define success</text>
   </g>
-  <path d="M558 307 H602" class="route"/>
-  <g transform="translate(604 248)">
-    <rect width="230" height="118" rx="14" class="node"/>
-    <text x="115" y="48" text-anchor="middle" class="node-title">docs/INDEX.md</text>
-    <text x="115" y="78" text-anchor="middle" class="node-sub">static router, no banners</text>
+  <g transform="translate(472,220)">
+    <circle r="25" fill="#175dcc" stroke="#fff" stroke-width="5"/>
+    <text y="7" class="num white">02</text>
+    <text y="55" class="step mid">Route</text>
+    <text y="87" class="body mid">Select evidence</text>
   </g>
-  <path d="M834 307 H878" class="route"/>
-  <g transform="translate(880 248)">
-    <rect width="230" height="118" rx="14" class="node-green"/>
-    <text x="115" y="48" text-anchor="middle" class="node-title">Current source/tests</text>
-    <text x="115" y="78" text-anchor="middle" class="node-sub">repository truth</text>
+  <g transform="translate(768,220)">
+    <circle r="25" fill="#175dcc" stroke="#fff" stroke-width="5"/>
+    <text y="7" class="num white">03</text>
+    <text y="55" class="step mid">Implement</text>
+    <text y="87" class="body mid">Stay in scope</text>
   </g>
-  <path d="M1110 307 H1154" class="route-green"/>
-  <g transform="translate(1156 248)">
-    <rect width="300" height="118" rx="14" class="node-green"/>
-    <text x="150" y="45" text-anchor="middle" class="node-title">Selected context</text>
-    <text x="150" y="75" text-anchor="middle" class="node-sub">living SPEC, playbook, or doc</text>
+  <g transform="translate(1064,220)">
+    <circle r="25" fill="#00786d" stroke="#fff" stroke-width="5"/>
+    <text y="7" class="num white">04</text>
+    <text y="55" class="step mid">Verify</text>
+    <text y="87" class="body mid">Test the result</text>
   </g>
-  <rect x="52" y="397" width="1404" height="72" rx="12" fill="#06111f" stroke="#164e63"/>
-  <text x="78" y="427" class="small accent">Select context for the task</text>
-  <text x="78" y="454" class="tiny">State v2 Doctor warns when routed_docs exceeds 24 or docs/INDEX.md exceeds 120 lines. Open the source when the route is unclear.</text>
-  <text x="1428" y="441" text-anchor="end" class="small green">The route grants no permission.</text>
-
-  <rect x="24" y="530" width="472" height="252" rx="18" class="panel"/>
-  <text x="54" y="570" class="panel-title"><tspan class="accent">2</tspan>  CHOOSE A SCALE</text>
-  <g transform="translate(52 588)">
-    <rect width="416" height="38" rx="8" fill="#081d30" stroke="#38bdf8"/>
-    <text x="18" y="25" class="small accent">One-shot</text><text x="394" y="25" text-anchor="end" class="tiny">disposable request</text>
-    <rect y="48" width="416" height="38" rx="8" fill="#081d30" stroke="#38bdf8"/>
-    <text x="18" y="73" class="small accent">Mini</text><text x="394" y="73" text-anchor="end" class="tiny">one unit</text>
-    <rect y="96" width="416" height="38" rx="8" fill="#18152e" stroke="#a78bfa"/>
-    <text x="18" y="121" class="small" fill="#c4b5fd">Standard</text><text x="394" y="121" text-anchor="end" class="tiny">persistent or multi-tool work</text>
-    <rect y="144" width="416" height="38" rx="8" fill="#2a111d" stroke="#fb7185"/>
-    <text x="18" y="169" class="small rose">Full</text><text x="394" y="169" text-anchor="end" class="tiny">release and risk records</text>
+  <g transform="translate(1360,220)">
+    <circle r="25" fill="#175dcc" stroke="#fff" stroke-width="5"/>
+    <text y="7" class="num white">05</text>
+    <text y="55" class="step mid">Report</text>
+    <text y="87" class="body mid">State the limits</text>
   </g>
-
-  <rect x="520" y="530" width="992" height="252" rx="18" class="panel"/>
-  <text x="550" y="570" class="panel-title"><tspan class="green">3</tspan>  ONE WORK LOOP</text>
-  <g transform="translate(550 596)">
-    <g><rect width="132" height="76" rx="12" class="node"/><text x="66" y="33" text-anchor="middle" class="small">Plan</text><text x="66" y="56" text-anchor="middle" class="tiny">scope, evidence</text></g>
-    <path d="M132 38 H156" class="route"/>
-    <g transform="translate(158)"><rect width="132" height="76" rx="12" class="node"/><text x="66" y="33" text-anchor="middle" class="small">Route</text><text x="66" y="56" text-anchor="middle" class="tiny">read by intent</text></g>
-    <path d="M290 38 H314" class="route"/>
-    <g transform="translate(316)"><rect width="132" height="76" rx="12" class="node-green"/><text x="66" y="33" text-anchor="middle" class="small">Implement</text><text x="66" y="56" text-anchor="middle" class="tiny">small units</text></g>
-    <path d="M448 38 H472" class="route-green"/>
-    <g transform="translate(474)"><rect width="132" height="76" rx="12" class="node-green"/><text x="66" y="33" text-anchor="middle" class="small">Verify</text><text x="66" y="56" text-anchor="middle" class="tiny">checks, limits</text></g>
-    <path d="M606 38 H630" class="route-green"/>
-    <g transform="translate(632)"><rect width="132" height="76" rx="12" class="node-green"/><text x="66" y="33" text-anchor="middle" class="small">Report</text><text x="66" y="56" text-anchor="middle" class="tiny">evidence-ready</text></g>
-    <path d="M764 38 H788" class="route" stroke-dasharray="5 4"/>
-    <g transform="translate(790)"><rect width="148" height="76" rx="12" class="node-rose" stroke-dasharray="6 4"/><text x="74" y="33" text-anchor="middle" class="small">Owner gate</text><text x="74" y="56" text-anchor="middle" class="tiny">when triggered</text></g>
+  <rect x="44" y="362" width="650" height="468" rx="18" fill="#fff" stroke="#cfdeed" stroke-width="2"/>
+  <text x="80" y="409" class="eyebrow">STATE V2   /   STANDARD + FULL</text>
+  <text x="79" y="457" class="heading">Read by intent</text>
+  <path d="M96 514V758" stroke="#b6d3fb" stroke-width="3"/>
+  <g transform="translate(96,514)">
+    <circle r="15" fill="#e6f0ff"/>
+    <text y="7" class="num blue">1</text>
+    <text x="32" y="8" class="name">Tool adapter</text>
+    <text x="284" y="8" class="body">Read the project rules</text>
   </g>
-  <text x="550" y="708" class="tiny">Micro-fix fast path: when the active SPEC and gates are unchanged, validate in place. Handoff only when another session continues.</text>
-  <text x="550" y="750" class="small green">Match validation_for to the active packet.</text>
-  <text x="1480" y="750" text-anchor="end" class="small rose">Evidence supports the owner’s decision.</text>
-
-  <rect x="24" y="806" width="880" height="194" rx="18" class="panel"/>
-  <text x="54" y="846" class="panel-title"><tspan class="rose">4</tspan>  OWNER GATES</text>
-  <rect x="52" y="870" width="260" height="92" rx="12" class="node"/>
-  <text x="182" y="905" text-anchor="middle" class="small">Execution scope</text>
-  <text x="182" y="936" text-anchor="middle" class="node-sub">unit or packet</text>
-  <rect x="334" y="870" width="260" height="92" rx="12" class="node-rose"/>
-  <text x="464" y="905" text-anchor="middle" class="small">Protected action</text>
-  <text x="464" y="936" text-anchor="middle" class="node-sub">check permission first</text>
-  <path d="M594 916 H635" class="route"/>
-  <rect x="637" y="870" width="238" height="92" rx="12" class="node-green"/>
-  <text x="756" y="904" text-anchor="middle" class="small">Owner decision</text>
-  <text x="756" y="936" text-anchor="middle" class="node-sub">authorize, defer or decline</text>
-
-  <rect x="928" y="806" width="584" height="194" rx="18" class="panel"/>
-  <text x="958" y="846" class="panel-title"><tspan class="amber">5</tspan>  CORE RULES</text>
-  <text x="958" y="886" class="small">01  Current beats historical</text>
-  <text x="958" y="918" class="small">02  Evidence beats confidence</text>
-  <text x="958" y="950" class="small">03  Active beats interesting</text>
-  <text x="1215" y="886" class="tiny">04  Owner decision beats AI momentum</text>
-  <text x="1215" y="918" class="tiny">05  Repeated pain becomes a rule</text>
-  <text x="1215" y="950" class="tiny accent">Compression first. Gates stay real.</text>
+  <g transform="translate(96,575)">
+    <circle r="15" fill="#e6f0ff"/>
+    <text y="7" class="num blue">2</text>
+    <text x="32" y="8" class="name">sdad-state.yaml</text>
+    <text x="284" y="8" class="body">Find the current packet</text>
+  </g>
+  <g transform="translate(96,636)">
+    <circle r="15" fill="#e6f0ff"/>
+    <text y="7" class="num blue">3</text>
+    <text x="32" y="8" class="name">docs/INDEX.md</text>
+    <text x="284" y="8" class="body">Choose a route</text>
+  </g>
+  <g transform="translate(96,697)">
+    <circle r="15" fill="#e6f0ff"/>
+    <text y="7" class="num blue">4</text>
+    <text x="32" y="8" class="name">Current source/tests</text>
+    <text x="284" y="8" class="body">Check actual behavior</text>
+  </g>
+  <g transform="translate(96,758)">
+    <circle r="15" fill="#e6f0ff"/>
+    <text y="7" class="num blue">5</text>
+    <text x="32" y="8" class="name">Selected context</text>
+    <text x="284" y="8" class="body">Open only what you need</text>
+  </g>
+  <rect x="720" y="362" width="772" height="468" rx="18" fill="white" stroke="#cfdeed" stroke-width="2"/>
+  <text x="758" y="409" class="eyebrow teal">OPTIONAL   /   MEASURED CHECK</text>
+  <text x="757" y="457" class="heading">Keep every row as output shrinks</text>
+  <text x="758" y="502" class="body">One example from a selected verification record</text>
+  <path d="M758 531H1455M758 583H1455M758 646H1455" stroke="#dde7ef" stroke-width="2"/>
+  <g class="eyebrow">
+    <text x="759" y="566">METRIC</text><text x="1090" y="566" class="end">BEFORE</text>
+    <text x="1260" y="566" class="end">AFTER</text><text x="1453" y="566" class="end">REQUIRED</text>
+  </g>
+  <text x="759" y="625" class="name">Output bytes</text>
+  <text x="1090" y="625" class="mono end">9</text><text x="1260" y="625" class="mono end teal">5</text>
+  <text x="1453" y="625" class="mono end">≤ 7</text>
+  <text x="759" y="689" class="name">Lost rows</text>
+  <text x="1090" y="689" class="mono end">0</text><text x="1260" y="689" class="mono end red">1</text>
+  <text x="1453" y="689" class="mono end">= 0</text>
+  <rect x="755" y="722" width="702" height="72" rx="12" fill="#fff1eb"/>
+  <circle cx="797" cy="758" r="17" fill="#b53a2c"/>
+  <path d="m791 752 12 12m0-12-12 12" fill="none" stroke="white" stroke-linecap="round" stroke-width="3"/>
+  <text x="829" y="766" class="name red">Guard failed</text>
+  <text x="998" y="766" class="body red">The smaller output lost a row.</text>
+  <rect y="864" width="1536" height="96" fill="#091e3c"/>
+  <path d="M62 901v-9a13 13 0 0 1 26 0v9m-32 0h38v31H56z" stroke="#66f2ef" stroke-width="4" fill="none" stroke-linejoin="round" transform="translate(0 6)"/>
+  <text x="119" y="921" class="eyebrow cyan">OWNER GATES</text>
+  <text x="316" y="920" class="body white">For a protected action, check permission first.</text>
+  <text x="1480" y="920" class="name white end">The owner decides acceptance.</text>
 </svg>

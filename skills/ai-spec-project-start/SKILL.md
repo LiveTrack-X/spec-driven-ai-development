@@ -238,9 +238,9 @@ conditions in the runtime contract.
 For review-only work, return prioritized findings with file/line evidence,
 impact, and validation limits.
 
-For implementation, use a failing test or check first when the behavior is
-testable, make the smallest coherent change, run focused checks, then run the
-full relevant validation surface. Keep docs and current control state aligned.
+Apply SPEC priorities. For gains, compare like inputs and check constraints first.
+Start with a failing check where testable. Make the smallest coherent change,
+run focused then full relevant checks and align docs/state.
 
 For reference-derived work, create a source behavior to implemented behavior to
 evidence map and label gaps. For product/hardware/package/remote/release claims,

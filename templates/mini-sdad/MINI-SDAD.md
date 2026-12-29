@@ -68,11 +68,10 @@ owner gates.
 
 Implement only the requested task or the current review-worthy unit.
 
-A review-worthy unit groups related tasks around one goal. Name the observable
-result that meets it. Choose permitted tools and steps within scope and any
-known time or cost limits. Delegate when splitting the work helps meet the goal.
-Seek independent review when the risk warrants it. Apply the scale rules above
-for multiple AI tools or reviewers.
+A review-worthy unit has one observable goal. Preserve required behavior first.
+For gains, compare the same case before and after. Choose permitted tools within
+scope and budget. Delegate when useful. Seek independent review for risk.
+Apply the scale rules above for multiple AI tools or reviewers.
 
 The default execution boundary is the current `unit`. Treat it as one small
 approved boundary: complete it, report evidence-ready status, and ask only at

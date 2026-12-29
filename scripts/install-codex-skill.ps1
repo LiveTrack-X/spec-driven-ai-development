@@ -53,6 +53,32 @@ function Resolve-SkillRoots {
     }
 }
 
+function Move-StagedSkill {
+    param([string]$StagedDirectory, [string]$Destination)
+
+    # Windows can briefly deny a directory rename just after its files are copied.
+    # Retry only this no-replace move. A concurrent installation always wins.
+    foreach ($delay in 0, 40, 80, 160, 320) {
+        if ($delay) {
+            Start-Sleep -Milliseconds $delay
+            $stagedItem = Get-Item -LiteralPath $StagedDirectory -Force
+            if (($stagedItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+                throw "Refusing to move a linked stage: $StagedDirectory"
+            }
+        }
+        try {
+            [System.IO.Directory]::Move($StagedDirectory, $Destination)
+            return
+        } catch {
+            $code = $_.Exception.GetBaseException().HResult -band 0xffff
+            if ($delay -eq 320 -or [Environment]::OSVersion.Platform -ne 'Win32NT' -or
+                $code -notin 5, 32, 33 -or (Test-Path -LiteralPath $Destination)) {
+                throw
+            }
+        }
+    }
+}
+
 foreach ($entry in (Resolve-SkillRoots -SelectedTarget $Target)) {
     $label = $entry.Label
     $targetRoot = [System.IO.Path]::GetFullPath($entry.Root)
@@ -84,6 +110,9 @@ foreach ($entry in (Resolve-SkillRoots -SelectedTarget $Target)) {
         }
 
         if (Test-Path -LiteralPath $targetDir) {
+            if (-not $Force) {
+                throw "Target exists: $targetDir. Re-run with -Force to replace it."
+            }
             $targetItem = Get-Item -Force -LiteralPath $targetDir
             if (($targetItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
                 throw "Refusing to replace linked skill target: $targetDir"
@@ -95,7 +124,7 @@ foreach ($entry in (Resolve-SkillRoots -SelectedTarget $Target)) {
             $backup = Join-Path $targetRoot (".ai-spec-project-start.backup." + [guid]::NewGuid().ToString("N"))
             [System.IO.Directory]::Move($targetDir, $backup)
             try {
-                [System.IO.Directory]::Move($stage, $targetDir)
+                Move-StagedSkill $stage $targetDir
                 $stage = $null
             } catch {
                 $replacementError = $_.Exception.Message
@@ -113,7 +142,7 @@ foreach ($entry in (Resolve-SkillRoots -SelectedTarget $Target)) {
             Remove-Item -LiteralPath $backup -Recurse -Force
             $backup = $null
         } else {
-            [System.IO.Directory]::Move($stage, $targetDir)
+            Move-StagedSkill $stage $targetDir
             $stage = $null
         }
     } finally {

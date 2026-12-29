@@ -162,6 +162,43 @@ class InstallCodexSkillSmokeTests(unittest.TestCase):
             self.assertFalse(marker.exists())
             self.assert_no_transaction_artifacts(codex_home / "skills")
 
+    @unittest.skipUnless(os.name == "nt", "Windows directory sharing semantics")
+    def test_powershell_retries_a_locked_stage_without_overwriting_a_new_target(self) -> None:
+        script = ROOT / "scripts" / "install-codex-skill.ps1"
+        with tempfile.TemporaryDirectory() as tmp:
+            check = Path(tmp) / "check.ps1"
+            check.write_text(r"""
+param([string]$Installer)
+. $Installer -Target workspace -WorkspacePath $PSScriptRoot
+$from = Join-Path $PSScriptRoot 'pending'
+$to = Join-Path $PSScriptRoot 'published'
+New-Item -ItemType Directory -Path $from | Out-Null
+$held = [System.IO.File]::Create((Join-Path $from 'held.txt'))
+$script:waited = $false
+function Start-Sleep {
+    param([int]$Milliseconds)
+    $script:waited = $true
+    $held.Dispose()
+    Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds $Milliseconds
+}
+try {
+    Move-StagedSkill $from $to
+} finally {
+    $held.Dispose()
+}
+if (-not $script:waited) { throw 'Expected a sharing failure and retry' }
+New-Item -ItemType Directory -Path $from | Out-Null
+$script:waited = $false
+$refused = $false
+try { Move-StagedSkill $from $to } catch { $refused = $true }
+if (-not $refused -or $script:waited) { throw 'Destination collision must stop immediately' }
+""", encoding="utf-8")
+            result = subprocess.run(powershell_command(check, str(script)), cwd=tmp,
+                                    capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((Path(tmp) / "published/held.txt").is_file())
+            self.assertTrue((Path(tmp) / "pending").is_dir())
+
     def test_powershell_installer_requires_force_before_replacing_existing_skill(self) -> None:
         script = ROOT / "scripts" / "install-codex-skill.ps1"
         with tempfile.TemporaryDirectory() as tmp:

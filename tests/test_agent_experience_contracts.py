@@ -1234,6 +1234,21 @@ class AgentExperienceSurfaceTests(unittest.TestCase):
                     (("guidance", "validation", "enforcement", "owner decision"),),
                 )
 
+    def test_decision_priorities_fit_existing_routes_and_numeric_comparisons_stay_optional(self) -> None:
+        for path in AGENT_SURFACES:
+            with self.subTest(path=path):
+                content = read(path)
+                require_concept_groups(content, (("SPEC priorities", "observable success", "baseline",
+                                                  "preserving required behavior"),))
+                self.assertNotIn("--review-evaluation", content)
+                self.assertNotIn("[eval:", content)
+        spec = read("templates/project-control-files/SPEC/SPEC-COMPLETE.md")
+        require_concept_groups(spec, (("priorities", "local gain", "project outcome"),
+                                      ("observable target", "same inputs", "missing evidence", "unverified")))
+        for path in ("templates/project-control-files/docs/INDEX.md", "templates/project-control-files/sdad-state.yaml"):
+            self.assertNotIn("[eval:", read(path))
+            self.assertNotIn("--review-evaluation", read(path))
+
     def test_kernel_carries_usability_fast_path_and_project_rules_slot(self) -> None:
         for path in AGENT_SURFACES:
             with self.subTest(path=path):

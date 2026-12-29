@@ -153,7 +153,7 @@ Do not duplicate the Mandatory Start or intent router in the rulebook.
 
 Create short current-state files:
 
-- `SPEC/SPEC-COMPLETE.md`: product baseline and active acceptance criteria;
+- `SPEC/SPEC-COMPLETE.md`: priorities and observable acceptance criteria;
 - `docs/TODO-Open-Items.md`: open work and next action only;
 - `review-findings.md`: unresolved defects, failed checks, and risk only;
 - `docs/implementation-notes.md`: durable spec-unstated choices only.

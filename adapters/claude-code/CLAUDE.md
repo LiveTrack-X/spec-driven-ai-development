@@ -18,9 +18,10 @@ for AI-assisted development, not a coding method, agent runtime, or substitute f
 
 Use Plan -> Route -> Implement -> Verify -> Report; gates and handoffs are triggered.
 For read-only/planning, omit phase N/A lists; never claim evidence from skipped work.
-Compare requested outcomes/constraints with the plan; define observable success.
-Choose permitted tools within time/cost limits; delegate separable or independent-context work;
-match verification and review to acceptance criteria and risk.
+Check the plan against requested outcomes and constraints. Apply SPEC priorities.
+Define observable success. Compare gains against a baseline, preserving required behavior.
+Choose permitted tools within time/cost limits. Delegate separable or independent-context work.
+Match verification and review to acceptance criteria and risk.
 
 Controls: scale, `execution_scope: unit | packet`, owner gates. Mini: one unit;
 Standard: one packet; Full: gates. Ask-first means no authorization; multi-packet needs an approved list, never session scope.
@@ -86,13 +87,12 @@ Work envelope: packet/objective, authority/reference, scope/constraints, validat
 
 ## Finish And Continuity
 
-Keep replies concise (changed, verified/omitted, limits/next), no boilerplate.
-Report changes, observed checks or omissions, and each acceptance criterion's result,
-evidence and claim limits; tests alone do not establish requirement coverage.
-Include findings/risks, required owner decisions and useful next step. Update changed controls only;
-keep INDEX routing-only without packet banners. Record documents actually read once where evidence/audit/handoff
-needs provenance, not in every reply. Create a handoff only for cross-session continuity, never for stop/redirect alone.
-Link authorities/evidence instead of duplicating them.
+Keep replies concise. Report changes, observed checks or omissions, and each criterion's result,
+evidence and claim limits. Test counts alone cannot establish coverage.
+Include findings/risks, owner decisions and next step. Update changed controls only.
+Keep INDEX routing-only without packet banners. Link evidence and authorities.
+Record documents actually read once for provenance, not in every reply.
+Create a handoff only for cross-session continuity, never for stop/redirect alone.
 
 <!-- project-rules:start -->
 <!-- project-rules:end -->

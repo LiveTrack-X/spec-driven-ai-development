@@ -1,11 +1,37 @@
 # Advanced Extensions Playbook
 
 Status: On demand
-Trigger: repeated eval loop, adaptive-rule portability, harness optimization,
+Trigger: measured tradeoff, repeated eval loop, adaptive-rule portability, harness optimization,
 self-improving agent loop, retrieval/memory tuning, scheduled loop, or
 model-routing experiment, or instruction audit
 
-Do not add an advanced control surface because it is interesting. Require:
+## Comparing a change
+
+Use a direct check for a simple fix. For competing goals, state which project
+outcome a subsystem must preserve before optimizing its own metric. Use the
+existing SPEC criterion and evidence. Avoid a new file or a second checklist.
+
+For example, preserve every finding before reducing tokens. Run the same inputs
+and tokenizer on both versions. Include an uncommon error among repeated warnings.
+Compare output in order, exit codes and token counts. Reject omissions even when
+the shorter output meets its budget. Report a missing measurement as unverified.
+Recheck affected evidence when a criterion or input changes.
+
+Optional machine comparison in Protocol 3.3.2 uses one row in the active
+SPEC under `## Completion Criteria`. Use it only when a numeric check helps.
+
+```text
+- [eval:size] Preserve every finding | tokens <= 500 | lost_findings = 0
+```
+
+The first test is the goal. Subsequent tests protect required behavior.
+Use an explicit `eval:size` receipt with the active SPEC and relevant files as
+sources. Retain only a small measurement JSON object. See the Protocol checkout's
+`docs/verification-receipts.md` for the log format and review command.
+
+## Repeated evaluations
+
+For a repeated experiment, require:
 
 - a representative task and environment plus a measurable baseline;
 - deterministic outcome checks where possible and a fixed model/tool setup;
